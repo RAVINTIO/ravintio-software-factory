@@ -85,3 +85,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- In progress: REQ-018 and REQ-019 test-writers in one parallel batch (2026-12-21T11:33:25Z)
