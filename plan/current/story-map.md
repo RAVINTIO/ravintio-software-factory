@@ -19,9 +19,10 @@ summary: "The backbone of activities and steps, with the requirement that covers
 | Apply a transition | Load the finding and check its version | US-003 | REQ-003 |
 | Apply a transition | Replay a repeated idempotency key | US-003 | REQ-003 |
 | Apply a transition | Report a role denial to the security sink | US-003 | REQ-003 |
-| Apply a transition | Run the demo walk to PR open | US-003 | REQ-003 |
+| Apply a transition | Run the demo walk to PR open | US-003 | REQ-004 |
 | Apply a transition | Store findings in PostgreSQL | none | gap: out of scope |
 
 ## Gaps
 
 - Store findings in PostgreSQL: row 2 of the roadmap covers durable storage, so this row keeps an in-memory store.
+- Run the demo walk: US-003 implies four criteria, so the demo splits into REQ-004 with the same source story.
