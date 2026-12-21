@@ -87,6 +87,8 @@ export async function fixFinding(deps: Dependencies, command: FixFindingCommand)
   10. Write the test, `runCheck`, write the source, and `runCheck` again. `not-proven` gives Blocked with `proof-{reason}`.
   11. `commitAndPush(branch, "Fix {findingId}")`, then `open` with base `command.workspace.baseBranch` and the `renderPullRequest` text. Move to PrOpen with `pr:{url}` and give `pr-open` with `reused: false`.
 - Every Blocked move uses idempotency key `fix:{findingId}:blocked` and the reason above.
+- Every PrOpen move uses idempotency key `fix:{findingId}:pr`.
+- A missing signal, observation, or catalogue entry at step 5 gives Blocked with `not-reproduced`.
 - A `finally` block disposes of the workspace and releases the lease on every path after step 2.
 - A thrown error from the workspace or the host gives `error` with its stage. The finding stays in InProgress.
 - `src/test-support` adds `FakeFixWorkspaceFactory` and `FakePullRequestHost`, and `fakeDependencies` gains both.

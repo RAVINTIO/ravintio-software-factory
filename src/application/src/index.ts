@@ -1,5 +1,12 @@
 export type {
+  CheckResult,
   Clock,
+  FixWorkspace,
+  FixWorkspaceFactory,
+  OpenPullRequest,
+  PullRequestHost,
+  PullRequestRef,
+  WorkspaceSpec,
   CoverageSelection,
   CoverageSelectionStore,
   SelectNextCoverageCommand,
@@ -61,3 +68,5 @@ export type { TriageFindingCommand, TriageFindingOutcome } from "./triage.ts";
 export { MODEL_FAILURE_CATEGORIES } from "./ports.ts";
 export { callModel } from "./model-call.ts";
 export type { CallModelCommand, CallModelOutcome, ModelGatewayConfig } from "./model-call.ts";
+export { fixFinding } from "./fix-finding.ts";
+export type { FixFindingCommand, FixFindingOutcome, FixStage } from "./fix-finding.ts";

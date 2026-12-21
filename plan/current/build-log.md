@@ -98,3 +98,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: REQ-023 (2026-12-21T12:07:55Z)
 - Tests run: REQ-022, REQ-023: domain project, 913 passed (2026-12-21T12:07:56Z)
 - RED: REQ-024 (2026-12-21T12:07:56Z)
+- GREEN: REQ-024 (2026-12-21T12:10:47Z)
+- Tests run: REQ-024: application and test-support projects, 224 passed (2026-12-21T12:10:47Z)
+- Deviation: REQ-024: the PrOpen key and the missing-record rule now stand in the requirement (2026-12-21T12:10:47Z)
