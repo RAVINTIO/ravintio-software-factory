@@ -60,9 +60,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-21T08:19:39Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-21T08:23:03Z` |
+| Wall clock | `3` |
+| Wall clock (s) | `204` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
@@ -77,3 +77,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Version: @stryker-mutator/vitest-runner 10.2.0 latest at registry.npmjs.org (2026-12-21T08:22:56Z) (2026-12-21T08:22:56Z)
 - Version: @types/node 26.6.12 latest at registry.npmjs.org (2026-12-21T08:22:57Z) (2026-12-21T08:22:57Z)
 - Version: pnpm 12.30.1 latest at registry.npmjs.org (2026-12-21T08:22:57Z) (2026-12-21T08:22:57Z)
+- Complete: P1 (2026-12-21T08:23:03Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-21T08:23:03Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
