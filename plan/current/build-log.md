@@ -120,3 +120,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: REQ-022 refactor (code, sonnet, low, 2026-12-21T12:15:37Z)
 - Done: REQ-023 refactor (code, sonnet, low, 2026-12-21T12:15:37Z)
 - In progress: full suite run (2026-12-21T12:15:44Z)
+- Tests run: full suite: 1259 passed, 0 failed, domain mutation 96.52, application mutation 93.96 (2026-12-21T12:25:54Z)
+- RED: U5 (docs, 2026-12-21T12:25:54Z)
+- GREEN: U5 (docs, 2026-12-21T12:25:55Z)
+- Done: U5 (docs, inline, none, 2026-12-21T12:25:55Z)
