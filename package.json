@@ -9,7 +9,7 @@
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
-    "mutate": "pnpm -r --workspace-concurrency=1 run mutate",
+    "mutate": "pnpm -r --no-sort --workspace-concurrency=1 run mutate",
     "check": "pnpm typecheck && pnpm test && pnpm mutate",
     "demo": "node src/application/src/demo.ts"
   },

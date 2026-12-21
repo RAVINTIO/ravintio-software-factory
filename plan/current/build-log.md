@@ -136,3 +136,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U5 (docs, 2026-12-21T08:40:38Z)
 - Done: U5 (docs, primary, low, 2026-12-21T08:40:38Z)
 - Deviation: baselineCommand in product.yml is now pnpm check, because P2 added a suite. (2026-12-21T08:40:44Z)
+- Rework: REQ-001 (U1): pnpm -r failed with ERR_PNPM_TASK_CYCLE from the test-support link, so mutate now passes --no-sort (2026-12-21T08:41:34Z) (2026-12-21T08:41:34Z)
+- Tests run: full suite: 495 passed, 0 failed, mutation domain 100 and application 94.17 (2026-12-21T08:41:34Z) (2026-12-21T08:41:34Z)
