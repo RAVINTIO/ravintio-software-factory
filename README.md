@@ -2,6 +2,14 @@
 
 This repository builds a controlled system that discovers customer-visible web defects, triages them, and prepares small pull requests for human review. The goal and limits are in `plan/north-star.md`. The full specification is in `Autonomous_Defect_Discovery_Full_Build_Brief.md`. The feature order is in `plan/roadmap.md`.
 
+## Workflow so far
+
+1. Discovery runs one catalogue journey in Chromium and stores redacted, bounded evidence.
+2. It records one Candidate finding for each signal in that evidence.
+3. Triage merges repeats under one dedup key. It promotes a finding to Ready, defers it, or rejects it by `triage-policy/v1`.
+
+No step merges, deploys, or releases code.
+
 ## Requirements
 
 - Node.js 26 LTS

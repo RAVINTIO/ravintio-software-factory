@@ -1,5 +1,9 @@
 # Domain - scope
 
-- In: states, roles, the transition table, request checks, frozen events, the lease rule, the catalogue parser, and the selection rule.
+- In:
+  - States, roles, the transition table, request checks, and frozen events.
+  - The lease rule, the catalogue parser, and the selection rule.
+  - Redaction and evidence bounds.
+  - Signal extraction, the dedup basis, and the triage policy.
 - Out: storage, time, ids, file reads, and security reporting.
-- Deferred: a Deferred triage outcome and a way out of Blocked, roadmap row 5.
+- Deferred: a way out of Blocked, and re-triage on a policy change, roadmap row 9.

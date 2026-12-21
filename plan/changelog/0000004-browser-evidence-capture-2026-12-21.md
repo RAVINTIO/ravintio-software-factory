@@ -2,7 +2,7 @@
 
 **Feature:** Browser evidence capture
 **Version:** 0.4.0
-**PR:** pending. The north-star skill sets the link in its post-merge commit.
+**PR:** [#4](https://github.com/ravintio/ravintio-software-factory/pull/4). The north-star skill sets the link in its post-merge commit.
 
 ## What changed
 

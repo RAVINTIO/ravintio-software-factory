@@ -61,3 +61,30 @@ export type {
   RawEvidence,
   RawFailedRequest,
 } from "./evidence.ts";
+export {
+  DEDUP_KEY_VERSION,
+  MAX_SIGNALS_PER_OBSERVATION,
+  SIGNAL_CATEGORIES,
+  dedupBasis,
+  extractSignals,
+  normaliseMessage,
+  normaliseRoute,
+  normaliseSignal,
+} from "./signals.ts";
+export type {
+  NormalisedSignal,
+  Signal,
+  SignalCategory,
+  SignalExtraction,
+} from "./signals.ts";
+export { SEVERITIES, TRIAGE_POLICY_VERSION, classifySignal, decideTriage } from "./triage-policy.ts";
+export type {
+  Confidence,
+  Reproducibility,
+  Severity,
+  TriageClassification,
+  TriageDecisionKind,
+  TriageInput,
+  TriageReason,
+  TriageVerdict,
+} from "./triage-policy.ts";

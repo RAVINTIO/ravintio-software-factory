@@ -39,6 +39,8 @@ A seen key returns the stored outcome and writes nothing. The store keeps only c
 | `EvidenceStore` | `put(bytes, mediaType)` returns the SHA-256 digest and byte count. A repeated put stores nothing new. `get` refuses a digest that is not 64 lowercase hex characters |
 | `ObservationStore` | `record`, `get(id)`, and `recent(limit)`, newest first |
 | `JourneyRunner` | `run(request)` loads the start URL and returns a raw journey |
+| `FindingSignalStore` | `record` stores one signal for each Candidate and refuses a second for the same finding. `get(findingId)` reads it back |
+| `TriageStore` | `register(key, findingId, observationId, at)` returns the primary and the count of distinct observations. `record` appends a decision. `decisions(findingId)` lists them by time, then by record order |
 | `Clock` | `now()` returns an ISO-8601 time |
 | `IdGenerator` | `next()` returns a new finding id or lease token |
 | `SecurityEventSink` | `record(event)` stores one `denied-transition` or `blocked-request` event |
@@ -46,3 +48,16 @@ A seen key returns the stored outcome and writes nothing. The store keeps only c
 ## Demo
 
 `pnpm demo` prints one JSON line per event and exits 0. On the first failed step it prints `{"error": outcome}` and exits 1.
+
+## Triage run
+
+`triageFinding(deps, { findingId, catalogue, actorId, correlationId })` triages one Candidate with the `triage` role.
+
+1. A blank finding, actor, or correlation id gives `invalid-command`. A missing finding gives `not-found`, and a missing signal gives `no-signal`. A finding in any state but Candidate gives `not-candidate`.
+2. The finding moves to Triaging. The dedup key is the SHA-256 hex of the `dedup/v1` basis.
+3. A policy rejection moves it to Rejected. The key gets no registration.
+4. A finding that is not the primary of its key moves to Duplicate with the reason `duplicate-of:{primaryId}`. A primary still in Triaging gets a new decision with the new sighting count.
+5. A promoted primary moves to Ready with the evidence reference `observation:{observationId}`. A deferred one stays in Triaging.
+6. Each outcome records one decision with `triage-policy/v1`, the classification, and the sighting count.
+
+A transition that does not commit throws. Each move carries an idempotency key, so a retry after a crash replays the moves that already committed.

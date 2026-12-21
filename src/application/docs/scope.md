@@ -1,5 +1,5 @@
 # Application - scope
 
-- In: the five use cases, six ports, the catalogue check, and the demo walk.
+- In: the use cases, their ports, discovery, the triage run, the catalogue check, and the demo walk.
 - Out: storage adapters, HTTP, and queues.
-- Deferred: browser runs of the selected coverage, roadmap row 4.
+- Deferred: a scheduled triage loop, roadmap row 8, and model-assisted triage, roadmap row 6.

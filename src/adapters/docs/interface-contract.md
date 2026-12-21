@@ -9,6 +9,8 @@ Import from `@ravintio/adapters`. Each PostgreSQL export takes a `pg.Pool`.
 | `PostgresLeaseStore` | Implements `LeaseStore` from `@ravintio/application` |
 | `PostgresCoverageSelectionStore` | Implements `CoverageSelectionStore` from `@ravintio/application` |
 | `PostgresObservationStore` | Implements `ObservationStore` from `@ravintio/application` |
+| `PostgresFindingSignalStore` | Implements `FindingSignalStore` from `@ravintio/application` |
+| `PostgresTriageStore` | Implements `TriageStore` from `@ravintio/application` |
 | `FileEvidenceStore(rootDir)` | Implements `EvidenceStore` with one file per digest in `rootDir` |
 
 The contract suites in `@ravintio/test-support` define the port behaviour. Both the fakes and these adapters pass them.

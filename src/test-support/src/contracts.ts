@@ -5,11 +5,15 @@ import type {
   CoverageSelection,
   CoverageSelectionStore,
   EvidenceStore,
+  FindingSignal,
+  FindingSignalStore,
   FindingStore,
   LeaseStore,
   Observation,
   ObservationStore,
   Outcome,
+  TriageDecision,
+  TriageStore,
 } from "@ravintio/application";
 import type { SelectionRationale } from "@ravintio/domain";
 import {
@@ -528,6 +532,156 @@ export function observationStoreContract(name: string, makeStore: () => Promise<
       await current.store.record(observationFor("obs-1", OBSERVATION_FIRST));
 
       await expect(current.store.recent(0)).resolves.toEqual([]);
+    });
+  });
+}
+
+const SIGNAL_RECORDED_AT = "2026-01-01T00:00:00.000Z";
+
+function signalFor(findingId: string, message = "status 500"): FindingSignal {
+  return {
+    findingId,
+    observationId: "obs-1",
+    entryId: "checkout-guest",
+    viewport: "desktop",
+    browser: "chromium",
+    category: "server-error",
+    message,
+    url: "https://shop.example/api/cart",
+    recordedAt: SIGNAL_RECORDED_AT,
+  };
+}
+
+export function findingSignalStoreContract(name: string, makeStore: () => Promise<Made<FindingSignalStore>>): void {
+  describe(`req-016 ${name} finding signal store contract`, () => {
+    let current: Made<FindingSignalStore>;
+
+    beforeEach(async () => {
+      current = await makeStore();
+    });
+
+    afterEach(async () => {
+      await current.close?.();
+    });
+
+    it("req-016 record then get returns a deep-equal signal", async () => {
+      const signal = signalFor("finding-1");
+
+      await current.store.record(signal);
+
+      await expect(current.store.get("finding-1")).resolves.toEqual(signal);
+    });
+
+    it("req-016 get of an unknown finding gives undefined", async () => {
+      await expect(current.store.get("finding-missing")).resolves.toBeUndefined();
+    });
+
+    it("req-016 recording a second signal for one finding rejects", async () => {
+      await current.store.record(signalFor("finding-1"));
+
+      await expect(current.store.record(signalFor("finding-1", "status 503"))).rejects.toThrow();
+    });
+
+    it("req-016 the stored signal is not changed by a later mutation of the recorded object", async () => {
+      const signal = signalFor("finding-1");
+      await current.store.record(signal);
+
+      (signal as { message: string }).message = "mutated after record";
+
+      const stored = await current.store.get("finding-1");
+      expect(stored?.message).toBe("status 500");
+    });
+  });
+}
+
+function triageDecisionFor(findingId: string, id: string, at: string): TriageDecision {
+  return {
+    id,
+    findingId,
+    primaryFindingId: findingId,
+    observationId: `obs-${findingId}`,
+    dedupKey: "key-1",
+    decision: "deferred",
+    reason: "below-threshold",
+    policyVersion: "triage-policy/v1",
+    severity: "high",
+    confidence: "low",
+    reproducibility: "once",
+    customerImpact: null,
+    owner: null,
+    sightings: 1,
+    actorId: "triage-worker",
+    correlationId: "corr-1",
+    decidedAt: at,
+  };
+}
+
+export function triageStoreContract(name: string, makeStore: () => Promise<Made<TriageStore>>): void {
+  describe(`req-017 ${name} triage store contract`, () => {
+    let current: Made<TriageStore>;
+
+    beforeEach(async () => {
+      current = await makeStore();
+    });
+
+    afterEach(async () => {
+      await current.close?.();
+    });
+
+    it("req-017 the first register of a key sets the primary with one sighting", async () => {
+      await expect(current.store.register("key-1", "f-1", "o-1", T0)).resolves.toEqual({
+        primaryFindingId: "f-1",
+        sightings: 1,
+      });
+    });
+
+    it("req-017 a second finding under the same key keeps the primary and counts two sightings", async () => {
+      await current.store.register("key-1", "f-1", "o-1", T0);
+
+      await expect(current.store.register("key-1", "f-2", "o-2", T1)).resolves.toEqual({
+        primaryFindingId: "f-1",
+        sightings: 2,
+      });
+    });
+
+    it("req-017 a repeated observation does not add a sighting", async () => {
+      await current.store.register("key-1", "f-1", "o-1", T0);
+
+      await expect(current.store.register("key-1", "f-1", "o-1", T1)).resolves.toEqual({
+        primaryFindingId: "f-1",
+        sightings: 1,
+      });
+    });
+
+    it("req-017 distinct keys are independent", async () => {
+      await current.store.register("key-1", "f-1", "o-1", T0);
+
+      await expect(current.store.register("key-2", "f-2", "o-2", T0)).resolves.toEqual({
+        primaryFindingId: "f-2",
+        sightings: 1,
+      });
+    });
+
+    it("req-017 record then decisions returns the decisions in record order", async () => {
+      const first = triageDecisionFor("f-1", "d-1", T0);
+      const second = { ...triageDecisionFor("f-1", "d-2", T1), decision: "promoted" as const, reason: "repeat-threshold-met" };
+      await current.store.record(first);
+      await current.store.record(second);
+
+      await expect(current.store.decisions("f-1")).resolves.toEqual([first, second]);
+    });
+
+    it("req-017 decisions of an unknown finding is empty", async () => {
+      await expect(current.store.decisions("f-missing")).resolves.toEqual([]);
+    });
+
+    it("req-017 ten concurrent registers of one key return one primary and distinct sightings 1 to 10", async () => {
+      const results = await Promise.all(
+        Array.from({ length: 10 }, (_, i) => current.store.register("key-1", `f-${i}`, `o-${i}`, T0)),
+      );
+
+      expect(new Set(results.map((r) => r.primaryFindingId)).size).toBe(1);
+      expect(results.map((r) => r.sightings).sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
     });
   });
 }

@@ -11,5 +11,7 @@ The domain component decides whether a finding may move to a requested state. It
 - `selectCoverage` scores each live catalogue combination and picks the next one to test.
 - `redactText`, `redactUrl`, and `redactHeaders` remove secrets and emails from evidence.
 - `boundEvidence` cuts evidence to its size limits.
+- `extractSignals`, `normaliseSignal`, and `dedupBasis` turn evidence into signals and the basis of a dedup key.
+- `decideTriage` classifies a signal and promotes, defers, or rejects it by `triage-policy/v1`.
 
 It does not store findings, read clocks, generate ids, read files, or report security events. The application component does those.
