@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-21T11:22:53Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-21T11:28:40Z` |
+| Wall clock | `5` |
+| Wall clock (s) | `347` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -50,3 +50,21 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (cross-session continuity): model calls live in PostgreSQL, so later runs can audit each call by correlation id [source: agent] (2026-12-21T11:24:54Z)
 - Scope Lock complete. All four scenario paths captured (2026-12-21T11:24:54Z)
 - Baseline: clean clone of beda11a ran pnpm check with PostgreSQL and Chromium. 1027 passed, 0 failed (2026-12-21T11:27:41Z)
+- Design confirmed: agent (2026-12-21T11:28:36Z)
+- Run speed: standard (2026-12-21T11:28:40Z)
+- Complete: P0 (2026-12-21T11:28:40Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-21T11:28:40Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-north-star,ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
