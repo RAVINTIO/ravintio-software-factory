@@ -35,3 +35,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Adoption mode: standard-iterative (signal: plan/_archive/0000005-triage-and-deduplication-2026-12-21 exists). Version 0.6.0 (2026-12-21T11:24:09Z)
+- Backlog pickup: 0 entries (2026-12-21T11:24:09Z)
