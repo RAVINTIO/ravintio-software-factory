@@ -94,3 +94,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: REQ-005 (2026-12-21T08:59:24Z)
 - Done: REQ-005 implementer (code, haiku, low, 2026-12-21T08:59:24Z)
 - In progress: REQ-005 refactor (2026-12-21T08:59:24Z) (2026-12-21T08:59:24Z)
+- Done: REQ-005 refactor (code, haiku, low, 2026-12-21T09:00:09Z)
+- Improve: REQ-005: cycle 1: no change worth making, mutation 100 (2026-12-21T09:00:09Z) (2026-12-21T09:00:09Z)
+- Tests run: REQ-005: test-req-005-lease-policy.test.ts, 491 passed, mutation 100 (2026-12-21T09:00:09Z) (2026-12-21T09:00:09Z)

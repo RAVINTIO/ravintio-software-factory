@@ -26,6 +26,9 @@ export type LeaseDecision =
 const addSeconds = (iso: string, seconds: number): string =>
   new Date(Date.parse(iso) + seconds * 1000).toISOString();
 
+const grant = (lease: Lease): LeaseDecision =>
+  Object.freeze({ kind: "granted", lease: Object.freeze(lease) });
+
 export const isLeaseLive = (lease: Lease, now: string): boolean =>
   Date.parse(lease.expiresAt) > Date.parse(now);
 
@@ -46,26 +49,20 @@ export const decideLease = (existing: Lease | undefined, request: LeaseRequest):
         expiresAt: existing.expiresAt,
       });
     }
-    return Object.freeze({
-      kind: "granted",
-      lease: Object.freeze({
-        findingId: existing.findingId,
-        holder: existing.holder,
-        token: existing.token,
-        acquiredAt: existing.acquiredAt,
-        expiresAt: addSeconds(request.now, ttl),
-      }),
+    return grant({
+      findingId: existing.findingId,
+      holder: existing.holder,
+      token: existing.token,
+      acquiredAt: existing.acquiredAt,
+      expiresAt: addSeconds(request.now, ttl),
     });
   }
 
-  return Object.freeze({
-    kind: "granted",
-    lease: Object.freeze({
-      findingId: request.findingId,
-      holder: request.holder,
-      token: request.token,
-      acquiredAt: request.now,
-      expiresAt: addSeconds(request.now, ttl),
-    }),
+  return grant({
+    findingId: request.findingId,
+    holder: request.holder,
+    token: request.token,
+    acquiredAt: request.now,
+    expiresAt: addSeconds(request.now, ttl),
   });
 };
