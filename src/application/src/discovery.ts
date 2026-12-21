@@ -7,6 +7,8 @@ import type { CoverageSelection, Dependencies, Observation, RawJourney } from ".
 export const DEFAULT_JOURNEY_TIMEOUT_MS = 30_000;
 const MIN_TIMEOUT_MS = 1_000;
 const MAX_TIMEOUT_MS = 120_000;
+const UNSUPPORTED_BROWSER_LOCALE = "en-GB";
+const TIMEOUT_RANGE_DETAIL = `timeoutMs must be an integer from ${MIN_TIMEOUT_MS} to ${MAX_TIMEOUT_MS}`;
 
 export type RunDiscoveryCommand = {
   readonly catalogue: Catalogue;
@@ -21,9 +23,7 @@ export type RunDiscoveryOutcome =
 
 export async function runDiscovery(deps: Dependencies, command: RunDiscoveryCommand): Promise<RunDiscoveryOutcome> {
   const timeoutMs = command.timeoutMs ?? DEFAULT_JOURNEY_TIMEOUT_MS;
-  if (!Number.isInteger(timeoutMs) || timeoutMs < MIN_TIMEOUT_MS || timeoutMs > MAX_TIMEOUT_MS) {
-    return { kind: "invalid-command", detail: "timeoutMs must be an integer from 1000 to 120000" };
-  }
+  if (!isValidTimeout(timeoutMs)) return { kind: "invalid-command", detail: TIMEOUT_RANGE_DETAIL };
 
   const selected = await selectNextCoverage(deps, {
     catalogue: command.catalogue,
@@ -39,36 +39,49 @@ export async function runDiscovery(deps: Dependencies, command: RunDiscoveryComm
   }
   const startUrl = `https://${host}${entry.startRoute}`;
 
-  let raw: RawJourney;
-  if (selection.browser !== "chromium") {
-    const now = deps.clock.now();
-    raw = {
-      outcome: "unsupported-browser",
-      startUrl,
-      startedAt: now,
-      finishedAt: now,
-      console: [],
-      pageErrors: [],
-      failedRequests: [],
-      blockedRequests: [],
-      screenshot: null,
-      environment: {
-        browserName: selection.browser,
-        browserVersion: "",
-        viewport: VIEWPORT_SIZES[selection.viewport],
-        locale: "en-GB",
-      },
-    };
-  } else {
-    raw = await deps.journeys.run({
-      entry,
-      viewport: selection.viewport,
-      browser: selection.browser,
-      startUrl,
-      timeoutMs,
-    });
-  }
+  const raw =
+    selection.browser === "chromium"
+      ? await deps.journeys.run({ entry, viewport: selection.viewport, browser: selection.browser, startUrl, timeoutMs })
+      : unsupportedBrowserJourney(deps, selection, startUrl);
 
+  await recordBlockedRequests(deps, raw, selection, command.correlationId);
+  const recorded = await recordObservation(deps, { selection, raw, correlationId: command.correlationId });
+  if (recorded.kind === "invalid-command") return recorded;
+  return { kind: "observed", selection, observation: recorded.observation };
+}
+
+function isValidTimeout(timeoutMs: number): boolean {
+  return Number.isInteger(timeoutMs) && timeoutMs >= MIN_TIMEOUT_MS && timeoutMs <= MAX_TIMEOUT_MS;
+}
+
+// A browser other than Chromium is recorded without a run, so the runner is never called for it.
+function unsupportedBrowserJourney(deps: Dependencies, selection: CoverageSelection, startUrl: string): RawJourney {
+  const now = deps.clock.now();
+  return {
+    outcome: "unsupported-browser",
+    startUrl,
+    startedAt: now,
+    finishedAt: now,
+    console: [],
+    pageErrors: [],
+    failedRequests: [],
+    blockedRequests: [],
+    screenshot: null,
+    environment: {
+      browserName: selection.browser,
+      browserVersion: "",
+      viewport: VIEWPORT_SIZES[selection.viewport],
+      locale: UNSUPPORTED_BROWSER_LOCALE,
+    },
+  };
+}
+
+async function recordBlockedRequests(
+  deps: Dependencies,
+  raw: RawJourney,
+  selection: CoverageSelection,
+  correlationId: string,
+): Promise<void> {
   for (const blocked of raw.blockedRequests) {
     await deps.security.record({
       kind: "blocked-request",
@@ -77,11 +90,7 @@ export async function runDiscovery(deps: Dependencies, command: RunDiscoveryComm
       selectionId: selection.id,
       method: blocked.method,
       url: redactUrl(blocked.url).value,
-      correlationId: command.correlationId,
+      correlationId,
     });
   }
-
-  const recorded = await recordObservation(deps, { selection, raw, correlationId: command.correlationId });
-  if (recorded.kind === "invalid-command") return recorded;
-  return { kind: "observed", selection, observation: recorded.observation };
 }
