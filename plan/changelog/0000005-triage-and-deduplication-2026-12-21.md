@@ -2,7 +2,7 @@
 
 **Feature:** Triage and deduplication
 **Version:** 0.5.0
-**PR:** pending. The north-star skill sets the link in its post-merge commit.
+**PR:** [#5](https://github.com/ravintio/ravintio-software-factory/pull/5). The north-star skill sets the link in its post-merge commit.
 
 ## What changed
 
