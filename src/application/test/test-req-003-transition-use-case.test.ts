@@ -359,3 +359,50 @@ describe("req-003-transition-use-case: store commit contract", () => {
     await expect(deps.store.events("finding-99")).resolves.toEqual([event]);
   });
 });
+
+describe("req-003-transition-use-case: commit races and metadata", () => {
+  const racingDeps = (): Deps => {
+    const deps = fakeDependencies();
+    const commit = deps.store.commit.bind(deps.store);
+    deps.store.commit = async (input: CommitInput) => {
+      const result = await commit(input);
+      return result.kind === "ok" ? { kind: "version-conflict", actualVersion: input.expectedVersion + 1 } : result;
+    };
+    return deps;
+  };
+
+  it("maps a store conflict on transition commit to version-conflict", async () => {
+    const deps = fakeDependencies();
+    await recordCandidate(deps, discoveryCandidate("k-create"));
+    const commit = deps.store.commit.bind(deps.store);
+    deps.store.commit = async () => ({ kind: "version-conflict", actualVersion: 7 });
+    const outcome = await transitionFinding(deps, transition("k-race", CANDIDATE_ID, 1, "Triaging"));
+    expect(outcome).toEqual({ kind: "version-conflict", expectedVersion: 1, actualVersion: 7 });
+    deps.store.commit = commit;
+  });
+
+  it("maps a store conflict on candidate commit to version-conflict", async () => {
+    const outcome = await recordCandidate(racingDeps(), discoveryCandidate("k-create"));
+    expect(outcome).toEqual({ kind: "version-conflict", expectedVersion: 0, actualVersion: 1 });
+  });
+
+  it("names the missing idempotency key in the invalid-command detail", async () => {
+    const outcome = await recordCandidate(fakeDependencies(), discoveryCandidate(" "));
+    expect(outcome).toEqual({ kind: "invalid-command", detail: "idempotency key is required" });
+  });
+
+  it("passes model metadata through to the candidate and transition events", async () => {
+    const deps = fakeDependencies();
+    const model = { modelId: "model-a", promptVersion: "triage/v1" };
+    const created = await recordCandidate(deps, { ...discoveryCandidate("k-create"), model });
+    const triaged = await transitionFinding(deps, transition("k-triage", CANDIDATE_ID, 1, "Triaging", { model }));
+    expect(created.kind === "committed" && created.event.model).toEqual(model);
+    expect(triaged.kind === "committed" && triaged.event.model).toEqual(model);
+  });
+
+  it("omits model metadata from events when the command has none", async () => {
+    const deps = fakeDependencies();
+    const created = await recordCandidate(deps, discoveryCandidate("k-create"));
+    expect(created.kind === "committed" && Object.hasOwn(created.event, "model")).toBe(false);
+  });
+});

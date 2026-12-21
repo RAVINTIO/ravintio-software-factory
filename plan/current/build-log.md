@@ -117,3 +117,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: REQ-003 implementer (code, haiku, low, 2026-12-21T08:33:41Z)
 - In progress: REQ-003 refactor (2026-12-21T08:33:41Z) (2026-12-21T08:33:41Z)
 - Done: REQ-003 refactor (code, haiku, low, 2026-12-21T08:34:30Z)
+- Improve: REQ-003: cycle 1: commit races and model metadata had no tests: added five tests: suite pass (2026-12-21T08:35:14Z) (2026-12-21T08:35:14Z)
+- Improve: REQ-003: cycle 2: no change worth making. One equivalent mutant remains in withModel (2026-12-21T08:35:14Z) (2026-12-21T08:35:14Z)
+- Tests run: REQ-003: test-req-003-transition-use-case.test.ts, 27 passed, mutation 98.46 (2026-12-21T08:35:14Z) (2026-12-21T08:35:14Z)
