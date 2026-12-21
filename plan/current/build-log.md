@@ -96,3 +96,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-011: test-req-011-redaction-rules.test.ts, domain project 663 passed, domain mutation 95.15 (2026-12-21T10:09:10Z)
 - Deviation: REQ-011 also redacts URL fragment pairs and path tokens. The design redaction table now lists both (2026-12-21T10:09:16Z)
 - In progress: REQ-012 test-writer (2026-12-21T10:09:20Z)
+- RED: REQ-012 (2026-12-21T10:11:50Z)
+- Done: REQ-012 test-writer (code, haiku, low, 2026-12-21T10:11:50Z)
+- In progress: REQ-012 implementer (2026-12-21T10:11:50Z)
