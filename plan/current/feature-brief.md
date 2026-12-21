@@ -16,8 +16,8 @@ Discovery must test approved journeys on approved hosts, and it must explain eac
 
 | Feature | User Stories | Priority | Wave |
 |---------|-------------|----------|------|
-| Catalogue validation | As a coverage owner, I write the catalogue as one JSON file and get every error at once, so that only approved entries reach discovery | must-have | 1 |
-| Selection policy | As a discovery owner, I rely on a pure scoring rule, so that high-priority and stale entries run first and each choice has a rationale | must-have | 1 |
+| Catalogue validation | As a coverage owner, I get every catalogue error at once, so that only approved entries reach discovery | must-have | 1 |
+| Selection policy | As a discovery owner, I rely on a pure scoring rule, so that urgent and stale entries run first with a rationale | must-have | 1 |
 | Selection record | As an operator, I see each selection with its catalogue version and rationale in PostgreSQL, so that rotation survives a restart | must-have | 1 |
 
 ## Target Architecture
