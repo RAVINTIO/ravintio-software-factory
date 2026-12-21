@@ -49,3 +49,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (error path): malformed, incomplete, or overconfident output gets a named rejection. A provider fault gets a failure category [source: agent] (2026-12-21T11:24:54Z)
 - Scope Lock (cross-session continuity): model calls live in PostgreSQL, so later runs can audit each call by correlation id [source: agent] (2026-12-21T11:24:54Z)
 - Scope Lock complete. All four scenario paths captured (2026-12-21T11:24:54Z)
+- Baseline: clean clone of beda11a ran pnpm check with PostgreSQL and Chromium. 1027 passed, 0 failed (2026-12-21T11:27:41Z)
