@@ -15,7 +15,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 1 | 0000001-walking-skeleton | Walking skeleton | A TypeScript monorepo with CI, mutation gates, and a domain state machine that moves one finding from Candidate to PR open with in-memory fakes | shipped | [#1](https://github.com/ravintio/ravintio-software-factory/pull/1) |
 | 2 | 0000002-durable-workflow-store | Durable workflow store | PostgreSQL holds transitions, audit events, leases, and idempotency keys, with transactional and retry-safe transitions | shipped | [#2](https://github.com/ravintio/ravintio-software-factory/pull/2) |
 | 3 | 0000003-coverage-catalogue | Coverage catalogue | A versioned catalogue of journeys, roles, viewports, and allowed hosts that discovery selects from with a recorded rationale | shipped | [#3](https://github.com/ravintio/ravintio-software-factory/pull/3) |
-| 4 | 0000004-browser-evidence-capture | Browser evidence capture | A discovery worker runs one catalogue journey in isolated Playwright, then stores bounded, redacted, hashed evidence as observations | active | - |
+| 4 | 0000004-browser-evidence-capture | Browser evidence capture | A discovery worker runs one catalogue journey in isolated Playwright, then stores bounded, redacted, hashed evidence as observations | shipped | [#4](https://github.com/ravintio/ravintio-software-factory/pull/4) |
 | 5 | 0000005-triage-and-deduplication | Triage and deduplication | A triage worker normalises observations, computes a deterministic deduplication key, and promotes, rejects, or defers each one with a reason | planned | - |
 | 6 | 0000006-model-gateway | Model gateway | A provider-neutral gateway validates every model output against a schema and records model, prompt version, cost, and failure | planned | - |
 | 7 | 0000007-fixer-pull-request | Fixer to open pull request | A fixer leases one promoted finding, reproduces it in a sandbox, adds a regression test, and opens a linked pull request in a non-production repository | planned | - |
@@ -34,3 +34,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-21T09:18:59Z: 0000003-coverage-catalogue set to active (first planned row).
 - 2026-12-21T09:54:08Z: 0000003-coverage-catalogue set to shipped (PR 3 squashed into main).
 - 2026-12-21T09:54:15Z: 0000004-browser-evidence-capture set to active (first planned row).
+- 2026-12-21T10:38:55Z: 0000004-browser-evidence-capture set to shipped (PR 4 squashed into main).
