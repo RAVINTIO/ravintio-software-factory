@@ -124,3 +124,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: REQ-017 implementer (code, sonnet, low, 2026-12-21T11:01:50Z)
 - Deviation: PostgresTriageStore takes an advisory lock per key, so concurrent registers count sightings in order (2026-12-21T11:01:50Z)
 - Tests run: REQ-017: application, test-support, and adapters 220 passed, typecheck exit 0 (2026-12-21T11:01:50Z)
+- In progress: REQ-017 refactor, parallel with the component docs (2026-12-21T11:02:09Z)
