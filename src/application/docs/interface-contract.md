@@ -87,10 +87,11 @@ The output is a proposal only. `callModel` moves no finding.
 1. A blank finding id, actor id, or correlation id gives `invalid-command`. A missing finding gives `not-found`. A lease of another holder gives `lease-held`.
 2. Ready moves to InProgress with the key `fix:{findingId}:start`. An InProgress finding continues. Any other state gives `not-ready`.
 3. An open pull request on `fix/{findingId}` moves the finding to PrOpen and gives `pr-open` with `reused: true`. No model call runs.
-4. The journey runs again. No matching signal gives Blocked with `not-reproduced`.
-5. `callModel` asks for one proposal with `fix-proposal` v1. An outcome other than `accepted` gives Blocked with `model-{kind}`.
-6. `checkChangeSet` checks the change. A problem gives Blocked with `policy-{code}`.
-7. The workspace writes the test and runs the check, then writes the source and runs it again. `decideRegressionProof` gives Blocked with `proof-{reason}` unless the test fails before and passes after.
-8. The workspace pushes `fix/{findingId}`. The host opens one pull request with the `renderPullRequest` text. The finding moves to PrOpen with `pr:{url}`.
+4. The journey runs again. No matching signal gives Blocked with `not-reproduced`. A missing stored signal, observation, or catalogue entry gives the same. A reproduction that cannot be recorded gives `invalid-command`.
+5. The workspace clones the base branch and reads each context path. `callModel` asks for one proposal with `fix-proposal` v1.
+6. An `invalid-command` model outcome passes through unchanged. Any outcome other than `accepted` gives Blocked with `model-{kind}`.
+7. `checkChangeSet` checks the change. The first problem gives Blocked with `policy-{code}`.
+8. The workspace writes the test and runs the check, then writes the source and runs it again. `decideRegressionProof` gives Blocked with `proof-{reason}` unless the test fails before and passes after.
+9. The workspace commits and pushes the `fixBranchName` branch. The host opens one pull request with the `renderPullRequest` text. The finding moves to PrOpen with `pr:{url}`.
 
 Blocked moves use the key `fix:{findingId}:blocked`, and PrOpen moves use `fix:{findingId}:pr`. A thrown workspace or host error gives `error` with its stage, and the finding stays in InProgress. The run always disposes of the workspace and releases the lease. `fixFinding` never merges.

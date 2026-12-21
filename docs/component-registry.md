@@ -6,7 +6,7 @@
 
 | Component | Path | Manifest | Status | Purpose doc | Holds |
 |-----------|------|----------|--------|-------------|-------|
-| domain | `src/domain/` | [component.yml](../src/domain/component.yml) | active | [purpose](../src/domain/docs/purpose.md) | State machine, lease, catalogue, selection, redaction, bounds, signals, triage policy, model checks, change policy, regression proof, and pull request text |
+| domain | `src/domain/` | [component.yml](../src/domain/component.yml) | active | [purpose](../src/domain/docs/purpose.md) | State machine, lease rule, catalogue parser, selection rule, redaction, evidence bounds, signals, triage policy, model checks, change policy, regression proof, and pull request text |
 | application | `src/application/` | [component.yml](../src/application/component.yml) | active | [purpose](../src/application/docs/purpose.md) | Use cases, ports, discovery, triage, `callModel`, `fixFinding`, the demo, and `catalogue:check` |
 | test-support | `src/test-support/` | [component.yml](../src/test-support/component.yml) | active | [purpose](../src/test-support/docs/purpose.md) | Fakes, the fake journey runner, the scripted model provider, the fake fix workspace and pull request host, contract suites, and the example catalogue |
 | adapters | `src/adapters/` | [component.yml](../src/adapters/component.yml) | active | [purpose](../src/adapters/docs/purpose.md) | PostgreSQL stores, the file evidence store, and migrations |

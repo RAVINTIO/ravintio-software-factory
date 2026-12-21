@@ -1,6 +1,6 @@
 ---
 title: "ADR 0022: A fix proposal names one source file and one test, and a regression proof gates it"
-summary: "The fix prompt asks for whole-file text of one source file and one test. Domain code checks paths and size, and the test must fail alone and pass with the change."
+summary: "The fix prompt asks for whole-file text of one source file and one test. Domain code checks paths and size, and the test must fail before the change and pass with it."
 status: "proposed"
 component: "domain"
 version: "0.7.0"
