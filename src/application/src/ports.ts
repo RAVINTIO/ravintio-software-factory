@@ -1,0 +1,87 @@
+import type {
+  Finding,
+  FindingState,
+  ModelMetadata,
+  RejectionReason,
+  Role,
+  TransitionEvent,
+} from "@ravintio/domain";
+
+export type Outcome =
+  | { readonly kind: "committed"; readonly finding: Finding; readonly event: TransitionEvent }
+  | { readonly kind: "rejected"; readonly reason: RejectionReason; readonly detail: string }
+  | { readonly kind: "version-conflict"; readonly expectedVersion: number; readonly actualVersion: number }
+  | { readonly kind: "not-found"; readonly findingId: string }
+  | { readonly kind: "invalid-command"; readonly detail: string };
+
+export type SecurityEvent = {
+  readonly kind: "denied-transition";
+  readonly occurredAt: string;
+  readonly actorId: string;
+  readonly role: Role;
+  readonly findingId: string;
+  readonly requestedState: FindingState;
+  readonly correlationId: string;
+  readonly reason: RejectionReason;
+};
+
+export type CommitInput = {
+  readonly finding: Finding;
+  readonly event: TransitionEvent;
+  readonly expectedVersion: number;
+  readonly idempotencyKey: string;
+  readonly outcome: Outcome;
+};
+
+export type CommitResult =
+  | { readonly kind: "ok" }
+  | { readonly kind: "version-conflict"; readonly actualVersion: number };
+
+export type FindingStore = {
+  commit(input: CommitInput): Promise<CommitResult>;
+  get(findingId: string): Promise<Finding | undefined>;
+  events(findingId: string): Promise<readonly TransitionEvent[]>;
+  outcomeFor(idempotencyKey: string): Promise<Outcome | undefined>;
+};
+
+export type Clock = {
+  now(): string;
+};
+
+export type IdGenerator = {
+  next(): string;
+};
+
+export type SecurityEventSink = {
+  record(event: SecurityEvent): Promise<void>;
+};
+
+export type Dependencies = {
+  readonly store: FindingStore;
+  readonly clock: Clock;
+  readonly ids: IdGenerator;
+  readonly security: SecurityEventSink;
+};
+
+export type RecordCandidateCommand = {
+  readonly idempotencyKey: string;
+  readonly actorId: string;
+  readonly role: Role;
+  readonly correlationId: string;
+  readonly reason: string;
+  readonly evidenceRefs: readonly string[];
+  readonly model?: ModelMetadata;
+};
+
+export type TransitionFindingCommand = {
+  readonly idempotencyKey: string;
+  readonly findingId: string;
+  readonly expectedVersion: number;
+  readonly actorId: string;
+  readonly role: Role;
+  readonly to: FindingState;
+  readonly correlationId: string;
+  readonly reason: string;
+  readonly evidenceRefs: readonly string[];
+  readonly model?: ModelMetadata;
+};
