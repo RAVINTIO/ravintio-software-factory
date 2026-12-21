@@ -2,4 +2,4 @@
 
 | Risk | Mitigation |
 |------|-----------|
-| Fakes drift from real adapters | Row 2 runs one store contract test against both |
+| Fakes drift from real adapters | The store contract suites run against both |

@@ -73,4 +73,4 @@ version: "0.2.0"
 | ID | Version | Description | Status | Destructive |
 |----|---------|------------|--------|------------|
 | M-001 | 0.1.0 | Initial in-memory shape | applied | no |
-| M-002 | 0.2.0 | PostgreSQL schema and work leases (`0001_initial.sql`) | proposed | no |
+| M-002 | 0.2.0 | PostgreSQL schema and work leases (`src/adapters/migrations/0001-initial-schema.sql`) | applied | no |

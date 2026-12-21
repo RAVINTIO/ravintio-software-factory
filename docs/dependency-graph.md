@@ -10,9 +10,13 @@ flowchart LR
     test-support --> application
     test-support --> domain
     application -.dev and demo only.-> test-support
+    adapters --> application
+    adapters --> domain
+    adapters -.tests only.-> test-support
 ```
 
 ## Rules
 
 - The domain imports nothing outside its own files.
 - Production code in application never imports test-support. Only its tests and `src/demo.ts` do.
+- Only adapters imports `pg`. Its tests import test-support for the contract suites.

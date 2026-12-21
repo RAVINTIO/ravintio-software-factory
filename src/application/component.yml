@@ -45,8 +45,8 @@ contract:
 data:
   ownsData: true
   dataContract: "src/application/docs/data-contract.md"
-  tables: []
-  schemaVersion: "0.1.0"
+  tables: ["findings", "transition_events", "idempotency_records", "work_leases"]
+  schemaVersion: "0.2.0"
   migrationPath: "src/application/docs/migrations/"
 
 scope:
@@ -78,7 +78,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-12-21T08:22:14Z"
-  updatedAt: "2026-12-21T08:40:20Z"
+  updatedAt: "2026-12-21T09:10:08Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-implement"
