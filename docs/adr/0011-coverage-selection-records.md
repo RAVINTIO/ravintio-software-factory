@@ -1,7 +1,7 @@
 ---
 title: "ADR 0011: Store coverage selections in an additive table owned by application"
 summary: "Selections go to a new coverage_selections table through a port, which the application component owns."
-status: "proposed"
+status: "accepted"
 component: "application"
 version: "0.3.0"
 ---

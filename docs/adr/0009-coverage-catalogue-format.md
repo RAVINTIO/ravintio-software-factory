@@ -1,7 +1,7 @@
 ---
 title: "ADR 0009: A JSON coverage catalogue checked by a hand-written domain parser"
 summary: "The catalogue is one versioned JSON file, and a pure domain parser checks it with no schema library."
-status: "proposed"
+status: "accepted"
 component: "domain"
 version: "0.3.0"
 ---

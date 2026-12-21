@@ -1,7 +1,7 @@
 ---
 title: "ADR 0010: Score coverage combinations by priority and staleness"
 summary: "Selection picks the live combination with the most priority points plus hours since its last run."
-status: "proposed"
+status: "accepted"
 component: "domain"
 version: "0.3.0"
 ---
