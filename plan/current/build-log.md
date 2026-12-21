@@ -138,3 +138,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Tests run: clean clone: pnpm check 869 passed, 0 failed, mutation domain 95.38 and application 90.94, audit 0 advisories (2026-12-21T10:30:12Z)
