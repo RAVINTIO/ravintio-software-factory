@@ -11,4 +11,4 @@
 | `test/test-req-012-evidence-bounds.test.ts` | Each limit at and past its edge, drop counts, and frozen output |
 | `test/test-req-013-viewport-sizes.test.ts` | The size of each viewport |
 
-Mutation score: 95.50 (break threshold 90). The surviving mutants in `catalogue.ts` and `selection.ts` change nothing a caller can observe.
+Mutation score: 95.38 (break threshold 90). The surviving mutants in `catalogue.ts` and `selection.ts` change nothing a caller can observe.
