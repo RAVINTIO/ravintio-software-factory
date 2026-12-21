@@ -35,3 +35,16 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Adoption mode: standard-iterative (signal: plan/_archive/0000004-browser-evidence-capture-2026-12-21 exists). Version 0.5.0 (2026-12-21T10:41:58Z)
+- Backlog pickup: 0 entries (2026-12-21T10:41:58Z)
+- P0 exchange (problem): Q: what does this row deliver? / A: a triage worker that normalises observation signals, dedups them, and promotes or rejects with reasons (source: roadmap row 5, brief 5.3) (2026-12-21T10:41:58Z)
+- P0 exchange (decomposition): Q: fit the 8-point budget? / A: signals and keys (S, 2), triage policy (S, 2), candidates and the triage use case with stores (M, 4) (2026-12-21T10:41:58Z)
+- P0 exchange (roles): Q: who creates findings? / A: discovery records one Candidate per signal. Triage alone dedups, rejects, defers, and promotes (source: transition table, north star) (2026-12-21T10:41:58Z)
+- P0 exchange (dedup): Q: what is the key? / A: SHA-256 of the version, entry, category, normalised route, and normalised message. Viewport and browser stay out (2026-12-21T10:41:58Z)
+- P0 exchange (policy): Q: when does triage promote? / A: high or critical severity seen twice, or medium severity seen three times on a journey with medium or high traffic (2026-12-21T10:41:58Z)
+- P0 exchange (nfr): Q: measurable targets? / A: at most 20 signals per observation, domain mutation 90, and one triage call under 50 ms with fakes (2026-12-21T10:41:58Z)
+- Scope Lock (happy path): a repeated page error on one journey merges into one finding, and the second sighting promotes it [source: agent] (2026-12-21T10:42:08Z)
+- Scope Lock (first-run path): an empty key registry makes the first signal the primary finding, which triage defers [source: agent] (2026-12-21T10:42:08Z)
+- Scope Lock (error path): a signal with no message or an unknown entry becomes Rejected with a named reason [source: agent] (2026-12-21T10:42:08Z)
+- Scope Lock (cross-session continuity): keys, decisions, and sightings live in PostgreSQL, so a later worker merges into older findings [source: agent] (2026-12-21T10:42:08Z)
+- Scope Lock complete. All four scenario paths captured (2026-12-21T10:42:08Z)
