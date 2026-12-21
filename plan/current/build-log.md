@@ -51,3 +51,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (error path): a stale version or a lease held by another worker returns a conflict. Nothing partial stays in the database [source: agent] (2026-12-21T08:53:35Z)
 - Scope Lock (cross-session continuity): a crashed worker loses nothing committed. Its lease expires, so another worker can claim the finding [source: agent] (2026-12-21T08:53:35Z)
 - Scope Lock complete. All four scenario paths captured. (2026-12-21T08:53:35Z)
+- Design confirmed: agent (2026-12-21T08:54:18Z)
+- Run speed: standard (2026-12-21T08:54:18Z) (2026-12-21T08:54:18Z)
