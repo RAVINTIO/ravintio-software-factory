@@ -103,3 +103,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: REQ-020 (2026-12-21T11:38:27Z)
 - Done: REQ-020 implementer (code, sonnet, low, 2026-12-21T11:38:27Z)
 - Tests run: REQ-020: application, test-support, and adapters projects, 254 passed (2026-12-21T11:38:27Z)
+- RED: U5 (docs, 2026-12-21T11:38:52Z)
+- GREEN: U5 (docs, 2026-12-21T11:39:22Z)
+- Done: U5 (docs, inline, none, 2026-12-21T11:39:22Z)
+- RED: REQ-021 (2026-12-21T11:39:22Z)
+- Done: REQ-021 test-writer (code, sonnet, low, 2026-12-21T11:39:22Z)
