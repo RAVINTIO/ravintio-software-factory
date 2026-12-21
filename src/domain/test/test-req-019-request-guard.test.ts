@@ -223,4 +223,17 @@ describe("req-019-request-guard: checkPromptDefinition", () => {
     checkPromptDefinition(prompt);
     expect(JSON.stringify(prompt)).toBe(before);
   });
+
+  it("edge: a confidence field missing from the properties is a bad-confidence-field problem", () => {
+    const prompt = makePrompt({
+      output: { properties: { refused: { type: "boolean" } }, required: ["refused"] },
+    });
+    expect(checkPromptDefinition(prompt)).toEqual([{ code: "bad-confidence-field", path: "confidence" }]);
+  });
+
+  it("edge: a bad confidence range reports the confidence path", () => {
+    expect(checkPromptDefinition(makePrompt({ confidence: { field: "confidence", max: 2 } }))).toEqual([
+      { code: "bad-confidence-field", path: "confidence" },
+    ]);
+  });
 });

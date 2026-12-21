@@ -205,4 +205,107 @@ describe("req-018 output-contract", () => {
       });
     });
   });
+
+  describe("boundaries and kinds", () => {
+    const strict = (properties: OutputSchema["properties"]): OutputSchema => ({
+      properties,
+      required: Object.keys(properties),
+    });
+
+    it("accepts a string of exactly maxLength", () => {
+      const result = checkOutput(strict({ s: { type: "string", maxLength: 3 } }), '{"s":"abc"}');
+      expect(result).toEqual({ kind: "valid", value: { s: "abc" } });
+    });
+
+    it("accepts numbers exactly at minimum and maximum", () => {
+      const schema = strict({ n: { type: "number", minimum: 1, maximum: 5 } });
+      expect(checkOutput(schema, '{"n":1}').kind).toBe("valid");
+      expect(checkOutput(schema, '{"n":5}').kind).toBe("valid");
+    });
+
+    it("names below-minimum for a value under the minimum", () => {
+      const schema = strict({ n: { type: "number", minimum: 1 } });
+      expect(checkOutput(schema, '{"n":0}')).toEqual({
+        kind: "invalid",
+        errors: [{ code: "below-minimum", path: "n" }],
+      });
+    });
+
+    it("names wrong-type for a non-number or non-finite value in an unbounded number field", () => {
+      const schema = strict({ n: { type: "number" } });
+      const wrong = { kind: "invalid", errors: [{ code: "wrong-type", path: "n" }] };
+      expect(checkOutput(schema, '{"n":"abc"}')).toEqual(wrong);
+      expect(checkOutput(schema, '{"n":1e999}')).toEqual(wrong);
+    });
+
+    it("names wrong-type for a non-integer in an integer field", () => {
+      const schema = strict({ n: { type: "integer" } });
+      expect(checkOutput(schema, '{"n":1.5}')).toEqual({
+        kind: "invalid",
+        errors: [{ code: "wrong-type", path: "n" }],
+      });
+    });
+
+    it("accepts an array of exactly maxItems and one under it", () => {
+      const schema = strict({ a: { type: "string-array", maxItems: 2 } });
+      expect(checkOutput(schema, '{"a":["x","y"]}').kind).toBe("valid");
+      expect(checkOutput(schema, '{"a":["x"]}').kind).toBe("valid");
+    });
+
+    it("names too-many-items for an array over maxItems", () => {
+      const schema = strict({ a: { type: "string-array", maxItems: 2 } });
+      expect(checkOutput(schema, '{"a":["x","y","z"]}')).toEqual({
+        kind: "invalid",
+        errors: [{ code: "too-many-items", path: "a" }],
+      });
+    });
+
+    it("accepts an array item of exactly maxLength", () => {
+      const schema = strict({ a: { type: "string-array", maxLength: 2 } });
+      expect(checkOutput(schema, '{"a":["ab"]}')).toEqual({ kind: "valid", value: { a: ["ab"] } });
+    });
+
+    it("names text that is a JSON scalar as not-object", () => {
+      const schema: OutputSchema = { properties: {}, required: [] };
+      for (const text of ["5", '"s"', "true"]) {
+        expect(checkOutput(schema, text)).toEqual({
+          kind: "invalid",
+          errors: [{ code: "not-object", path: "" }],
+        });
+      }
+    });
+
+    it("policy: missing plus another error is malformed, not incomplete", () => {
+      const verdict = checkOutputPolicy(PROMPT, '{"summary":"ok","confidence":0.5,"x":1}');
+      expect(verdict).toEqual({
+        kind: "rejected",
+        reason: "malformed",
+        errors: [
+          { code: "missing-field", path: "refused" },
+          { code: "extra-field", path: "x" },
+        ],
+      });
+    });
+
+    it("policy: a prompt without a confidence rule accepts any confidence value", () => {
+      const { confidence: _omit, ...noConfidence } = PROMPT;
+      const verdict = checkOutputPolicy(noConfidence, '{"summary":"ok","refused":false,"confidence":0.95}');
+      expect(verdict).toEqual({ kind: "accepted", value: { summary: "ok", refused: false, confidence: 0.95 } });
+    });
+
+    it("policy: a confidence field that is not a number is never overconfident", () => {
+      const prompt: PromptDefinition = {
+        ...PROMPT,
+        output: {
+          properties: { refused: { type: "boolean" }, confidence: { type: "string" } },
+          required: ["refused", "confidence"],
+        },
+      };
+      expect(checkOutputPolicy(prompt, '{"refused":false,"confidence":"1"}').kind).toBe("accepted");
+    });
+
+    it("policy: confidence exactly at the max is accepted", () => {
+      expect(checkOutputPolicy(PROMPT, '{"summary":"ok","refused":false,"confidence":0.9}').kind).toBe("accepted");
+    });
+  });
 });
