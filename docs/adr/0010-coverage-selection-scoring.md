@@ -19,7 +19,9 @@ Brief section 5.2 asks discovery to select an approved item and record why. Sect
 ## Decision
 
 - Each entry, viewport, and browser forms one combination.
-- The score is 10 times the summed priority levels plus whole hours since the latest selection, capped at 168.
+- Low, medium, and high count 1, 2, and 3. Priority points are 10 times the sum of the risk, traffic, and business levels.
+- Staleness is the whole hours since the latest selection, capped at 168. A combination that never ran gets 168.
+- The score is priority points plus staleness.
 - Ties break by entry id, viewport, and browser in ascending order, so the rule stays deterministic.
 - An entry past its review date never runs, and the rationale lists it.
 

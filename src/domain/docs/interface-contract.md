@@ -46,5 +46,7 @@ A granted lease is frozen.
 
 1. Entries whose `reviewBy` date has passed never run. The rationale lists them under `skippedForReview`.
 2. Each live entry, viewport, and browser forms one combination.
-3. The score is 10 times the summed priority levels plus whole hours since the latest selection, capped at 168.
-4. The highest score wins. Ties break by entry id, viewport, and browser in ascending order.
+3. Low, medium, and high count 1, 2, and 3. Priority points are 10 times the sum of the risk, traffic, and business levels.
+4. Staleness is the whole hours since the latest selection, capped at 168. A combination that never ran gets 168.
+5. The score is priority points plus staleness.
+6. The highest score wins. Ties break by entry id, viewport, and browser in ascending order.

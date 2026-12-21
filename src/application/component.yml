@@ -13,10 +13,13 @@ responsibilities:
   - "Record candidates and apply transitions through the FindingStore port"
   - "Enforce optimistic concurrency and idempotency keys"
   - "Report role denials to the SecurityEventSink port"
+  - "Acquire and release work leases through the LeaseStore port"
+  - "Select and record the next coverage combination through the CoverageSelectionStore port"
+  - "Check a catalogue file for catalogue:check"
   - "Run the demo walk"
 
 exceptions:
-  - "No direct storage, network, or browser access"
+  - "No direct storage, network, or browser access. Only the two command scripts read files or write output"
   - "No state rules of its own beyond the domain decision"
 
 stack:

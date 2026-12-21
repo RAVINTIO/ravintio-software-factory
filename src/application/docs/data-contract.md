@@ -1,6 +1,6 @@
 ---
 title: "Data Contract: Application"
-summary: "Defines the shape of finding state, transition events, and idempotency records owned by the application component."
+summary: "Defines the shape of the findings, events, idempotency records, leases, and coverage selections that application owns."
 status: "active"
 version: "0.3.0"
 ---
@@ -11,7 +11,7 @@ version: "0.3.0"
 **Owner:** application
 **Schema Version:** 0.3.0
 
-> `src/adapters/migrations/` holds the PostgreSQL schema. `InMemoryFindingStore` and `InMemoryLeaseStore` keep the same shape in memory.
+> `src/adapters/migrations/` holds the PostgreSQL schema. The in-memory stores in `@ravintio/test-support` keep the same shape.
 
 ## Tables
 
@@ -68,7 +68,7 @@ version: "0.3.0"
 | viewport | Viewport | no | none | `mobile`, `tablet`, or `desktop` |
 | browser | Browser | no | none | `chromium`, `firefox`, or `webkit` |
 | catalogueVersion | integer | no | none | at least 1 |
-| rationale | Rationale | no | none | holds the score and its parts |
+| rationale | SelectionRationale | no | none | holds the score and its parts. PostgreSQL also copies the score to a `score` column |
 | correlationId | string | no | none | not empty |
 | selectedAt | ISO-8601 string | no | none | none |
 

@@ -136,3 +136,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Docs edit pass: 15 docs changed, 1 cycle, prose-check exit 0. Three manifests list the new responsibilities (2026-12-21T09:50:28Z) (2026-12-21T09:50:28Z)

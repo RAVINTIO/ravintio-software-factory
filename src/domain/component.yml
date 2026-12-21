@@ -13,9 +13,11 @@ responsibilities:
   - "Define finding states and worker roles"
   - "Hold the transition table with one authorised role per transition"
   - "Validate transition requests and return accepted events or named rejections"
+  - "Decide work leases"
+  - "Parse the coverage catalogue, check hosts, and score coverage combinations"
 
 exceptions:
-  - "No storage, network, browser, model, or clock access"
+  - "No storage, file, network, browser, model, or clock access"
   - "No side effects and no thrown errors for invalid requests"
 
 stack:

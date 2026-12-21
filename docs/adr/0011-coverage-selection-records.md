@@ -35,4 +35,4 @@ Brief section 11 models the coverage item and version. Rotation needs the latest
 - The schema change is additive, so it needs no human approval.
 
 **Negative:**
-- The table grows by one row per run. Row 8 adds retention.
+- The table grows by one row per run. No retention rule trims it.

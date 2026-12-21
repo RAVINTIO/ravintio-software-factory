@@ -4,7 +4,7 @@
 
 ## System Summary
 
-The north star is a system that discovers, triages, and prepares fixes for customer-visible web defects. The system holds the workflow core: a finding state machine, the use cases that apply it, and deterministic fakes. A demo walks one finding from Candidate to PrOpen. PostgreSQL adapters keep findings, events, and work leases durable. A versioned coverage catalogue lists the approved journeys and hosts, and a scoring rule picks the next one to test.
+The north star is a system that discovers, triages, and prepares fixes for customer-visible web defects. The system holds the workflow core: a finding state machine, the use cases that apply it, and deterministic fakes. A demo walks one finding from Candidate to PrOpen. PostgreSQL adapters keep findings, events, work leases, and coverage selections durable. A versioned coverage catalogue lists the approved journeys and hosts. A scoring rule picks the next journey, viewport, and browser to test.
 
 ## Components
 
@@ -23,7 +23,7 @@ flowchart LR
     A -->|decideTransition, createCandidate| D[domain]
     A -->|decideLease, selectCoverage| D
     C[coverage catalogue JSON] -->|parseCatalogue| D
-    A -->|FindingStore, LeaseStore, Clock, IdGenerator, SecurityEventSink| P[port adapters]
+    A -->|FindingStore, LeaseStore, CoverageSelectionStore, Clock, IdGenerator, SecurityEventSink| P[port adapters]
     T[test-support] -.implements.-> P
     G[adapters] -.implements.-> P
     G -->|SQL| DB[(PostgreSQL)]

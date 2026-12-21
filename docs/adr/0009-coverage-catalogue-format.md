@@ -20,7 +20,7 @@ Brief section 5.1 asks for a versioned catalogue of approved journeys. Discovery
 
 - The catalogue is one JSON file with an integer `version` and a list of entries.
 - `parseCatalogue` in the domain checks it and returns every error with its path.
-- The parser uses no schema library. It stays under the domain mutation gate.
+- The parser uses no schema library. The domain mutation gate covers all of its code.
 - Hosts match exactly over HTTPS. An entry holds a secret reference name for a test account, never the account.
 
 ## Alternatives Considered

@@ -1,5 +1,5 @@
 # Application - scope
 
-- In: the two use cases, four ports, and the demo walk.
-- Out: storage adapters, HTTP, queues, and leases.
-- Deferred: PostgreSQL store and leases, roadmap row 2.
+- In: the five use cases, six ports, the catalogue check, and the demo walk.
+- Out: storage adapters, HTTP, and queues.
+- Deferred: browser runs of the selected coverage, roadmap row 4.
