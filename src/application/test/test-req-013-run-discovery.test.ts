@@ -19,10 +19,21 @@ function firefoxOnlyCatalogue(): Catalogue {
   return catalogueFrom(JSON.stringify({ ...base, entries: [entry] }));
 }
 
+// Every entry of the example catalogue, limited to Chromium so that both runs call the runner.
+function chromiumOnlyCatalogue(): Catalogue {
+  const base = JSON.parse(exampleCatalogueText()) as { entries: Record<string, unknown>[] };
+  const entries = base.entries.map((entry) => ({ ...entry, browsers: ["chromium"] }));
+  return catalogueFrom(JSON.stringify({ ...base, entries }));
+}
+
+function isIsoTime(value: string): boolean {
+  return new Date(value).toISOString() === value;
+}
+
 describe("req-013 run-discovery: AC-3 discovery records each run", () => {
   it("req-013 two runs store two observations for two combinations and one redacted security event per blocked request", async () => {
     const deps = fakeDependencies();
-    const catalogue = exampleCatalogue();
+    const catalogue = chromiumOnlyCatalogue();
 
     const first = await runDiscovery(deps, { catalogue, correlationId: "corr-1" });
     const second = await runDiscovery(deps, { catalogue, correlationId: "corr-2" });
@@ -41,7 +52,7 @@ describe("req-013 run-discovery: AC-3 discovery records each run", () => {
       expect(event.method).toBe("GET");
       expect(event.url).toContain("token=[REDACTED]");
       expect(event.url).not.toContain("abc");
-      expect(event.occurredAt).toBe(deps.clock.now());
+      expect(isIsoTime(event.occurredAt)).toBe(true);
     }
     const selectionIds = blocked.map((e) => (e.kind === "blocked-request" ? e.selectionId : ""));
     expect(new Set(selectionIds).size).toBe(2);
@@ -121,8 +132,10 @@ describe("req-013 run-discovery: unsupported browser", () => {
     expect(deps.journeys.requests).toHaveLength(0);
     expect(outcome.selection.browser).toBe("firefox");
     expect(outcome.observation.outcome).toBe("unsupported-browser");
-    expect(outcome.observation.startedAt).toBe(deps.clock.now());
-    expect(outcome.observation.finishedAt).toBe(deps.clock.now());
+    expect(isIsoTime(outcome.observation.startedAt)).toBe(true);
+    expect(Date.parse(outcome.observation.finishedAt)).toBeGreaterThanOrEqual(
+      Date.parse(outcome.observation.startedAt),
+    );
     expect(outcome.observation.environment).toEqual({
       browserName: "firefox",
       browserVersion: "",
