@@ -6,5 +6,8 @@ The domain component decides whether a finding may move to a requested state. It
 - Roles: discovery, triage, fixer, human.
 - The `TRANSITIONS` table lists 11 rules. Each rule names one role.
 - Duplicate, Rejected, Resolved, and Blocked are terminal.
+- `decideLease` grants, renews, or refuses a work lease on a finding.
+- `parseCatalogue` checks a coverage catalogue and returns every error with its path.
+- `selectCoverage` scores each live catalogue combination and picks the next one to test.
 
-It does not store findings, read clocks, generate ids, or report security events. The application component does those.
+It does not store findings, read clocks, generate ids, read files, or report security events. The application component does those.

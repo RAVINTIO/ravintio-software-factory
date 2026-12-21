@@ -1,4 +1,6 @@
 import type {
+  Browser,
+  Catalogue,
   Finding,
   FindingState,
   Lease,
@@ -6,7 +8,9 @@ import type {
   ModelMetadata,
   RejectionReason,
   Role,
+  SelectionRationale,
   TransitionEvent,
+  Viewport,
 } from "@ravintio/domain";
 
 export type Outcome =
@@ -86,12 +90,39 @@ export type LeaseOutcome =
 
 export type ReleaseOutcome = { readonly kind: "released" } | { readonly kind: "not-holder" };
 
+export type CoverageSelection = {
+  readonly id: string;
+  readonly entryId: string;
+  readonly viewport: Viewport;
+  readonly browser: Browser;
+  readonly catalogueVersion: number;
+  readonly rationale: SelectionRationale;
+  readonly correlationId: string;
+  readonly selectedAt: string;
+};
+
+export type CoverageSelectionStore = {
+  latest(): Promise<readonly CoverageSelection[]>;
+  record(selection: CoverageSelection): Promise<void>;
+};
+
+export type SelectNextCoverageCommand = {
+  readonly catalogue: Catalogue;
+  readonly correlationId: string;
+};
+
+export type SelectNextCoverageOutcome =
+  | { readonly kind: "selected"; readonly selection: CoverageSelection }
+  | { readonly kind: "none"; readonly reason: "no-live-entries" }
+  | { readonly kind: "invalid-command"; readonly detail: string };
+
 export type Dependencies = {
   readonly store: FindingStore;
   readonly clock: Clock;
   readonly ids: IdGenerator;
   readonly security: SecurityEventSink;
   readonly leases: LeaseStore;
+  readonly coverage: CoverageSelectionStore;
 };
 
 export type RecordCandidateCommand = {

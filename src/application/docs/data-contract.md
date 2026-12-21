@@ -1,17 +1,17 @@
 ---
 title: "Data Contract: Application"
-summary: "Defines the shape of finding state, transition events, and idempotency records owned by the application component."
+summary: "Defines the shape of the findings, events, idempotency records, leases, and coverage selections that application owns."
 status: "active"
-version: "0.2.0"
+version: "0.3.0"
 ---
 # Data Contract - Application
 
 **Component:** application
-**Feature:** 0000002-durable-workflow-store
+**Feature:** 0000003-coverage-catalogue
 **Owner:** application
-**Schema Version:** 0.2.0
+**Schema Version:** 0.3.0
 
-> `src/adapters/migrations/` holds the PostgreSQL schema. `InMemoryFindingStore` and `InMemoryLeaseStore` keep the same shape in memory.
+> `src/adapters/migrations/` holds the PostgreSQL schema. The in-memory stores in `@ravintio/test-support` keep the same shape.
 
 ## Tables
 
@@ -59,6 +59,19 @@ version: "0.2.0"
 | acquiredAt | ISO-8601 string | no | none | none |
 | expiresAt | ISO-8601 string | no | none | later than acquiredAt |
 
+### coverage_selections
+
+| Column | Type | Nullable | Default | Constraints |
+|--------|------|----------|---------|------------|
+| id | string | no | none | PK |
+| entryId | string | no | none | a catalogue entry id |
+| viewport | Viewport | no | none | `mobile`, `tablet`, or `desktop` |
+| browser | Browser | no | none | `chromium`, `firefox`, or `webkit` |
+| catalogueVersion | integer | no | none | at least 1 |
+| rationale | SelectionRationale | no | none | holds the score and its parts. PostgreSQL also copies the score to a `score` column |
+| correlationId | string | no | none | not empty |
+| selectedAt | ISO-8601 string | no | none | none |
+
 **Relationships:**
 - one to many from findings to transition_events via findingId
 - one to zero or one from findings to work_leases via findingId
@@ -67,6 +80,7 @@ version: "0.2.0"
 - A commit writes the finding, its event, and its idempotency record together or not at all.
 - A commit fails when the stored version differs from the expected version.
 - Events are append-only and never change.
+- Selections are append-only. `latest` returns the newest selection of each combination.
 - A lease write succeeds only when the stored token equals the token the writer read, or no lease row exists.
 
 ## Migration History
@@ -75,3 +89,4 @@ version: "0.2.0"
 |----|---------|------------|--------|------------|
 | M-001 | 0.1.0 | Initial in-memory shape | applied | no |
 | M-002 | 0.2.0 | PostgreSQL schema and work leases (`src/adapters/migrations/0001-initial-schema.sql`) | applied | no |
+| M-003 | 0.3.0 | Coverage selections (`src/adapters/migrations/0002-coverage-selections.sql`) | applied | no |

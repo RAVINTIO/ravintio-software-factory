@@ -11,7 +11,8 @@
     "test": "vitest run",
     "mutate": "pnpm -r --no-sort --workspace-concurrency=1 run mutate",
     "check": "pnpm typecheck && pnpm test && pnpm mutate",
-    "demo": "node src/application/src/demo.ts"
+    "demo": "node src/application/src/demo.ts",
+    "catalogue:check": "node src/application/src/catalogue-check.ts"
   },
   "devDependencies": {
     "@stryker-mutator/core": "10.2.0",

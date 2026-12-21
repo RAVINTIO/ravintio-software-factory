@@ -12,6 +12,10 @@ Import from `@ravintio/domain`.
 | `MAX_LEASE_SECONDS` | constant | 3600, the longest lease a request may ask for |
 | `decideLease(existing, request)` | function | Returns `granted`, `held`, or `rejected`. See the lease rules below |
 | `isLeaseLive(lease, now)` | function | True while `expiresAt` is later than `now` |
+| `parseCatalogue(input)` | function | Returns `valid` with a frozen catalogue, or `invalid` with every error as a path and a code |
+| `isHostAllowed(entry, url)` | function | True only for an HTTPS URL on a listed host with no user name or password |
+| `selectCoverage(catalogue, latest, now)` | function | Returns `selected` with a frozen rationale, or `none` with `no-live-entries` |
+| `MAX_STALENESS_HOURS` | constant | 168, the cap on staleness |
 
 ## Rejection order
 
@@ -37,3 +41,12 @@ Each event holds `findingId`, `sequence`, `actorId`, `role`, `occurredAt`, `corr
 5. With no lease, or an expired one, the requester gets a new lease with the request token.
 
 A granted lease is frozen.
+
+## Selection rule
+
+1. Entries whose `reviewBy` date has passed never run. The rationale lists them under `skippedForReview`.
+2. Each live entry, viewport, and browser forms one combination.
+3. Low, medium, and high count 1, 2, and 3. Priority points are 10 times the sum of the risk, traffic, and business levels.
+4. Staleness is the whole hours since the latest selection, capped at 168. A combination that never ran gets 168.
+5. The score is priority points plus staleness.
+6. The highest score wins. Ties break by entry id, viewport, and browser in ascending order.

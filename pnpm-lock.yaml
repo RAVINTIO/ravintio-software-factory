@@ -234,7 +234,11 @@ importers:
         specifier: workspace:*
         version: link:../test-support
 
-  src/domain: {}
+  src/domain:
+    devDependencies:
+      '@ravintio/test-support':
+        specifier: workspace:*
+        version: link:../test-support
 
   src/test-support:
     dependencies:

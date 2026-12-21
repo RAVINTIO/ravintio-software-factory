@@ -21,3 +21,21 @@ export type {
   TransitionEvent,
   TransitionRequest,
 } from "./types.ts";
+export { BROWSERS, CHECKS, LEVELS, VIEWPORTS, isHostAllowed, parseCatalogue } from "./catalogue.ts";
+export type {
+  Browser,
+  Catalogue,
+  CatalogueError,
+  CatalogueResult,
+  Check,
+  CoverageAuth,
+  CoverageEntry,
+  Level,
+  Viewport,
+} from "./catalogue.ts";
+export { MAX_STALENESS_HOURS, selectCoverage } from "./selection.ts";
+export type {
+  CoverageSelectionDecision,
+  LatestSelection,
+  SelectionRationale,
+} from "./selection.ts";

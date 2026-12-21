@@ -13,8 +13,8 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | Order | Feature id | Title | Outcome towards the north star | Status | PR |
 |-------|-----------|-------|-------------------------------|--------|----|
 | 1 | 0000001-walking-skeleton | Walking skeleton | A TypeScript monorepo with CI, mutation gates, and a domain state machine that moves one finding from Candidate to PR open with in-memory fakes | shipped | [#1](https://github.com/ravintio/ravintio-software-factory/pull/1) |
-| 2 | 0000002-durable-workflow-store | Durable workflow store | PostgreSQL holds transitions, audit events, leases, and idempotency keys, with transactional and retry-safe transitions | active | - |
-| 3 | 0000003-coverage-catalogue | Coverage catalogue | A versioned catalogue of journeys, roles, viewports, and allowed hosts that discovery selects from with a recorded rationale | planned | - |
+| 2 | 0000002-durable-workflow-store | Durable workflow store | PostgreSQL holds transitions, audit events, leases, and idempotency keys, with transactional and retry-safe transitions | shipped | [#2](https://github.com/ravintio/ravintio-software-factory/pull/2) |
+| 3 | 0000003-coverage-catalogue | Coverage catalogue | A versioned catalogue of journeys, roles, viewports, and allowed hosts that discovery selects from with a recorded rationale | active | - |
 | 4 | 0000004-browser-evidence-capture | Browser evidence capture | A discovery worker runs one catalogue journey in isolated Playwright, then stores bounded, redacted, hashed evidence as observations | planned | - |
 | 5 | 0000005-triage-and-deduplication | Triage and deduplication | A triage worker normalises observations, computes a deterministic deduplication key, and promotes, rejects, or defers each one with a reason | planned | - |
 | 6 | 0000006-model-gateway | Model gateway | A provider-neutral gateway validates every model output against a schema and records model, prompt version, cost, and failure | planned | - |
@@ -30,3 +30,5 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-21T08:15:53Z: 0000001-walking-skeleton set to active (first planned row).
 - 2026-12-21T08:51:30Z: 0000001-walking-skeleton set to shipped (PR 1 squashed into main).
 - 2026-12-21T08:51:41Z: 0000002-durable-workflow-store set to active (first planned row).
+- 2026-12-21T09:18:47Z: 0000002-durable-workflow-store set to shipped (PR 2 squashed into main).
+- 2026-12-21T09:18:59Z: 0000003-coverage-catalogue set to active (first planned row).

@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "account-settings",
+      "environment": "staging",
+      "allowedHosts": ["shop.staging.example.com"],
+      "auth": { "method": "test-account", "accountRef": "STAGING_SHOPPER" },
+      "startRoute": "/account/settings",
+      "setup": ["seed-shopper"],
+      "cleanup": ["reset-shopper"],
+      "viewports": ["desktop", "mobile"],
+      "browsers": ["chromium", "firefox"],
+      "checks": ["functional", "console", "accessibility"],
+      "risk": "high",
+      "traffic": "medium",
+      "businessPriority": "high",
+      "owner": "checkout-team",
+      "reviewBy": "2027-06-30"
+    },
+    {
+      "id": "checkout-guest",
+      "environment": "staging",
+      "allowedHosts": ["shop.staging.example.com"],
+      "auth": { "method": "none" },
+      "startRoute": "/checkout",
+      "setup": [],
+      "cleanup": [],
+      "viewports": ["desktop"],
+      "browsers": ["chromium", "webkit"],
+      "checks": ["functional", "network", "layout"],
+      "risk": "high",
+      "traffic": "high",
+      "businessPriority": "high",
+      "owner": "checkout-team",
+      "reviewBy": "2027-06-30"
+    },
+    {
+      "id": "search-results",
+      "environment": "staging",
+      "allowedHosts": ["search.staging.example.com", "shop.staging.example.com"],
+      "auth": { "method": "none" },
+      "startRoute": "/search?q=shoes",
+      "setup": [],
+      "cleanup": [],
+      "viewports": ["mobile", "tablet", "desktop"],
+      "browsers": ["chromium"],
+      "checks": ["console", "accessibility"],
+      "risk": "low",
+      "traffic": "high",
+      "businessPriority": "medium",
+      "owner": "discovery-team",
+      "reviewBy": "2027-06-30"
+    }
+  ]
+}

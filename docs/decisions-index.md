@@ -14,6 +14,9 @@
 | [ADR-0006](adr/0006-postgres-with-pg-and-sql-migrations.md) | PostgreSQL through pg with plain SQL migrations | accepted |
 | [ADR-0007](adr/0007-adapters-component.md) | An adapters component holds infrastructure code | accepted |
 | [ADR-0008](adr/0008-work-lease-model.md) | Work leases with expiry and compare-and-swap tokens | accepted |
+| [ADR-0009](adr/0009-coverage-catalogue-format.md) | A JSON coverage catalogue checked by a hand-written domain parser | accepted |
+| [ADR-0010](adr/0010-coverage-selection-scoring.md) | Score coverage combinations by priority and staleness | accepted |
+| [ADR-0011](adr/0011-coverage-selection-records.md) | Store coverage selections in an additive table owned by application | accepted |
 
 ## Status key
 

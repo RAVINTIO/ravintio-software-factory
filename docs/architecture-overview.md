@@ -4,7 +4,7 @@
 
 ## System Summary
 
-The north star is a system that discovers, triages, and prepares fixes for customer-visible web defects. The system holds the workflow core: a finding state machine, the use cases that apply it, and deterministic fakes. A demo walks one finding from Candidate to PrOpen. PostgreSQL adapters keep findings, events, and work leases durable.
+The north star is a system that discovers, triages, and prepares fixes for customer-visible web defects. The system holds the workflow core: a finding state machine, the use cases that apply it, and deterministic fakes. A demo walks one finding from Candidate to PrOpen. PostgreSQL adapters keep findings, events, work leases, and coverage selections durable. A versioned coverage catalogue lists the approved journeys and hosts. A scoring rule picks the next journey, viewport, and browser to test.
 
 ## Components
 
@@ -21,8 +21,9 @@ The north star is a system that discovers, triages, and prepares fixes for custo
 flowchart LR
     W[worker or demo] -->|use case call| A[application]
     A -->|decideTransition, createCandidate| D[domain]
-    A -->|decideLease| D
-    A -->|FindingStore, LeaseStore, Clock, IdGenerator, SecurityEventSink| P[port adapters]
+    A -->|decideLease, selectCoverage| D
+    C[coverage catalogue JSON] -->|parseCatalogue| D
+    A -->|FindingStore, LeaseStore, CoverageSelectionStore, Clock, IdGenerator, SecurityEventSink| P[port adapters]
     T[test-support] -.implements.-> P
     G[adapters] -.implements.-> P
     G -->|SQL| DB[(PostgreSQL)]
@@ -32,7 +33,7 @@ flowchart LR
 
 | Data Store | Owner | Consumers |
 |------------|-------|-----------|
-| Findings, transition events, idempotency records, work leases | application | adapters stores them through the ports |
+| Findings, transition events, idempotency records, work leases, coverage selections | application | adapters stores them through the ports |
 
 ## External Dependencies
 
@@ -52,3 +53,6 @@ flowchart LR
 - [ADR-0006](adr/0006-postgres-with-pg-and-sql-migrations.md): PostgreSQL through `pg` with plain SQL migrations.
 - [ADR-0007](adr/0007-adapters-component.md): a separate adapters component holds the PostgreSQL code.
 - [ADR-0008](adr/0008-work-lease-model.md): a work lease with a token and an expiry guards each finding.
+- [ADR-0009](adr/0009-coverage-catalogue-format.md): the catalogue is one JSON file, checked by a domain parser with no schema library.
+- [ADR-0010](adr/0010-coverage-selection-scoring.md): selection scores each combination by priority and staleness.
+- [ADR-0011](adr/0011-coverage-selection-records.md): coverage selections live in an additive table that application owns.

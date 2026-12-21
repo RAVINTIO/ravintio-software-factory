@@ -1,10 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type {
   CommitInput,
+  CoverageSelection,
+  CoverageSelectionStore,
   FindingStore,
   LeaseStore,
   Outcome,
 } from "@ravintio/application";
+import type { SelectionRationale } from "@ravintio/domain";
 import {
   POLICY_DECISION,
   createCandidate,
@@ -253,6 +256,110 @@ export function leaseStoreContract(
 
       expect(first).toEqual(lease("worker-a", "token-a"));
       expect(first).not.toBe(await current.store.get(FINDING_ID));
+    });
+  });
+}
+
+const SELECTED_AT_EARLY = "2027-01-01T00:00:00.000Z";
+const SELECTED_AT_LATE = "2027-01-01T01:00:00.000Z";
+
+function rationaleFor(skippedForReview: readonly string[] = []): SelectionRationale {
+  return {
+    score: 42,
+    priorityPoints: 30,
+    stalenessHours: 12,
+    neverRun: false,
+    combinations: 5,
+    skippedForReview,
+  };
+}
+
+function selectionFor(
+  id: string,
+  entryId: string,
+  viewport: CoverageSelection["viewport"],
+  browser: CoverageSelection["browser"],
+  selectedAt: string,
+  skippedForReview: readonly string[] = [],
+): CoverageSelection {
+  return {
+    id,
+    entryId,
+    viewport,
+    browser,
+    catalogueVersion: 1,
+    rationale: rationaleFor(skippedForReview),
+    correlationId: `corr-${id}`,
+    selectedAt,
+  };
+}
+
+export function coverageSelectionStoreContract(
+  name: string,
+  makeStore: () => Promise<Made<CoverageSelectionStore>>,
+): void {
+  describe(`req-010 ${name} coverage selection store contract`, () => {
+    let current: Made<CoverageSelectionStore>;
+
+    beforeEach(async () => {
+      current = await makeStore();
+    });
+
+    afterEach(async () => {
+      await current.close?.();
+    });
+
+    it("req-010 latest on an empty store returns an empty list", async () => {
+      expect(await current.store.latest()).toEqual([]);
+    });
+
+    it("req-010 record then latest returns an equal selection with its rationale", async () => {
+      const selection = selectionFor("sel-1", "checkout-guest", "desktop", "chromium", SELECTED_AT_EARLY, [
+        "legacy-login",
+        "old-cart",
+      ]);
+
+      await current.store.record(selection);
+
+      expect(await current.store.latest()).toEqual([selection]);
+      const [stored] = await current.store.latest();
+      expect(stored?.rationale).toEqual(selection.rationale);
+      expect(stored?.rationale.skippedForReview).toEqual(["legacy-login", "old-cart"]);
+    });
+
+    it("req-010 latest keeps only the newer of two selections of one combination, even when recorded newer-first", async () => {
+      const newer = selectionFor("sel-new", "checkout-guest", "desktop", "chromium", SELECTED_AT_LATE);
+      const older = selectionFor("sel-old", "checkout-guest", "desktop", "chromium", SELECTED_AT_EARLY);
+
+      await current.store.record(newer);
+      await current.store.record(older);
+
+      expect(await current.store.latest()).toEqual([newer]);
+    });
+
+    it("req-010 latest returns both selections when they are different combinations", async () => {
+      const first = selectionFor("sel-1", "checkout-guest", "desktop", "chromium", SELECTED_AT_EARLY);
+      const second = selectionFor("sel-2", "checkout-guest", "desktop", "webkit", SELECTED_AT_LATE);
+
+      await current.store.record(first);
+      await current.store.record(second);
+
+      const latest = await current.store.latest();
+      expect(latest).toHaveLength(2);
+      expect(latest).toEqual(expect.arrayContaining([first, second]));
+    });
+
+    it("req-010 a selection returned to the caller can be mutated without changing stored data", async () => {
+      const selection = selectionFor("sel-1", "search-results", "mobile", "chromium", SELECTED_AT_EARLY, [
+        "legacy-login",
+      ]);
+      await current.store.record(selection);
+
+      const returned = (await current.store.latest()) as unknown as Array<{ viewport: string; rationale: { skippedForReview: string[] } }>;
+      returned[0]!.viewport = "tablet";
+      returned[0]!.rationale.skippedForReview.push("mutated");
+
+      expect(await current.store.latest()).toEqual([selection]);
     });
   });
 }

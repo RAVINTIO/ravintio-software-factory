@@ -6,5 +6,7 @@ The test-support component provides deterministic fakes for every application po
 - `FixedClock`: the first call returns the start time. Each later call adds one second.
 - `SequentialIds`: `finding-1`, `finding-2`, and so on.
 - `InMemoryLeaseStore`: the token compare-and-swap rule of `LeaseStore`. It stores copies.
+- `InMemoryCoverageSelectionStore`: keeps every selection and returns the newest of each combination.
+- `exampleCatalogueText()` and `EXAMPLE_CATALOGUE_PATH`: the example catalogue in `fixtures/`.
 - `RecordingSecuritySink`: keeps each security event in `events`.
-- `fakeDependencies()`: all five fakes, with the clock starting at `FIXED_TIME`, `2026-01-01T00:00:00.000Z`.
+- `fakeDependencies()`: all six fakes, with the clock starting at `FIXED_TIME`, `2026-01-01T00:00:00.000Z`.

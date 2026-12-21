@@ -2,7 +2,7 @@
 id: "application"
 name: "Application"
 feature: "0000001-walking-skeleton"
-version: "0.2.0"
+version: "0.3.0"
 status: "active"
 type: "component-pack"
 domain: "defect-workflow"
@@ -13,10 +13,13 @@ responsibilities:
   - "Record candidates and apply transitions through the FindingStore port"
   - "Enforce optimistic concurrency and idempotency keys"
   - "Report role denials to the SecurityEventSink port"
+  - "Acquire and release work leases through the LeaseStore port"
+  - "Select and record the next coverage combination through the CoverageSelectionStore port"
+  - "Check a catalogue file for catalogue:check"
   - "Run the demo walk"
 
 exceptions:
-  - "No direct storage, network, or browser access"
+  - "No direct storage, network, or browser access. Only the two command scripts read files or write output"
   - "No state rules of its own beyond the domain decision"
 
 stack:
@@ -45,8 +48,8 @@ contract:
 data:
   ownsData: true
   dataContract: "src/application/docs/data-contract.md"
-  tables: ["findings", "transition_events", "idempotency_records", "work_leases"]
-  schemaVersion: "0.2.0"
+  tables: ["findings", "transition_events", "idempotency_records", "work_leases", "coverage_selections"]
+  schemaVersion: "0.3.0"
   migrationPath: "src/application/docs/migrations/"
 
 scope:
