@@ -233,4 +233,70 @@ describe("req-011-redaction-rules", () => {
       expect(redactText(text)).toEqual({ value: text, redactions: 0 });
     });
   });
+
+  describe("edge cases of the URL and text rules", () => {
+    it("returns a URL with no query and no user info unchanged", () => {
+      expect(redactUrl("https://shop.example.com")).toEqual({
+        value: "https://shop.example.com",
+        redactions: 0,
+      });
+    });
+
+    it("drops user info from a URL without a query and adds no empty query marker", () => {
+      expect(redactUrl("https://user:pw@shop.example.com/a")).toEqual({
+        value: "https://shop.example.com/a",
+        redactions: 1,
+      });
+    });
+
+    it("removes a password that has no user name as one redaction", () => {
+      const result = redactUrl("https://:pw@shop.example.com/");
+
+      expect(result).toEqual({ value: "https://shop.example.com/", redactions: 1 });
+    });
+
+    it("redacts a secret query name that has no value", () => {
+      const result = redactUrl("https://shop.example.com/a?token&page=2");
+
+      expect(result).toEqual({
+        value: "https://shop.example.com/a?token=[REDACTED]&page=2",
+        redactions: 1,
+      });
+    });
+
+    it("checks only the name before the first equals sign, so a secret word in the value does not count", () => {
+      const result = redactUrl("https://shop.example.com/a?q=session&page=2");
+
+      expect(result).toEqual({
+        value: "https://shop.example.com/a?q=session&page=2",
+        redactions: 0,
+      });
+    });
+
+    it("does not throw on a malformed percent-encoded query name and still checks the raw name", () => {
+      const result = redactUrl("https://shop.example.com/a?%E0=1&%E0token=abc");
+
+      expect(result).toEqual({
+        value: "https://shop.example.com/a?%E0=1&%E0token=[REDACTED]",
+        redactions: 1,
+      });
+    });
+
+    it("applies the text rules to a parsed URL that is not http or https", () => {
+      expect(redactUrl("ftp://files.example.com/a?token=abc")).toEqual({
+        value: "ftp://files.example.com/a?token=abc",
+        redactions: 0,
+      });
+      expect(redactUrl("mailto:ana@example.com")).toEqual({
+        value: "mailto:[REDACTED:email]",
+        redactions: 1,
+      });
+    });
+
+    it("matches a bearer value after a run of several spaces", () => {
+      const result = redactText("auth Bearer   abc");
+
+      expect(result).toEqual({ value: "auth Bearer [REDACTED]", redactions: 1 });
+    });
+  });
 });
