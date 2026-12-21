@@ -140,9 +140,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-21T11:11:44Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-21T11:15:59Z` |
+| Wall clock | `4` |
+| Wall clock (s) | `255` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
@@ -152,3 +152,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: clean clone: 1027 passed, 0 failed, mutation application 92.00 and domain 96.41 (2026-12-21T11:14:35Z)
 - Library audit: no dependency change, pnpm audit reports 0, no archetype gates installed (2026-12-21T11:14:35Z)
 - Docs edit pass: cycle 1: four claims corrected in three docs, prose-check exit 0 (2026-12-21T11:15:32Z)
+- Accepted: every criterion verified, no open critical or high finding (2026-12-21T11:15:59Z)
+- Complete: P3 (2026-12-21T11:15:59Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-21T11:15:59Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
