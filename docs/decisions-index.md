@@ -12,8 +12,8 @@
 | [ADR-0004](adr/0004-finding-data-ownership.md) | The application component owns finding state and events | accepted |
 | [ADR-0005](adr/0005-dev-advisory-overrides.md) | Override qs and minimatch under StrykerJS | accepted |
 | [ADR-0006](adr/0006-postgres-with-pg-and-sql-migrations.md) | PostgreSQL through pg with plain SQL migrations | proposed |
-| [ADR-0007](adr/0007-adapters-component.md) | A separate adapters component for PostgreSQL code | proposed |
-| [ADR-0008](adr/0008-work-lease-model.md) | A work lease with a token and an expiry | proposed |
+| [ADR-0007](adr/0007-adapters-component.md) | An adapters component holds infrastructure code | proposed |
+| [ADR-0008](adr/0008-work-lease-model.md) | Work leases with expiry and compare-and-swap tokens | proposed |
 
 ## Status key
 

@@ -20,7 +20,7 @@ The north star names PostgreSQL for durable workflow state. The adapters need tr
 
 - Use `pg` 8.23.1 with parameterised queries and no ORM.
 - Keep each schema change in a numbered SQL file in `src/adapters/migrations/`.
-- `migrate(pool)` takes `pg_advisory_lock`, applies unrecorded files in name order, and records each in `schema_migrations`.
+- `migrate(pool)` takes `pg_advisory_xact_lock` in one transaction, applies unrecorded files in name order, and records each in `schema_migrations`.
 - CI runs `postgres:19`, the newest tag on Docker Hub. The SQL also runs on PostgreSQL 16 for local work.
 
 ## Alternatives Considered
@@ -29,7 +29,7 @@ The north star names PostgreSQL for durable workflow state. The adapters need tr
 |-------------|------|------|-------------|
 | Drizzle or Prisma | Typed schema | Extra layer over a few tables, own migration tool | The version guard and locks read more clearly in SQL |
 | postgres.js | Fast, tagged templates | Smaller ecosystem than pg | pg is the reference driver |
-| A migration library | Ready-made | Another dependency for one small loop | A 40-line function covers it |
+| A migration library | Ready-made | Another dependency for one small loop | A 30-line function covers it |
 
 ## Consequences
 

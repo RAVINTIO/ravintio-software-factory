@@ -18,10 +18,10 @@ Brief section 5.4 says a fixer claims one promoted finding through a lease. Sect
 
 ## Decision
 
-- A lease holds holder, token, acquiredAt, and expiresAt. It is live while expiresAt is later than now.
+- A lease holds findingId, holder, token, acquiredAt, and expiresAt. It is live while expiresAt is later than now.
 - A live lease renews for its holder and keeps its token. Another holder gets `held`.
 - An expired lease goes to the next requester with a new token.
-- A ttl runs from 1 to 3600 seconds.
+- A ttl is a whole number from 1 to 3600 seconds.
 - Stores write a lease only when the stored token equals the token read before, or when no row exists.
 
 ## Alternatives Considered

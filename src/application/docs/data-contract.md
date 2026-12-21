@@ -47,12 +47,13 @@ version: "0.2.0"
 |--------|------|----------|---------|------------|
 | key | string | no | none | PK |
 | outcome | use case outcome | no | none | the first outcome for the key |
+| recordedAt | ISO-8601 string | no | none | PostgreSQL only, set to `now()` on insert |
 
 ### work_leases
 
 | Column | Type | Nullable | Default | Constraints |
 |--------|------|----------|---------|------------|
-| findingId | string | no | none | PK, FK to findings.id |
+| findingId | string | no | none | PK, a findings.id with no database FK |
 | holder | string | no | none | not empty |
 | token | string | no | none | not empty |
 | acquiredAt | ISO-8601 string | no | none | none |

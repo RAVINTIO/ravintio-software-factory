@@ -12,7 +12,7 @@ The north star is a system that discovers, triages, and prepares fixes for custo
 |-----------|------|---------|--------|
 | domain | library | Decides finding transitions by state and role and builds frozen events | active |
 | application | library | Applies domain decisions through ports with concurrency and idempotency checks | active |
-| test-support | library | Deterministic fakes and store contract suites for every application port | active |
+| test-support | library | Deterministic fakes for every application port, and contract suites for the two store ports | active |
 | adapters | library | PostgreSQL stores for findings and work leases, and schema migrations | active |
 
 ## Communication Patterns
