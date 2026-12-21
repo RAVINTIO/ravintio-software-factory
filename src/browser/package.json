@@ -1,0 +1,17 @@
+{
+  "name": "@ravintio/browser",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@ravintio/application": "workspace:*",
+    "@ravintio/domain": "workspace:*",
+    "playwright": "1.66.1"
+  },
+  "devDependencies": {
+    "@ravintio/test-support": "workspace:*"
+  }
+}
