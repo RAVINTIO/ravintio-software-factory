@@ -2,4 +2,4 @@
 
 Import from `@ravintio/test-support`. Each class export implements one application port. `fakeDependencies()` returns one of each, and `FIXED_TIME` holds its clock start. `InMemoryFindingStore` also exposes `allEvents()` for assertions.
 
-`findingStoreContract`, `leaseStoreContract`, and `coverageSelectionStoreContract` each take a name and a `makeStore` function. They define port behaviour as Vitest suites. The in-memory fakes and the PostgreSQL adapters both run them.
+`findingStoreContract`, `leaseStoreContract`, `coverageSelectionStoreContract`, `evidenceStoreContract`, and `observationStoreContract` each take a name and a `makeStore` function. They define port behaviour as Vitest suites. The in-memory fakes and the adapters both run them. `FakeJourneyRunner` keeps each request in `requests`.

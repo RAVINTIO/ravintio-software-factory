@@ -1,0 +1,84 @@
+# RAVINTIO Component Manifest
+id: "browser"
+name: "Browser"
+feature: "0000004-browser-evidence-capture"
+version: "0.4.0"
+status: "active"
+type: "component-pack"
+domain: "defect-workflow"
+summary: "Runs one coverage journey in Playwright Chromium behind the host check."
+systemContext: "A discovery worker passes a PlaywrightJourneyRunner to runDiscovery. It drives Chromium and reaches only the hosts of the selected entry."
+
+responsibilities:
+  - "Launch Chromium with a fresh context at the entry viewport"
+  - "Abort requests that fail isHostAllowed and list them"
+  - "Capture console messages, page errors, failed requests, and a screenshot"
+
+exceptions:
+  - "No redaction or storage. Application does both"
+  - "Reads no repository source code"
+
+stack:
+  language: "typescript"
+  runtime: "node"
+  framework: "none"
+  frontend: "none"
+  styling: "none"
+  componentLibrary: "none"
+  database: "none"
+  orm: "none"
+  testing: "vitest, playwright"
+  iac: "none"
+  cloud: "none"
+  compute: "none"
+  ci: "github-actions"
+
+contract:
+  apiSpec: ""
+  inputs: []
+  outputs: []
+  consumedBy: []
+  consumes: []
+  breakingChangePolicy: "requires-adr"
+
+data:
+  ownsData: false
+  dataContract: ""
+  tables: []
+  schemaVersion: "none"
+  migrationPath: ""
+
+scope:
+  inScope:
+    - "Chromium journeys that load the start route"
+  outOfScope:
+    - "Firefox, WebKit, video, and traces"
+  deferred:
+    - "Accessibility and layout checks, roadmap row 9"
+
+risk:
+  level: "low"
+  items: []
+
+quality:
+  testCoverage:
+    unit: 0
+    integration: 0
+    e2e: 0
+  techDebt:
+    - "ESLint waits for typescript-eslint support of TypeScript 7, roadmap row 9"
+  quirks: []
+
+pipeline:
+  templateVersion: "1.0.0"
+  featureMode: "greenfield"
+  domainKnowledgePath: "plan/current"
+
+metadata:
+  createdAt: "2026-12-21T10:00:22Z"
+  updatedAt: "2026-12-21T10:00:22Z"
+  createdBy: "agent"
+  lastModifiedBy: "agent"
+  skill: "ravintio-implement"
+  tool: "claude-code"
+  model: "primary tier"

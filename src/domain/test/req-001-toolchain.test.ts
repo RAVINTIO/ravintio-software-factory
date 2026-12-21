@@ -41,4 +41,12 @@ describe("req-001-workspace-and-ci: toolchain guard", () => {
     expect(workflow).toMatch(/image: postgres:19@sha256:[0-9a-f]{64}/);
     expect(workflow).toContain("REQUIRE_DATABASE: \"1\"");
   });
+
+  it("installs Chromium for the browser tests before pnpm check", () => {
+    const workflow = readFileSync(new URL(".github/workflows/ci.yml", root), "utf8");
+    const install = workflow.indexOf("playwright install --with-deps chromium");
+    expect(install).toBeGreaterThanOrEqual(0);
+    expect(install).toBeGreaterThan(workflow.indexOf("pnpm install --frozen-lockfile"));
+    expect(install).toBeLessThan(workflow.indexOf("pnpm check"));
+  });
 });

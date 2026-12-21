@@ -16,6 +16,11 @@ Import from `@ravintio/domain`.
 | `isHostAllowed(entry, url)` | function | True only for an HTTPS URL on a listed host with no user name or password |
 | `selectCoverage(catalogue, latest, now)` | function | Returns `selected` with a frozen rationale, or `none` with `no-live-entries` |
 | `MAX_STALENESS_HOURS` | constant | 168, the cap on staleness |
+| `VIEWPORT_SIZES` | constant | Frozen pixel size of each viewport |
+| `redactText(text)`, `redactUrl(url)`, `redactHeaders(headers)` | function | Return `{ value, redactions }`. See the redaction rules below |
+| `boundEvidence(raw, limits)` | function | Cuts lists and texts to the limits and drops an oversized screenshot. The result lists what it dropped |
+| `DEFAULT_EVIDENCE_LIMITS` | constant | 50 items per list, 2,048 characters per text, 2,000,000 screenshot bytes |
+| `JOURNEY_OUTCOMES` | constant | `completed`, `timeout`, `navigation-failed`, `page-crashed`, and `unsupported-browser` |
 
 ## Rejection order
 
@@ -50,3 +55,11 @@ A granted lease is frozen.
 4. Staleness is the whole hours since the latest selection, capped at 168. A combination that never ran gets 168.
 5. The score is priority points plus staleness.
 6. The highest score wins. Ties break by entry id, viewport, and browser in ascending order.
+
+## Redaction rules
+
+1. A listed credential header keeps its name. Its value becomes `[REDACTED]`.
+2. A URL loses its user name and password.
+3. A query or fragment value whose name holds a secret word becomes `[REDACTED]`.
+4. Text loses bearer values, JWTs, and emails. The URL rule applies to each URL in the text.
+5. Each removal adds 1 to `redactions`. No function changes its input.

@@ -9,5 +9,7 @@ The domain component decides whether a finding may move to a requested state. It
 - `decideLease` grants, renews, or refuses a work lease on a finding.
 - `parseCatalogue` checks a coverage catalogue and returns every error with its path.
 - `selectCoverage` scores each live catalogue combination and picks the next one to test.
+- `redactText`, `redactUrl`, and `redactHeaders` remove secrets and emails from evidence.
+- `boundEvidence` cuts evidence to its size limits.
 
 It does not store findings, read clocks, generate ids, read files, or report security events. The application component does those.

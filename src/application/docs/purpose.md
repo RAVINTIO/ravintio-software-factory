@@ -7,6 +7,8 @@ The application component applies domain decisions to stored findings. It is the
 - They commit the finding, its event, and the idempotency outcome in one step.
 - `acquireLease` and `releaseLease` apply the domain lease rule through the `LeaseStore` port.
 - `selectNextCoverage` asks the domain for the next coverage combination and records the selection.
+- `recordObservation` redacts and bounds journey evidence, stores the screenshot by digest, and records the observation.
+- `runDiscovery` selects a combination, runs it in Chromium, and reports each blocked request.
 - `checkCatalogueText` and `pnpm catalogue:check` report every error in a catalogue file.
 - `runDemoWalk` and `src/demo.ts` walk one finding from Candidate to PrOpen.
 

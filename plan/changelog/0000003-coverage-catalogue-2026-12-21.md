@@ -2,7 +2,7 @@
 
 **Feature:** Coverage catalogue
 **Version:** 0.3.0
-**PR:** pending. The north-star skill sets the link in its post-merge commit.
+**PR:** [#3](https://github.com/ravintio/ravintio-software-factory/pull/3). The north-star skill sets the link in its post-merge commit.
 
 ## What changed
 

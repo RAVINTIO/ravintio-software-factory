@@ -2,7 +2,7 @@
 id: "domain"
 name: "Domain"
 feature: "0000001-walking-skeleton"
-version: "0.3.0"
+version: "0.4.0"
 status: "active"
 type: "component-pack"
 domain: "defect-workflow"
@@ -15,6 +15,7 @@ responsibilities:
   - "Validate transition requests and return accepted events or named rejections"
   - "Decide work leases"
   - "Parse the coverage catalogue, check hosts, and score coverage combinations"
+  - "Redact secrets from evidence and cut evidence to its limits"
 
 exceptions:
   - "No storage, file, network, browser, model, or clock access"

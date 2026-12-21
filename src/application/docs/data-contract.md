@@ -2,14 +2,14 @@
 title: "Data Contract: Application"
 summary: "Defines the shape of the findings, events, idempotency records, leases, and coverage selections that application owns."
 status: "active"
-version: "0.3.0"
+version: "0.4.0"
 ---
 # Data Contract - Application
 
 **Component:** application
-**Feature:** 0000003-coverage-catalogue
+**Feature:** 0000004-browser-evidence-capture
 **Owner:** application
-**Schema Version:** 0.3.0
+**Schema Version:** 0.4.0
 
 > `src/adapters/migrations/` holds the PostgreSQL schema. The in-memory stores in `@ravintio/test-support` keep the same shape.
 
@@ -72,6 +72,27 @@ version: "0.3.0"
 | correlationId | string | no | none | not empty |
 | selectedAt | ISO-8601 string | no | none | none |
 
+### observations
+
+| Column | Type | Nullable | Default | Constraints |
+|--------|------|----------|---------|------------|
+| id | string | no | none | PK |
+| selectionId | string | no | none | a coverage_selections.id |
+| entryId, viewport, browser, catalogueVersion | as in coverage_selections | no | none | none |
+| startUrl | string | no | none | redacted |
+| outcome | Outcome | no | none | one of the five journey outcomes |
+| startedAt, finishedAt | ISO-8601 string | no | none | finishedAt not before startedAt |
+| environment | JSON | no | none | browser name, version, viewport size, and locale |
+| evidence | JSON | no | none | redacted and bounded console, page error, failed, and blocked lists |
+| artefacts | JSON | no | none | kind, SHA-256 digest, byte count, and media type of each artefact |
+| redactions | integer | no | 0 | at least 0 |
+| dropped | JSON | no | none | counts that the bounds dropped |
+| correlationId | string | no | none | not empty |
+
+### evidence files
+
+Each artefact lives under its SHA-256 digest in the evidence store. The digest in `observations.artefacts` names it.
+
 **Relationships:**
 - one to many from findings to transition_events via findingId
 - one to zero or one from findings to work_leases via findingId
@@ -81,6 +102,8 @@ version: "0.3.0"
 - A commit fails when the stored version differs from the expected version.
 - Events are append-only and never change.
 - Selections are append-only. `latest` returns the newest selection of each combination.
+- No store receives evidence before redaction and bounds.
+- An artefact digest equals the SHA-256 of its stored bytes.
 - A lease write succeeds only when the stored token equals the token the writer read, or no lease row exists.
 
 ## Migration History
@@ -90,3 +113,4 @@ version: "0.3.0"
 | M-001 | 0.1.0 | Initial in-memory shape | applied | no |
 | M-002 | 0.2.0 | PostgreSQL schema and work leases (`src/adapters/migrations/0001-initial-schema.sql`) | applied | no |
 | M-003 | 0.3.0 | Coverage selections (`src/adapters/migrations/0002-coverage-selections.sql`) | applied | no |
+| M-004 | 0.4.0 | Observations (`src/adapters/migrations/0003-observations.sql`) | applied | no |

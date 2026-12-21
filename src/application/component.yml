@@ -2,7 +2,7 @@
 id: "application"
 name: "Application"
 feature: "0000001-walking-skeleton"
-version: "0.3.0"
+version: "0.4.0"
 status: "active"
 type: "component-pack"
 domain: "defect-workflow"
@@ -15,6 +15,8 @@ responsibilities:
   - "Report role denials to the SecurityEventSink port"
   - "Acquire and release work leases through the LeaseStore port"
   - "Select and record the next coverage combination through the CoverageSelectionStore port"
+  - "Record redacted, bounded observations through the ObservationStore and EvidenceStore ports"
+  - "Run discovery through the JourneyRunner port and report blocked requests"
   - "Check a catalogue file for catalogue:check"
   - "Run the demo walk"
 

@@ -7,6 +7,7 @@ This repository builds a controlled system that discovers customer-visible web d
 - Node.js 26 LTS
 - pnpm 12
 - PostgreSQL 16 or later for the adapter tests. Set `DATABASE_URL` to a database the tests may write to. Without it, the adapter tests skip
+- Chromium for the browser tests. Run `pnpm --filter @ravintio/browser exec playwright install chromium`, or set `CHROMIUM_EXECUTABLE_PATH` to a local Chromium build
 
 ## Commands
 
@@ -27,5 +28,6 @@ Each brief package is a component under `src/` (ADR-0003).
 | `packages/application` | `src/application/` |
 | `packages/adapters` | `src/adapters/` |
 | `packages/test-support` | `src/test-support/` |
+| `packages/browser` | `src/browser/` |
 
 Later roadmap rows add the other brief packages and apps. See `docs/component-registry.md` for the current list and `docs/architecture-overview.md` for how they fit together.

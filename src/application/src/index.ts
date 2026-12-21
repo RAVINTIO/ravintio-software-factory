@@ -7,7 +7,18 @@ export type {
   CommitInput,
   CommitResult,
   Dependencies,
+  EvidencePutResult,
+  EvidenceStore,
+  Observation,
+  ObservationEnvironment,
+  ObservationStore,
+  RawJourney,
+  RecordObservationCommand,
+  RecordObservationOutcome,
+  StoredArtefact,
   FindingStore,
+  JourneyRequest,
+  JourneyRunner,
   AcquireLeaseCommand,
   IdGenerator,
   LeaseOutcome,
@@ -25,7 +36,10 @@ export { DEMO_STEPS, runDemoWalk } from "./demo-walk.ts";
 export type { DemoResult, DemoStep } from "./demo-walk.ts";
 export { acquireLease, releaseLease } from "./leases.ts";
 export { selectNextCoverage } from "./coverage.ts";
+export { recordObservation } from "./observations.ts";
 export { recordCandidate } from "./record-candidate.ts";
 export { transitionFinding } from "./transition-finding.ts";
 export { checkCatalogueText } from "./catalogue-check.ts";
 export type { CatalogueCheck } from "./catalogue-check.ts";
+export { DEFAULT_JOURNEY_TIMEOUT_MS, runDiscovery } from "./discovery.ts";
+export type { RunDiscoveryCommand, RunDiscoveryOutcome } from "./discovery.ts";
