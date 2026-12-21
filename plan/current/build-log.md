@@ -48,3 +48,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (error path): a signal with no message or an unknown entry becomes Rejected with a named reason [source: agent] (2026-12-21T10:42:08Z)
 - Scope Lock (cross-session continuity): keys, decisions, and sightings live in PostgreSQL, so a later worker merges into older findings [source: agent] (2026-12-21T10:42:08Z)
 - Scope Lock complete. All four scenario paths captured (2026-12-21T10:42:08Z)
+- Design confirmed: agent (2026-12-21T10:43:36Z)
+- Run speed: standard (2026-12-21T10:43:40Z)
+- Baseline: clean clone of 2b95551 ran pnpm check with PostgreSQL and Chromium. 869 passed, 0 failed (2026-12-21T10:43:40Z)
