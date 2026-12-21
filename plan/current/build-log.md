@@ -109,3 +109,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: REQ-010 (2026-12-21T09:39:56Z)
 - Done: REQ-010 test-writer (code, haiku, low, 2026-12-21T09:39:56Z)
 - In progress: REQ-010 implementer (2026-12-21T09:39:56Z) (2026-12-21T09:39:56Z)
+- GREEN: REQ-010 (2026-12-21T09:42:07Z)
+- Done: REQ-010 implementer (code, haiku, low, 2026-12-21T09:42:07Z)
+- Deviation: the agent typed the stored rationale as the domain SelectionRationale and cast one contract read through unknown (2026-12-21T09:42:07Z) (2026-12-21T09:42:07Z)
+- In progress: REQ-010 refactor (2026-12-21T09:42:07Z) (2026-12-21T09:42:07Z)

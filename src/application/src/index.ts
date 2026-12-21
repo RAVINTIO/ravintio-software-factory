@@ -1,5 +1,9 @@
 export type {
   Clock,
+  CoverageSelection,
+  CoverageSelectionStore,
+  SelectNextCoverageCommand,
+  SelectNextCoverageOutcome,
   CommitInput,
   CommitResult,
   Dependencies,
@@ -20,6 +24,7 @@ export type {
 export { DEMO_STEPS, runDemoWalk } from "./demo-walk.ts";
 export type { DemoResult, DemoStep } from "./demo-walk.ts";
 export { acquireLease, releaseLease } from "./leases.ts";
+export { selectNextCoverage } from "./coverage.ts";
 export { recordCandidate } from "./record-candidate.ts";
 export { transitionFinding } from "./transition-finding.ts";
 export { checkCatalogueText } from "./catalogue-check.ts";

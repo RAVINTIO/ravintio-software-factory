@@ -1,5 +1,6 @@
 import type { Dependencies } from "@ravintio/application";
 import { FixedClock } from "./fixed-clock.ts";
+import { InMemoryCoverageSelectionStore } from "./in-memory-coverage-selection-store.ts";
 import { InMemoryFindingStore } from "./in-memory-finding-store.ts";
 import { InMemoryLeaseStore } from "./in-memory-lease-store.ts";
 import { RecordingSecuritySink } from "./recording-security-sink.ts";
@@ -12,6 +13,7 @@ export function fakeDependencies(): Dependencies & {
   ids: SequentialIds;
   security: RecordingSecuritySink;
   leases: InMemoryLeaseStore;
+  coverage: InMemoryCoverageSelectionStore;
 } {
   return {
     store: new InMemoryFindingStore(),
@@ -19,5 +21,6 @@ export function fakeDependencies(): Dependencies & {
     ids: new SequentialIds("finding"),
     security: new RecordingSecuritySink(),
     leases: new InMemoryLeaseStore(),
+    coverage: new InMemoryCoverageSelectionStore(),
   };
 }

@@ -355,7 +355,7 @@ export function coverageSelectionStoreContract(
       ]);
       await current.store.record(selection);
 
-      const returned = (await current.store.latest()) as Array<{ viewport: string; rationale: { skippedForReview: string[] } }>;
+      const returned = (await current.store.latest()) as unknown as Array<{ viewport: string; rationale: { skippedForReview: string[] } }>;
       returned[0]!.viewport = "tablet";
       returned[0]!.rationale.skippedForReview.push("mutated");
 
