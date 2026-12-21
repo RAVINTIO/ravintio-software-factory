@@ -59,11 +59,28 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-21T11:28:40Z` |
+| End | `2026-12-21T11:33:15Z` |
+| Wall clock | `4` |
+| Wall clock (s) | `275` |
+| Model tier | primary |
+| Skills loaded | ravintio-north-star,ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Version: @anthropic-ai/sdk 1.23.0 latest at registry.npmjs.org (2026-12-21T11:33:15Z) (2026-12-21T11:33:15Z)
+- Complete: P1 (2026-12-21T11:33:15Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-21T11:33:15Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
 | Model tier | primary |
-| Skills loaded | ravintio-north-star,ravintio-orchestrator |
+| Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
