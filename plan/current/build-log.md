@@ -35,3 +35,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Baseline: clean clone of 4ba2430 started, output at scratchpad/baseline-7.txt (2026-12-21T11:55:53Z)
