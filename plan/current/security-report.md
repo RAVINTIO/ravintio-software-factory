@@ -20,7 +20,7 @@
 | S-003 | high | path traversal | adapters | A crafted digest could read a file outside the evidence folder | `FileEvidenceStore.get` in `src/adapters/src/file-evidence-store.ts` accepts only 64 lowercase hex characters before it joins a path. `put` names the file by the computed digest | mitigated |
 | S-004 | medium | injection | adapters | Observation fields reach SQL in `src/adapters/src/postgres-observation-store.ts` | Every value passes as a `$n` parameter. The column list is a constant | mitigated |
 | S-005 | medium | isolation | browser | State could carry over between journeys | Each run launches a new browser and context with service workers blocked and downloads off, then closes both in `finally` | mitigated |
-| S-006 | low | integrity | adapters | A crash during `put` can leave a partial file under a digest name. A later `put` keeps it | Write to a temporary name and rename. Roadmap row 8 holds evidence retention and can add this | open |
+| S-006 | low | integrity | adapters | A crash during `put` could leave a partial file under a digest name | `put` writes a temp file and renames it to the digest. A partial write never takes the digest name | mitigated |
 | S-007 | low | availability | browser | A page can log many events before the bounds cut them | The runner holds events until the run ends. `boundEvidence` cuts them before storage. Roadmap row 8 can cap them during the run | open |
 | S-008 | low | data exposure | domain | A secret in a form the rules do not know, such as an opaque token in plain text, stays in the evidence | The rules cover the named forms. Roadmap row 6 adds model-side redaction before any model call | open |
 
@@ -40,5 +40,5 @@
 
 ## Top actions before production
 
-1. Add evidence retention and an atomic write in `FileEvidenceStore` (row 8).
+1. Add evidence retention and temp-file clean-up (row 8).
 2. Redact again at the model gateway before any model sees evidence (row 6).
