@@ -16,5 +16,7 @@ The domain component decides whether a finding may move to a requested state. It
 - `checkOutput` and `checkOutputPolicy` check model output against a prompt's output schema, refusal field, and confidence cap.
 - `guardModelRequest` checks the caller's role, redacts the untrusted text, and refuses text over the prompt limit. `estimateCost` prices a call.
 - `checkPromptDefinition` checks a prompt definition before use.
+- `checkChangeSet` checks a proposed fix by a fixed change policy. `decideRegressionProof` decides whether the check results prove the fix.
+- `fixBranchName` and `renderPullRequest` give the branch name and the pull request text.
 
 It does not store findings, read clocks, generate ids, read files, or report security events. The application component does those.

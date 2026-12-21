@@ -11,6 +11,8 @@ The test-support component provides deterministic fakes for every application po
 - `InMemoryFindingSignalStore`: keeps one signal for each finding and refuses a second.
 - `InMemoryTriageStore`: sets the first finding of a key as its primary and counts distinct observations.
 - `ScriptedModelProvider`: returns queued responses in order and keeps each request in `requests`. An empty queue returns `failed` with `provider-error`.
+- `FakeFixWorkspaceFactory`: gives workspaces over a file map and answers checks from a queue. `failNext` makes the next `prepare` or `runCheck` throw.
+- `FakePullRequestHost`: keeps pull requests by branch, numbered from 1. `seed` adds an open one, and `failNext` makes the next `findOpen` or `open` throw.
 - `InMemoryModelCallStore`: keeps a copy of each model call and refuses a second call with the same id.
 - `FakeJourneyRunner`: returns a scripted raw journey with one blocked request by default.
 - `exampleCatalogueText()` and `EXAMPLE_CATALOGUE_PATH`: the example catalogue in `fixtures/`.

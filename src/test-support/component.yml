@@ -17,6 +17,7 @@ responsibilities:
   - "Fake journey runner"
   - "Fixed clock, sequential id generator, and recording security sink"
   - "Store contract suites and the example catalogue"
+  - "Fake fix workspace factory and fake pull request host"
 
 exceptions:
   - "Never used in production code paths"

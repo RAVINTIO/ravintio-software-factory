@@ -19,6 +19,7 @@ responsibilities:
   - "Extract and normalise signals and build the dedup basis"
   - "Classify signals and decide triage by a versioned policy"
   - "Check model output against a prompt contract and guard each model request"
+  - "Check a proposed fix by the change policy, decide the regression proof, and render the pull request text"
 
 exceptions:
   - "No storage, file, network, browser, model, or clock access"
