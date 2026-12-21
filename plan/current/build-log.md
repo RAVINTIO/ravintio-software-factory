@@ -106,3 +106,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Improve: REQ-012: cycle 1: recordObservation refuses unparseable timestamps (2026-12-21T10:17:01Z)
 - Improve: REQ-012: cycle 2: no change worth making (2026-12-21T10:17:01Z)
 - Tests run: REQ-012: four test-req-012 files, full suite 841 passed, domain mutation 95.36, application 89.14 (2026-12-21T10:17:02Z)
+- In progress: REQ-013 test-writer (2026-12-21T10:17:26Z)
