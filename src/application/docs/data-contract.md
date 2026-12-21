@@ -2,16 +2,16 @@
 title: "Data Contract: Application"
 summary: "Defines the shape of finding state, transition events, and idempotency records owned by the application component."
 status: "active"
-version: "0.1.0"
+version: "0.2.0"
 ---
 # Data Contract - Application
 
 **Component:** application
-**Feature:** 0000001-walking-skeleton
+**Feature:** 0000002-durable-workflow-store
 **Owner:** application
-**Schema Version:** 0.1.0
+**Schema Version:** 0.2.0
 
-> In roadmap row 1 the data lives in memory behind the `FindingStore` port. Row 2 maps it to PostgreSQL tables.
+> `src/adapters/migrations/` holds the PostgreSQL schema. `InMemoryFindingStore` and `InMemoryLeaseStore` keep the same shape in memory.
 
 ## Tables
 
@@ -48,16 +48,29 @@ version: "0.1.0"
 | key | string | no | none | PK |
 | outcome | use case outcome | no | none | the first outcome for the key |
 
+### work_leases
+
+| Column | Type | Nullable | Default | Constraints |
+|--------|------|----------|---------|------------|
+| findingId | string | no | none | PK, FK to findings.id |
+| holder | string | no | none | not empty |
+| token | string | no | none | not empty |
+| acquiredAt | ISO-8601 string | no | none | none |
+| expiresAt | ISO-8601 string | no | none | later than acquiredAt |
+
 **Relationships:**
 - one to many from findings to transition_events via findingId
+- one to zero or one from findings to work_leases via findingId
 
 ## Invariants
 - A commit writes the finding, its event, and its idempotency record together or not at all.
 - A commit fails when the stored version differs from the expected version.
 - Events are append-only and never change.
+- A lease write succeeds only when the stored token equals the token the writer read, or no lease row exists.
 
 ## Migration History
 
 | ID | Version | Description | Status | Destructive |
 |----|---------|------------|--------|------------|
 | M-001 | 0.1.0 | Initial in-memory shape | applied | no |
+| M-002 | 0.2.0 | PostgreSQL schema and work leases (`0001_initial.sql`) | proposed | no |

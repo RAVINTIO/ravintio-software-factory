@@ -12,3 +12,5 @@ components:
     path: "src/application/component.yml"
   - id: "test-support"
     path: "src/test-support/component.yml"
+  - id: "adapters"
+    path: "src/adapters/component.yml"
