@@ -106,3 +106,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: REQ-002 implementer (code, haiku, low, 2026-12-21T08:28:09Z)
 - In progress: REQ-002 refactor (2026-12-21T08:28:09Z) (2026-12-21T08:28:09Z)
 - Done: REQ-002 refactor (code, haiku, low, 2026-12-21T08:29:53Z)
+- Improve: REQ-002: cycle 1: candidate events dropped model: added three tests: suite pass (2026-12-21T08:29:59Z) (2026-12-21T08:29:59Z)
+- Tests run: REQ-002: test-req-002-finding-state-machine.test.ts, 458 passed, mutation 100 (2026-12-21T08:29:59Z) (2026-12-21T08:29:59Z)
