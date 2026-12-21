@@ -116,3 +116,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: REQ-017 test-writer (code, sonnet, low, 2026-12-21T10:59:25Z)
 - Tests run: REQ-017: three test-req-017 files fail on missing triageFinding and triageStoreContract, 191 existing tests pass (2026-12-21T10:59:25Z)
 - In progress: REQ-017 implementer, parallel with the REQ-015 refactor (2026-12-21T10:59:42Z)
+- Done: REQ-015 refactor (code, haiku, low, 2026-12-21T11:00:13Z)
+- Improve: REQ-015: cycle 1: no change worth making, two equivalent survivors remain (2026-12-21T11:00:13Z)
+- Tests run: REQ-015: domain 797 passed, domain mutation 96.41, triage-policy.ts 98.20 (2026-12-21T11:00:13Z)

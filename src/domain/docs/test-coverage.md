@@ -13,4 +13,4 @@
 | `test/test-req-014-signals-and-keys.test.ts` | Each signal category, order and cap, route and message rules, and the key basis |
 | `test/test-req-015-triage-policy.test.ts` | Each severity, confidence step, reject reason, promote threshold, and the policy version |
 
-Mutation score: 95.38 (break threshold 90). The surviving mutants in `catalogue.ts` and `selection.ts` change nothing a caller can observe.
+Mutation score: 96.41 (break threshold 90). The surviving mutants in `catalogue.ts`, `selection.ts`, and `triage-policy.ts` change nothing a caller can observe.
