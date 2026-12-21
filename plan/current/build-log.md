@@ -157,3 +157,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Rework: REQ-001 (U1): CI actions used floating tags, so ci.yml now pins each action to a commit of its latest release (2026-12-21T08:43:27Z) (2026-12-21T08:43:27Z)
 - Audit: re-run at P3 (6 moderate in qs and minimatch under StrykerJS, fixed by overrides, then 0) (2026-12-21T08:44:33Z)
 - Deviation: design Approved dependencies now lists the two overrides of ADR-0005. (2026-12-21T08:44:33Z)
+- In progress: P3 docs-edit cycle 1 (2026-12-21T08:44:44Z) (2026-12-21T08:44:44Z)
