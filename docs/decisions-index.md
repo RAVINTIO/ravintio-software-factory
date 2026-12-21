@@ -16,6 +16,6 @@
 
 | Status | Meaning |
 |--------|---------|
-| proposed | The run decided it, and ship accepts it |
+| proposed | The agent decided it in the current run. Ship sets it to accepted |
 | accepted | The decision stands |
 | superseded | A later ADR replaces it |

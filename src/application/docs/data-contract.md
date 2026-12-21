@@ -11,7 +11,7 @@ version: "0.1.0"
 **Owner:** application
 **Schema Version:** 0.1.0
 
-> In this row the data lives in memory behind the `FindingStore` port. Row 2 maps it to PostgreSQL tables.
+> In roadmap row 1 the data lives in memory behind the `FindingStore` port. Row 2 maps it to PostgreSQL tables.
 
 ## Tables
 

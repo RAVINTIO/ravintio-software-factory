@@ -158,3 +158,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Audit: re-run at P3 (6 moderate in qs and minimatch under StrykerJS, fixed by overrides, then 0) (2026-12-21T08:44:33Z)
 - Deviation: design Approved dependencies now lists the two overrides of ADR-0005. (2026-12-21T08:44:33Z)
 - In progress: P3 docs-edit cycle 1 (2026-12-21T08:44:44Z) (2026-12-21T08:44:44Z)
+- Done: P3 docs-edit cycle 1 (code, primary, low, 2026-12-21T08:46:27Z)
+- Docs edit pass: 8 docs changed in 1 cycle, prose-check exit 0 (2026-12-21T08:46:27Z) (2026-12-21T08:46:27Z)

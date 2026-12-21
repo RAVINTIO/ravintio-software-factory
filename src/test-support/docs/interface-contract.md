@@ -1,3 +1,3 @@
 # Test support - interface contract
 
-Import from `@ravintio/test-support`. Each export implements the application port of the same role. `InMemoryFindingStore` also exposes `allEvents()` for assertions.
+Import from `@ravintio/test-support`. Each class export implements one application port. `fakeDependencies()` returns one of each, and `FIXED_TIME` holds its clock start. `InMemoryFindingStore` also exposes `allEvents()` for assertions.

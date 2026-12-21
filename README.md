@@ -1,6 +1,6 @@
 # RAVINTIO Defect Discovery
 
-A controlled system that discovers customer-visible web defects, triages them, and prepares small pull requests for human review. The goal and limits are in `plan/north-star.md`. The full specification is in `Autonomous_Defect_Discovery_Full_Build_Brief.md`. The feature order is in `plan/roadmap.md`.
+This repository builds a controlled system that discovers customer-visible web defects, triages them, and prepares small pull requests for human review. The goal and limits are in `plan/north-star.md`. The full specification is in `Autonomous_Defect_Discovery_Full_Build_Brief.md`. The feature order is in `plan/roadmap.md`.
 
 ## Requirements
 

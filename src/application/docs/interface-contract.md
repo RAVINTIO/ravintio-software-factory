@@ -15,11 +15,11 @@ Import from `@ravintio/application`.
 |------|---------|
 | `committed` | The store holds the new finding and event |
 | `rejected` | The domain refused. Nothing changed |
-| `version-conflict` | The caller read a stale version. Read again and retry with a new key |
+| `version-conflict` | The caller read a stale version. Read the finding again and retry with its current version |
 | `not-found` | No finding has that id |
 | `invalid-command` | The idempotency key is blank |
 
-A seen key returns the stored committed outcome and writes nothing. The store keeps only committed outcomes. So a repeated refused request reaches the domain again, and a repeated role denial yields one security event per attempt.
+A seen key returns the stored outcome and writes nothing. The store keeps only committed outcomes. A repeated refused request therefore reaches the domain again. Each repeated role denial records one more security event.
 
 ## Ports
 
