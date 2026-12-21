@@ -74,9 +74,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-21T09:23:19Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-21T09:46:10Z` |
+| Wall clock | `22` |
+| Wall clock (s) | `1371` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -116,3 +116,23 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: REQ-010 refactor (code, haiku, low, 2026-12-21T09:43:49Z)
 - Improve: REQ-010: cycle 1: detail text test added, coverage.ts mutation 95 to 100 (2026-12-21T09:43:49Z) (2026-12-21T09:43:49Z)
 - Tests run: REQ-010: three REQ-010 test files, 744 passed, application mutation 87.00 (2026-12-21T09:43:49Z) (2026-12-21T09:43:49Z)
+- RED: U4 (docs, 2026-12-21T09:44:14Z)
+- GREEN: U4 (docs, 2026-12-21T09:44:47Z)
+- Done: U4 (docs, inline, none, 2026-12-21T09:44:47Z)
+- Tests run: full suite: 744 passed, 0 failed, mutation domain 94.19 and application 87.00 (2026-12-21T09:46:10Z) (2026-12-21T09:46:10Z)
+- Complete: P2 (2026-12-21T09:46:10Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-21T09:46:10Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
