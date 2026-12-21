@@ -3,6 +3,13 @@ export type { FindingState, Role } from "./states.ts";
 export { TRANSITIONS } from "./transitions.ts";
 export type { TransitionRule } from "./transitions.ts";
 export { createCandidate, decideTransition } from "./decide.ts";
+export { MAX_LEASE_SECONDS, decideLease, isLeaseLive } from "./lease.ts";
+export type {
+  Lease,
+  LeaseDecision,
+  LeaseRejectionReason,
+  LeaseRequest,
+} from "./lease.ts";
 export type {
   Accepted,
   CandidateRequest,
