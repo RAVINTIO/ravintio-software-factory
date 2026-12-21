@@ -35,3 +35,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Baseline: no suite yet. baselineCommand set to "true" in product.yml at design time (2026-12-21T08:17:45Z) (2026-12-21T08:17:45Z)
+- Adoption mode: greenfield (signal: no archive, no docs/about.md, no overrides, src/ holds only README.md). Version 0.1.0. (2026-12-21T08:17:45Z)
+- Product id: ravintio-defect-discovery, derived from the north star goal, written to product.yml at design time. (2026-12-21T08:17:45Z)
+- Backlog pickup: 0 entries. (2026-12-21T08:17:45Z)
+- P0 exchange (decomposition): Q: does the row fit the 8-point medium budget? / A: three requirements, workspace and CI (L, 4), domain state machine (M, 2), application use case and demo (M, 2), total 8 (source: discovery coaching). (2026-12-21T08:17:46Z)
+- P0 exchange (stack): Q: which stack? / A: Node 26 LTS, TypeScript 7 strict, pnpm 12 workspaces, Vitest 5, StrykerJS 10 vitest runner, GitHub Actions. No database in this row (source: north star limits, brief 7.1, discovery versions). (2026-12-21T08:17:46Z)
+- P0 exchange (layout): Q: brief section 8 names apps/ and packages/, the pack requires src/{component-id}/. Which? / A: src/{component-id}/ per pack, with brief package names as component ids (domain, application, test-support). Recorded in ADR (source: CLAUDE.md hard limit 2, brief section 8 says use a modular monorepo). (2026-12-21T08:17:46Z)
+- P0 exchange (scope): Q: what is out? / A: PostgreSQL, leases, queues, browser, model gateway, HTTP API, ESLint, Deferred state transitions. Leases and durability go to row 2 (source: roadmap). (2026-12-21T08:17:46Z)
+- P0 exchange (security): Q: auth and data class? / A: no network surface. Authority enforced in code by role per transition. Data class internal, no personal data (source: brief section 10). (2026-12-21T08:17:46Z)
+- P0 exchange (problem): Q: what does this row deliver? / A: a TypeScript monorepo with CI and mutation gates. A finding state machine walks from Candidate to PR open with fakes (source: roadmap row 1, brief 6, 8, 12). (2026-12-21T08:17:51Z)
+- P0 exchange (nfr): Q: measurable targets? / A: mutation score of 90 or more for domain and 80 or more for application. The CI job ends in under 10 minutes (source: brief 12). (2026-12-21T08:17:51Z)
