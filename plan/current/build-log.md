@@ -74,9 +74,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-21T10:46:11Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-21T11:11:44Z` |
+| Wall clock | `25` |
+| Wall clock (s) | `1533` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
@@ -132,3 +132,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: REQ-017 refactor (code, haiku, low, 2026-12-21T11:09:07Z)
 - Improve: REQ-017: cycle 1: six tests kill triage survivors, six unreachable guards remain (2026-12-21T11:09:07Z)
 - Tests run: REQ-017: application 128 passed, application mutation 92.00, triage.ts 93.86 (2026-12-21T11:09:07Z)
+- Tests run: full suite: 1027 passed, 0 failed, mutation application 92.00 and domain 96.41 (2026-12-21T11:11:37Z)
+- Complete: P2 (2026-12-21T11:11:44Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-21T11:11:44Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
