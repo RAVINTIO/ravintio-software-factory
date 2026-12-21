@@ -88,3 +88,18 @@ export type {
   TriageReason,
   TriageVerdict,
 } from "./triage-policy.ts";
+export { OUTPUT_ERROR_CODES, checkOutput, checkOutputPolicy } from "./model-output.ts";
+export type {
+  FieldSchema,
+  OutputCheck,
+  OutputError,
+  OutputErrorCode,
+  OutputRejection,
+  OutputSchema,
+  OutputValue,
+  OutputVerdict,
+  PromptDefinition,
+  PromptLimits,
+} from "./model-output.ts";
+export { PROMPT_LIMIT_RANGES, checkPromptDefinition, estimateCost, guardModelRequest } from "./model-request.ts";
+export type { GuardResult, ModelPricing, PromptProblem, TokenUsage } from "./model-request.ts";
