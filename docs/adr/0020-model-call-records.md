@@ -1,7 +1,7 @@
 ---
 title: "ADR 0020: Store each model call in an additive table owned by application"
 summary: "Migration 0006 adds model_calls with prompt identity, provider, model id, tokens, cost, latency, outcome, failure category, and a digest of the sent text."
-status: "proposed"
+status: "accepted"
 component: "application"
 version: "0.6.0"
 ---

@@ -2,7 +2,7 @@
 id: "domain"
 name: "Domain"
 feature: "0000001-walking-skeleton"
-version: "0.5.0"
+version: "0.6.0"
 status: "active"
 type: "component-pack"
 domain: "defect-workflow"

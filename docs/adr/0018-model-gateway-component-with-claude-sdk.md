@@ -1,7 +1,7 @@
 ---
 title: "ADR 0018: A model-gateway component holds provider adapters behind an application port"
 summary: "Application owns the provider-neutral ModelProvider port and callModel. A new model-gateway component holds the Claude adapter on the official SDK."
-status: "proposed"
+status: "accepted"
 component: "model-gateway"
 version: "0.6.0"
 ---

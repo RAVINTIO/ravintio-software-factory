@@ -1,7 +1,7 @@
 ---
 title: "ADR 0019: Model output must meet a versioned prompt contract checked by domain code"
 summary: "Each prompt declares a JSON schema subset, a refusal field, an optional confidence cap, roles, and limits. Domain code checks them with no schema library."
-status: "proposed"
+status: "accepted"
 component: "domain"
 version: "0.6.0"
 ---

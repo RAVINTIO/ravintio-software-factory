@@ -172,4 +172,4 @@ Each artefact lives under its SHA-256 digest in the evidence store. The digest i
 | M-004 | 0.4.0 | Observations (`src/adapters/migrations/0003-observations.sql`) | applied | no |
 | M-005 | 0.5.0 | Finding signals (`src/adapters/migrations/0004-finding-signals.sql`) | applied | no |
 | M-006 | 0.5.0 | Dedup keys, sightings, and triage decisions (`src/adapters/migrations/0005-triage.sql`) | applied | no |
-| M-007 | 0.6.0 | Model calls (`src/adapters/migrations/0006-model-calls.sql`) | proposed | no |
+| M-007 | 0.6.0 | Model calls (`src/adapters/migrations/0006-model-calls.sql`) | applied | no |
