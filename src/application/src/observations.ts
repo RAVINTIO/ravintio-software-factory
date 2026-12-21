@@ -15,6 +15,7 @@ import type {
 
 const BLANK_CORRELATION_ID_DETAIL = "correlationId must not be blank";
 const FINISHED_BEFORE_STARTED_DETAIL = "finishedAt must not be before startedAt";
+const INVALID_TIMESTAMP_DETAIL = "startedAt and finishedAt must be ISO-8601 timestamps";
 const SCREENSHOT_MEDIA_TYPE = "image/png";
 
 // Redacts text and URLs and keeps a running total of every redaction made.
@@ -43,7 +44,12 @@ export async function recordObservation(
   if (correlationId.trim() === "") {
     return Object.freeze({ kind: "invalid-command", detail: BLANK_CORRELATION_ID_DETAIL });
   }
-  if (Date.parse(raw.finishedAt) < Date.parse(raw.startedAt)) {
+  const startedAt = Date.parse(raw.startedAt);
+  const finishedAt = Date.parse(raw.finishedAt);
+  if (Number.isNaN(startedAt) || Number.isNaN(finishedAt)) {
+    return Object.freeze({ kind: "invalid-command", detail: INVALID_TIMESTAMP_DETAIL });
+  }
+  if (finishedAt < startedAt) {
     return Object.freeze({ kind: "invalid-command", detail: FINISHED_BEFORE_STARTED_DETAIL });
   }
 

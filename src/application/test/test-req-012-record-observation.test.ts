@@ -224,4 +224,20 @@ describe("req-012 record-observation: AC-5 invalid commands are refused and noth
 
     expect(outcome.kind).toBe("recorded");
   });
+
+  it("req-012 an unparseable startedAt or finishedAt is refused and records nothing", async () => {
+    const selection = await selectionFromCatalogue();
+    for (const times of [
+      { startedAt: "not a time", finishedAt: STARTED_AT },
+      { startedAt: STARTED_AT, finishedAt: "not a time" },
+    ]) {
+      const deps = fakeDependencies();
+      const outcome = await recordObservation(deps, commandWith(selection, times));
+      expect(outcome).toEqual({
+        kind: "invalid-command",
+        detail: "startedAt and finishedAt must be ISO-8601 timestamps",
+      });
+      await expect(deps.observations.recent(10)).resolves.toEqual([]);
+    }
+  });
 });
