@@ -114,3 +114,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Improve: REQ-020: cycle 1: application mutation 92.72, model-call.ts 96.59. Three survivors change only unspecified detail text (2026-12-21T11:40:29Z)
 - Done: REQ-018 refactor (code, sonnet, low, 2026-12-21T11:41:12Z)
 - Improve: REQ-018: cycle 2: model-output.ts 96.05 and model-request.ts 99.03. The 11 survivors left are equivalent (2026-12-21T11:41:12Z)
+- Tests run: full suite: 1123 passed, 0 failed. Mutation: domain 96.53, application 92.72 (2026-12-21T11:44:07Z)
