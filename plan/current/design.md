@@ -9,9 +9,9 @@
 
 ## Product Layer
 - User stories:
-  - US-001: As a maintainer, I run one install and one check command, so that every change gets type checks, tests, and mutation gates
   - US-001: As a maintainer, I run one check command, so that every change gets type checks, tests, and mutation gates
   - US-002: As a workflow owner, I rely on a pure state machine with one role per transition, so that no worker skips a stage
+  - US-003: As a reviewer, I run a demo that records each transition through fakes, so that I see who acted and why
 - Acceptance criteria confirmed: 6 (see `plan/current/feature-brief.md`)
 - Constraints: domain imports no browser, model, network, or persistence module. Current stable dependencies with a committed lockfile.
 - Integrations: none
