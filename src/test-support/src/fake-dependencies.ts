@@ -1,4 +1,4 @@
-import type { Clock } from "@ravintio/application";
+import type { Dependencies } from "@ravintio/application";
 import { FixedClock } from "./fixed-clock.ts";
 import { InMemoryFindingStore } from "./in-memory-finding-store.ts";
 import { InMemoryLeaseStore } from "./in-memory-lease-store.ts";
@@ -7,10 +7,15 @@ import { SequentialIds } from "./sequential-ids.ts";
 
 export const FIXED_TIME = "2026-01-01T00:00:00.000Z";
 
-export function fakeDependencies() {
+export function fakeDependencies(): Dependencies & {
+  store: InMemoryFindingStore;
+  ids: SequentialIds;
+  security: RecordingSecuritySink;
+  leases: InMemoryLeaseStore;
+} {
   return {
     store: new InMemoryFindingStore(),
-    clock: new FixedClock(FIXED_TIME) as Clock,
+    clock: new FixedClock(FIXED_TIME),
     ids: new SequentialIds("finding"),
     security: new RecordingSecuritySink(),
     leases: new InMemoryLeaseStore(),
