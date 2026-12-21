@@ -115,3 +115,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: REQ-017 (2026-12-21T10:59:25Z)
 - Done: REQ-017 test-writer (code, sonnet, low, 2026-12-21T10:59:25Z)
 - Tests run: REQ-017: three test-req-017 files fail on missing triageFinding and triageStoreContract, 191 existing tests pass (2026-12-21T10:59:25Z)
+- In progress: REQ-017 implementer, parallel with the REQ-015 refactor (2026-12-21T10:59:42Z)
