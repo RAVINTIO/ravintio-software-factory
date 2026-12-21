@@ -1,6 +1,7 @@
 import type pg from "pg";
 import type { CommitInput, CommitResult, FindingStore, Outcome } from "@ravintio/application";
 import type { Finding, FindingState, ModelMetadata, Role, TransitionEvent } from "@ravintio/domain";
+import { withTransaction } from "./transaction.ts";
 
 type FindingRow = {
   id: string;
@@ -48,10 +49,7 @@ export class PostgresFindingStore implements FindingStore {
 
   async commit(input: CommitInput): Promise<CommitResult> {
     const { finding, event, expectedVersion, idempotencyKey, outcome } = input;
-    const client = await this.pool.connect();
-    try {
-      await client.query("BEGIN");
-
+    return withTransaction<CommitResult>(this.pool, async (client) => {
       const guarded =
         expectedVersion === 0
           ? await client.query(
@@ -64,12 +62,14 @@ export class PostgresFindingStore implements FindingStore {
             );
 
       if (guarded.rowCount !== 1) {
-        await client.query("ROLLBACK");
         const actual = await client.query<{ version: number }>(
           "SELECT version FROM findings WHERE id = $1",
           [finding.id],
         );
-        return { kind: "version-conflict", actualVersion: actual.rows[0]?.version ?? 0 };
+        return {
+          commit: false,
+          value: { kind: "version-conflict", actualVersion: actual.rows[0]?.version ?? 0 },
+        };
       }
 
       await client.query(
@@ -98,14 +98,8 @@ export class PostgresFindingStore implements FindingStore {
         [idempotencyKey, JSON.stringify(outcome)],
       );
 
-      await client.query("COMMIT");
-      return { kind: "ok" };
-    } catch (error) {
-      await client.query("ROLLBACK");
-      throw error;
-    } finally {
-      client.release();
-    }
+      return { commit: true, value: { kind: "ok" } };
+    });
   }
 
   async get(findingId: string): Promise<Finding | undefined> {

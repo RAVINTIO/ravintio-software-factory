@@ -114,3 +114,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: REQ-007 (2026-12-21T09:08:23Z)
 - Done: REQ-007 implementer (code, haiku, low, 2026-12-21T09:08:23Z)
 - In progress: REQ-007 refactor (2026-12-21T09:08:23Z) (2026-12-21T09:08:23Z)
+- Done: REQ-007 refactor (code, haiku, low, 2026-12-21T09:09:10Z)
+- Improve: REQ-007: cycle 1: no change worth making, guarded writes hold under the 10-way race (2026-12-21T09:09:10Z) (2026-12-21T09:09:10Z)
+- Tests run: REQ-007: postgres adapter and in-memory contract tests, 35 passed (2026-12-21T09:09:10Z) (2026-12-21T09:09:11Z)

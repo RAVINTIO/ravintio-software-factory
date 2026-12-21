@@ -1,5 +1,6 @@
 import { readFile, readdir } from "node:fs/promises";
 import type pg from "pg";
+import { withTransaction } from "./transaction.ts";
 
 // Advisory lock key that serialises concurrent migrate() calls.
 const MIGRATION_LOCK_KEY = "7420111001";
@@ -8,9 +9,7 @@ export async function migrate(pool: pg.Pool): Promise<void> {
   const dir = new URL("../migrations/", import.meta.url);
   const files = (await readdir(dir)).filter((file) => file.endsWith(".sql")).sort();
 
-  const client = await pool.connect();
-  try {
-    await client.query("BEGIN");
+  await withTransaction(pool, async (client) => {
     await client.query("SELECT pg_advisory_xact_lock($1::bigint)", [MIGRATION_LOCK_KEY]);
     await client.query(
       "CREATE TABLE IF NOT EXISTS schema_migrations (id text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())",
@@ -26,11 +25,6 @@ export async function migrate(pool: pg.Pool): Promise<void> {
       await client.query(sql);
       await client.query("INSERT INTO schema_migrations (id) VALUES ($1)", [file]);
     }
-    await client.query("COMMIT");
-  } catch (error) {
-    await client.query("ROLLBACK");
-    throw error;
-  } finally {
-    client.release();
-  }
+    return { commit: true, value: undefined };
+  });
 }
