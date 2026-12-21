@@ -7,10 +7,11 @@ This repository builds a controlled system that discovers customer-visible web d
 1. Discovery runs one catalogue journey in Chromium and stores redacted, bounded evidence.
 2. It records one Candidate finding for each signal in that evidence.
 3. Triage merges repeats under one dedup key. It promotes a finding to Ready, defers it, or rejects it by `triage-policy/v1`.
+4. The fixer reproduces a Ready finding and asks the model for one source change and one test. A fixed policy checks the change, and a regression proof runs the test before and after it. The fixer then opens one pull request for human review.
 
-A model gateway serves later workers. It refuses a caller outside the prompt's role list and redacts the input. Only output that meets the prompt contract counts as a proposal.
+A model gateway serves the fixer. It refuses a caller outside the prompt's role list and redacts the input. Only output that meets the prompt contract counts as a proposal.
 
-No step merges, deploys, or releases code.
+No step merges, deploys, or releases code. The fixer stops at an open pull request.
 
 ## Requirements
 
@@ -40,5 +41,6 @@ Each brief package is a component under `src/` (ADR-0003).
 | `packages/test-support` | `src/test-support/` |
 | `packages/browser` | `src/browser/` |
 | `packages/model-gateway` | `src/model-gateway/` |
+| `packages/repository` | `src/repository/` |
 
 Later roadmap rows add the other brief packages and apps. See `docs/component-registry.md` for the current list and `docs/architecture-overview.md` for how they fit together.
