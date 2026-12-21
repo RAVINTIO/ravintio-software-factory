@@ -7,3 +7,7 @@ A manifest with `mode: starter` reports breaches as warnings. Rewrite the doc, t
 ## Docs
 
 - `docs/adr/`: one decision record per file. Manifest: `adr.yml`.
+- `docs/architecture-overview.md`: components, communication, and data ownership.
+- `docs/component-registry.md`: one row per component.
+- `docs/dependency-graph.md`: import direction between components.
+- `docs/decisions-index.md`: one row per ADR.

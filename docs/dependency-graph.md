@@ -1,0 +1,18 @@
+# Dependency Graph
+
+> This doc shows which component imports which. Its manifest in `docs/manifest/` fixes its scope.
+
+## Graph
+
+```mermaid
+flowchart LR
+    application --> domain
+    test-support --> application
+    test-support --> domain
+    application -.dev and demo only.-> test-support
+```
+
+## Rules
+
+- The domain imports nothing outside its own files.
+- Production code in application never imports test-support. Only its tests and `src/demo.ts` do.

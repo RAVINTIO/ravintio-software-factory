@@ -3,7 +3,7 @@ id: "application"
 name: "Application"
 feature: "0000001-walking-skeleton"
 version: "0.1.0"
-status: "planned"
+status: "active"
 type: "component-pack"
 domain: "defect-workflow"
 summary: "Applies domain transition decisions to findings through ports."
@@ -66,8 +66,10 @@ quality:
     unit: 0
     integration: 0
     e2e: 0
-  techDebt: []
-  quirks: []
+  techDebt:
+    - "ESLint waits for typescript-eslint support of TypeScript 7, roadmap row 9"
+  quirks:
+    - "pnpm demo imports test-support fakes from a dev dependency"
 
 pipeline:
   templateVersion: "1.0.0"
@@ -76,9 +78,9 @@ pipeline:
 
 metadata:
   createdAt: "2026-12-21T08:22:14Z"
-  updatedAt: "2026-12-21T08:22:14Z"
+  updatedAt: "2026-12-21T08:40:20Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
-  skill: "ravintio-plan"
+  skill: "ravintio-implement"
   tool: "claude-code"
   model: "primary tier"

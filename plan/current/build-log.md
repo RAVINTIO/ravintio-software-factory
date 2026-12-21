@@ -132,3 +132,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Improve: REQ-004: cycle 2: no change worth making (2026-12-21T08:38:25Z) (2026-12-21T08:38:25Z)
 - Tests run: REQ-004: test-req-004-demo-walk.test.ts, application mutation 94.17 (2026-12-21T08:38:25Z) (2026-12-21T08:38:25Z)
 - Done: REQ-004 refactor (code, primary, low, 2026-12-21T08:38:30Z)
+- RED: U5 (docs, 2026-12-21T08:38:49Z)
+- GREEN: U5 (docs, 2026-12-21T08:40:38Z)
+- Done: U5 (docs, primary, low, 2026-12-21T08:40:38Z)

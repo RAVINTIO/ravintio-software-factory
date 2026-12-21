@@ -1,7 +1,7 @@
 ---
 title: "Data Contract: Application"
 summary: "Defines the shape of finding state, transition events, and idempotency records owned by the application component."
-status: "draft"
+status: "active"
 version: "0.1.0"
 ---
 # Data Contract - Application
