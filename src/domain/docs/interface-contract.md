@@ -81,3 +81,18 @@ A granted lease is frozen.
 4. A medium signal with 3 or more sightings on medium or high traffic gives `promote` with `repeat-threshold-met`.
 5. Every other signal gives `defer` with `below-threshold`.
 6. Confidence is low for 1 sighting, medium for 2, and high for 3 or more. Each verdict carries `triage-policy/v1`.
+
+## Model output contract
+
+1. `checkOutput(schema, text)` parses the text as JSON. Text that does not parse, such as a fenced block, gives `not-json`. A value that is not an object gives `not-object`.
+2. The check tests each schema field for its type, enum, length, range, and item count. A key outside the schema gives `extra-field`. The check lists every error with its path.
+3. A valid value comes back as a frozen copy.
+4. `checkOutputPolicy(prompt, text)` gives `accepted`, `refused` when the refusal field is true, or `rejected`. The rejection reason is `incomplete` when every error is `missing-field`, and `malformed` otherwise.
+5. A confidence above the prompt's cap gives `rejected` with `overconfident`.
+
+## Model request guard
+
+1. `guardModelRequest(prompt, role, text)` gives `denied` with `role-not-allowed` for a role outside the prompt's list.
+2. It redacts the text with `redactText` first. Redacted text over `maxInputChars` gives `rejected` with `input-too-large`. The guard never truncates.
+3. `estimateCost(usage, pricing)` takes prices per million tokens and rounds to 6 decimal places.
+4. `checkPromptDefinition(prompt)` lists `blank-field`, `no-roles`, `limit-out-of-range`, `bad-refusal-field`, and `bad-confidence-field` problems with their paths.

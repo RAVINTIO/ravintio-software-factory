@@ -11,6 +11,13 @@ export type {
   EvidenceStore,
   FindingSignal,
   FindingSignalStore,
+  ModelCall,
+  ModelCallOutcome,
+  ModelCallStore,
+  ModelFailureCategory,
+  ModelProvider,
+  ModelRequest,
+  ModelResponse,
   Observation,
   ObservationEnvironment,
   ObservationStore,
@@ -51,3 +58,6 @@ export { DEFAULT_JOURNEY_TIMEOUT_MS, runDiscovery } from "./discovery.ts";
 export type { RunDiscoveryCommand, RunDiscoveryOutcome } from "./discovery.ts";
 export { triageFinding } from "./triage.ts";
 export type { TriageFindingCommand, TriageFindingOutcome } from "./triage.ts";
+export { MODEL_FAILURE_CATEGORIES } from "./ports.ts";
+export { callModel } from "./model-call.ts";
+export type { CallModelCommand, CallModelOutcome, ModelGatewayConfig } from "./model-call.ts";

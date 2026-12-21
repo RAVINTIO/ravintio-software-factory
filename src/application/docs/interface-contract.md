@@ -41,9 +41,11 @@ A seen key returns the stored outcome and writes nothing. The store keeps only c
 | `JourneyRunner` | `run(request)` loads the start URL and returns a raw journey |
 | `FindingSignalStore` | `record` stores one signal for each Candidate and refuses a second for the same finding. `get(findingId)` reads it back |
 | `TriageStore` | `register(key, findingId, observationId, at)` returns the primary and the count of distinct observations. `record` appends a decision. `decisions(findingId)` lists them by time, then by record order |
+| `ModelProvider` | `complete(request)` returns `completed` with text and tokens, or `failed` with one of 8 categories |
+| `ModelCallStore` | `record` refuses a second call with the same id. `get(id)` reads one. `forCorrelation(id)` lists calls by start time, then by id |
 | `Clock` | `now()` returns an ISO-8601 time |
 | `IdGenerator` | `next()` returns a new finding id or lease token |
-| `SecurityEventSink` | `record(event)` stores one `denied-transition` or `blocked-request` event |
+| `SecurityEventSink` | `record(event)` stores one `denied-transition`, `blocked-request`, or `denied-model-call` event |
 
 ## Demo
 
@@ -61,3 +63,16 @@ A seen key returns the stored outcome and writes nothing. The store keeps only c
 6. Each outcome records one decision with `triage-policy/v1`, the classification, and the sighting count.
 
 A transition that does not commit throws. Each move carries an idempotency key, so a retry after a crash replays the moves that already committed.
+
+## Model call
+
+`callModel(deps, { prompt, untrusted, actorId, role, correlationId, config })` runs one model call.
+
+1. A blank actor, correlation id, or model id, or a prompt problem, gives `invalid-command` and records nothing.
+2. A role outside the prompt's list gives `denied`. It records a `denied-model-call` security event and reaches no provider.
+3. Redacted text over the prompt limit gives `rejected` with `input-too-large`. No provider call runs.
+4. A provider failure gives `failed` with its category and zero tokens.
+5. Otherwise the output policy decides `accepted`, `refused`, or `rejected`. Only `accepted` returns the output.
+6. Each outcome but `invalid-command` records one call. A call that reaches the provider also records latency, tokens, cost, and a SHA-256 digest of the sent text. The record never holds the text.
+
+The output is a proposal only. `callModel` moves no finding.

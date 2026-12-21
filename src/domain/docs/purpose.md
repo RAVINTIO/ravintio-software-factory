@@ -13,5 +13,8 @@ The domain component decides whether a finding may move to a requested state. It
 - `boundEvidence` cuts evidence to its size limits.
 - `extractSignals`, `normaliseSignal`, and `dedupBasis` turn evidence into signals and the basis of a dedup key.
 - `decideTriage` classifies a signal and promotes, defers, or rejects it by `triage-policy/v1`.
+- `checkOutput` and `checkOutputPolicy` check model output against a prompt's output schema, refusal field, and confidence cap.
+- `guardModelRequest` checks the caller's role, redacts the untrusted text, and refuses text over the prompt limit. `estimateCost` prices a call.
+- `checkPromptDefinition` checks a prompt definition before use.
 
 It does not store findings, read clocks, generate ids, read files, or report security events. The application component does those.

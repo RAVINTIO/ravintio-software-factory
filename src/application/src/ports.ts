@@ -12,6 +12,7 @@ import type {
   Lease,
   LeaseRejectionReason,
   ModelMetadata,
+  OutputValue,
   RawEvidence,
   RejectionReason,
   Reproducibility,
@@ -48,6 +49,14 @@ export type SecurityEvent =
       readonly selectionId: string;
       readonly method: string;
       readonly url: string;
+      readonly correlationId: string;
+    }
+  | {
+      readonly kind: "denied-model-call";
+      readonly occurredAt: string;
+      readonly actorId: string;
+      readonly role: Role;
+      readonly promptId: string;
       readonly correlationId: string;
     };
 
@@ -148,6 +157,8 @@ export type Dependencies = {
   readonly journeys: JourneyRunner;
   readonly signals: FindingSignalStore;
   readonly triage: TriageStore;
+  readonly models: ModelProvider;
+  readonly modelCalls: ModelCallStore;
 };
 
 export type RecordCandidateCommand = {
@@ -301,4 +312,59 @@ export type TriageStore = {
   record(decision: TriageDecision): Promise<void>;
   // Record order.
   decisions(findingId: string): Promise<readonly TriageDecision[]>;
+};
+
+// req-020: the model gateway ports.
+export const MODEL_FAILURE_CATEGORIES = Object.freeze([
+  "timeout", "rate-limited", "auth", "invalid-request", "provider-error", "network", "refusal", "truncated",
+] as const);
+export type ModelFailureCategory = (typeof MODEL_FAILURE_CATEGORIES)[number];
+
+export type ModelRequest = {
+  readonly modelId: string;
+  readonly instructions: string;
+  readonly untrusted: string;
+  readonly maxOutputTokens: number;
+  readonly timeoutMs: number;
+};
+
+export type ModelResponse =
+  | { readonly kind: "completed"; readonly text: string; readonly inputTokens: number; readonly outputTokens: number }
+  | { readonly kind: "failed"; readonly category: ModelFailureCategory; readonly detail: string };
+
+export type ModelProvider = {
+  readonly name: string;
+  complete(request: ModelRequest): Promise<ModelResponse>;
+};
+
+export type ModelCallOutcome = "accepted" | "refused" | "rejected" | "failed" | "denied";
+
+export type ModelCall = {
+  readonly id: string;
+  readonly promptId: string;
+  readonly promptVersion: string;
+  readonly provider: string;
+  readonly modelId: string;
+  readonly actorId: string;
+  readonly role: Role;
+  readonly correlationId: string;
+  readonly startedAt: string;
+  readonly latencyMs: number;
+  readonly inputDigest: string;
+  readonly redactions: number;
+  readonly inputTokens: number;
+  readonly outputTokens: number;
+  readonly estimatedCostUsd: number;
+  readonly outcome: ModelCallOutcome;
+  readonly reason: string | null;
+  readonly failureCategory: ModelFailureCategory | null;
+  readonly output: OutputValue | null;
+};
+
+export type ModelCallStore = {
+  // Rejects a second call with the same id.
+  record(call: ModelCall): Promise<void>;
+  get(id: string): Promise<ModelCall | undefined>;
+  // startedAt ascending, ties by id.
+  forCorrelation(correlationId: string): Promise<readonly ModelCall[]>;
 };

@@ -2,7 +2,7 @@
 id: "adapters"
 name: "Adapters"
 feature: "0000002-durable-workflow-store"
-version: "0.5.0"
+version: "0.6.0"
 status: "active"
 type: "component-pack"
 domain: "defect-workflow"
@@ -14,6 +14,7 @@ responsibilities:
   - "Store work leases in PostgreSQL through LeaseStore"
   - "Store observations in PostgreSQL through ObservationStore"
   - "Store finding signals, dedup keys, sightings, and triage decisions in PostgreSQL"
+  - "Store model call records in PostgreSQL through ModelCallStore"
   - "Store evidence files by SHA-256 digest through EvidenceStore"
   - "Apply schema migrations under an advisory lock"
 

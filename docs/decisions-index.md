@@ -23,6 +23,9 @@
 | [ADR-0015](adr/0015-discovery-records-one-candidate-per-signal.md) | Discovery records one Candidate per signal | accepted |
 | [ADR-0016](adr/0016-versioned-dedup-key.md) | A versioned deduplication key over normalised signals | accepted |
 | [ADR-0017](adr/0017-triage-policy-v1.md) | Triage policy v1 promotes repeated defects only | accepted |
+| [ADR-0018](adr/0018-model-gateway-component-with-claude-sdk.md) | A model-gateway component holds provider adapters behind an application port | accepted |
+| [ADR-0019](adr/0019-model-output-contract.md) | Model output must meet a versioned prompt contract checked by domain code | accepted |
+| [ADR-0020](adr/0020-model-call-records.md) | Store each model call in an additive table owned by application | accepted |
 
 ## Status key
 

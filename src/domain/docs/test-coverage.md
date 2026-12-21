@@ -12,5 +12,7 @@
 | `test/test-req-013-viewport-sizes.test.ts` | The size of each viewport |
 | `test/test-req-014-signals-and-keys.test.ts` | Each signal category, order and cap, route and message rules, and the key basis |
 | `test/test-req-015-triage-policy.test.ts` | Each severity, confidence step, reject reason, promote threshold, and the policy version |
+| `test/test-req-018-output-contract.test.ts` | Each output error code and path, error order, frozen values, and each policy outcome |
+| `test/test-req-019-request-guard.test.ts` | Role denial, redaction before the size check, the cost rounding, and each prompt problem code |
 
-Mutation score: 96.41 (break threshold 90). The surviving mutants in `catalogue.ts`, `selection.ts`, and `triage-policy.ts` change nothing a caller can observe.
+Mutation score: 96.53 (break threshold 90). The surviving mutants in `catalogue.ts`, `selection.ts`, `triage-policy.ts`, `model-output.ts`, and `model-request.ts` change nothing a caller can observe.
