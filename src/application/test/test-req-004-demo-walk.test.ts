@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { DEMO_STEPS, runDemoWalk, type DemoStep } from "@ravintio/application";
 import { fakeDependencies } from "@ravintio/test-support";
 
-const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
+const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 const parseLines = (lines: readonly string[]): Array<Record<string, unknown>> =>
   lines.map((line) => JSON.parse(line) as Record<string, unknown>);
@@ -60,8 +60,8 @@ describe("req-004-demo-walk: AC-1a demo prints the full walk", () => {
 
 describe("req-004-demo-walk: AC-1b demo command runs as a process", () => {
   it("exits 0 and prints five non-empty JSON lines ending at PrOpen", () => {
-    const child = spawnSync(process.execPath, ["src/application/src/demo.ts"], {
-      cwd: repoRoot,
+    const child = spawnSync(process.execPath, ["src/demo.ts"], {
+      cwd: packageRoot,
       encoding: "utf8",
     });
 
@@ -121,5 +121,21 @@ describe("req-004-demo-walk: AC-2 demo fails on a broken step", () => {
     expect(result.exitCode).toBe(0);
     expect(result.lines).toHaveLength(1);
     expect(JSON.parse(result.lines[0] as string)).toMatchObject({ toState: "Candidate", sequence: 1 });
+  });
+});
+
+describe("req-004-demo-walk: event order in time", () => {
+  it("stamps each demo event one second after the one before", async () => {
+    const { runDemoWalk } = await import("@ravintio/application");
+    const { fakeDependencies } = await import("@ravintio/test-support");
+    const result = await runDemoWalk(fakeDependencies());
+    const times = result.lines.map((line) => (JSON.parse(line) as { occurredAt: string }).occurredAt);
+    expect(times).toEqual([
+      "2026-01-01T00:00:00.000Z",
+      "2026-01-01T00:00:01.000Z",
+      "2026-01-01T00:00:02.000Z",
+      "2026-01-01T00:00:03.000Z",
+      "2026-01-01T00:00:04.000Z",
+    ]);
   });
 });
