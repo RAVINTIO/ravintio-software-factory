@@ -86,3 +86,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - In progress: REQ-018 and REQ-019 test-writers in one parallel batch (2026-12-21T11:33:25Z)
+- RED: REQ-018 (2026-12-21T11:34:18Z)
+- Done: REQ-018 test-writer (code, sonnet, low, 2026-12-21T11:34:18Z)
