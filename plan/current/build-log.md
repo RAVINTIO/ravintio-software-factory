@@ -144,3 +144,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Rework: REQ-023 (implementer): verification found a ghp_ token in the PR body, so redactText now removes provider keys (2026-12-21T12:30:22Z)
 - Rework: REQ-025 (implementer): repository listed domain as a dependency but imports none of it (2026-12-21T12:30:22Z)
 - Rework: REQ-023 (implementer): the clean clone timed out on a quadratic email pattern, so the pattern now anchors with a lookbehind (2026-12-21T12:31:49Z)
+- Tests run: full suite: 1264 passed, 0 failed in a clean clone, domain mutation 96.55, application mutation 93.96 (2026-12-21T12:37:21Z)
+- Acceptance: all criteria verified, no open critical or high finding (2026-12-21T12:37:21Z)
