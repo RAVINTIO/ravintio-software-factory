@@ -1,7 +1,7 @@
 ---
 title: "ADR 0006: PostgreSQL through pg with plain SQL migrations"
 summary: "The adapters talk to PostgreSQL through pg with parameterised SQL and apply numbered SQL files under an advisory lock."
-status: "proposed"
+status: "accepted"
 component: "adapters"
 version: "0.2.0"
 ---

@@ -1,7 +1,7 @@
 ---
 title: "ADR 0008: Work leases with expiry and compare-and-swap tokens"
 summary: "A lease grants one holder a finding until an expiry, and stores change it only with the token they read."
-status: "proposed"
+status: "accepted"
 component: "domain"
 version: "0.2.0"
 ---

@@ -1,7 +1,7 @@
 ---
 title: "ADR 0007: An adapters component holds infrastructure code"
 summary: "PostgreSQL adapters live in src/adapters, own no data, and rely on contract suites in place of a mutation gate."
-status: "proposed"
+status: "accepted"
 component: "adapters"
 version: "0.2.0"
 ---
