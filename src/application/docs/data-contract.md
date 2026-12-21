@@ -118,7 +118,8 @@ Each artefact lives under its SHA-256 digest in the evidence store. The digest i
 
 | Column | Type | Nullable | Default | Constraints |
 |--------|------|----------|---------|------------|
-| id | string | no | none | PK |
+| seq | integer | no | next in sequence | PK, gives record order |
+| id | string | no | none | unique |
 | findingId, observationId, dedupKey | string | no | none | none |
 | primaryFindingId | string | yes | null | null for a rejection |
 | decision | string | no | none | promoted, deferred, merged, or rejected |
