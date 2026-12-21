@@ -47,3 +47,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (error path): a blocked host, a timeout, or a crashed page still stores an observation with its outcome [source: agent] (2026-12-21T09:55:33Z) (2026-12-21T09:55:33Z)
 - Scope Lock (cross-session continuity): observations and artefacts outlive the worker, so triage in row 5 reads them later [source: agent] (2026-12-21T09:55:33Z) (2026-12-21T09:55:33Z)
 - Scope Lock complete. All four scenario paths captured. (2026-12-21T09:55:33Z) (2026-12-21T09:55:33Z)
+- Scope Lock (happy path): discovery runs a selected entry in fresh Chromium and stores a redacted observation with hashed artefacts [source: agent] (2026-12-21T09:55:49Z) (2026-12-21T09:55:49Z)
