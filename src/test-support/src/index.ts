@@ -6,6 +6,8 @@ export { InMemoryEvidenceStore } from "./in-memory-evidence-store.ts";
 export { InMemoryFindingSignalStore } from "./in-memory-finding-signal-store.ts";
 export { InMemoryFindingStore } from "./in-memory-finding-store.ts";
 export { InMemoryLeaseStore } from "./in-memory-lease-store.ts";
+export { InMemoryModelCallStore } from "./in-memory-model-call-store.ts";
+export { ScriptedModelProvider } from "./scripted-model-provider.ts";
 export { InMemoryObservationStore } from "./in-memory-observation-store.ts";
 export { InMemoryTriageStore } from "./in-memory-triage-store.ts";
 export { RecordingSecuritySink } from "./recording-security-sink.ts";
@@ -16,6 +18,7 @@ export {
   findingSignalStoreContract,
   findingStoreContract,
   leaseStoreContract,
+  modelCallStoreContract,
   observationStoreContract,
   triageStoreContract,
 } from "./contracts.ts";

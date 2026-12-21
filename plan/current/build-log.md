@@ -99,3 +99,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: REQ-020 (2026-12-21T11:37:02Z)
 - Done: REQ-020 test-writer (code, sonnet, low, 2026-12-21T11:37:02Z)
 - Improve: REQ-018: cycle 1: domain mutation 95.17, model-output.ts 88.93 with 23 survivors (2026-12-21T11:37:40Z)
+- In progress: REQ-020 implementer, REQ-018 refactor, and REQ-021 test-writer in one parallel batch (2026-12-21T11:38:10Z)
+- GREEN: REQ-020 (2026-12-21T11:38:27Z)
+- Done: REQ-020 implementer (code, sonnet, low, 2026-12-21T11:38:27Z)
+- Tests run: REQ-020: application, test-support, and adapters projects, 254 passed (2026-12-21T11:38:27Z)
