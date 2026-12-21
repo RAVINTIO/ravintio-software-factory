@@ -10,4 +10,4 @@
 | `test/test-req-017-triage-run.test.ts` | Merge and promotion, rejection, refusals, the dedup key, the triage role, and decision fields |
 | `test/test-req-020-model-call.test.ts` | Each outcome, the security event, the redacted request, the digest, the cost, and the latency |
 
-Mutation score: 92.00 (break threshold 80). The survivors sit in demo fixture literals, `catalogue-check.ts`, equivalent guards in `discovery.ts`, and unreachable guards in `triage.ts`.
+Mutation score: 92.72 (break threshold 80). The survivors sit in demo fixture literals, `catalogue-check.ts`, equivalent guards in `discovery.ts`, unreachable guards in `triage.ts`, and detail text in `model-call.ts`.
