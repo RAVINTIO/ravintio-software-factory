@@ -61,7 +61,7 @@ A granted lease is frozen.
 1. A listed credential header keeps its name. Its value becomes `[REDACTED]`.
 2. A URL loses its user name and password.
 3. A query or fragment value whose name holds a secret word becomes `[REDACTED]`.
-4. Text loses bearer values, JWTs, and emails. The URL rule applies to each URL in the text.
+4. Text loses bearer values, JWTs, known provider keys, and emails. A provider key is a GitHub, Anthropic, OpenAI, AWS, or Slack token format. The URL rule applies to each URL in the text.
 5. Each removal adds 1 to `redactions`. No function changes its input.
 
 ## Signal rules
@@ -99,13 +99,18 @@ A granted lease is frozen.
 
 ## Change policy
 
-`FIX_PROPOSAL_PROMPT` is `fix-proposal` v1 for the `fixer` role. It asks for one source file, one test, a diagnosis, a risk, an uncertainty, and a confidence capped at 0.9.
+`FIX_PROPOSAL_PROMPT` is `fix-proposal` v1 for the `fixer` role. It asks for these fields:
+
+- The path and whole new text of one existing source file.
+- The path and whole text of one test file.
+- A diagnosis, a risk, and an uncertainty.
+- A `refused` flag and a confidence capped at 0.9.
 
 `checkChangeSet(change, originals)` lists every problem with its path:
 
-1. `bad-path` for an empty, absolute, or backslash path, or a path with an empty, `.`, or `..` segment.
-2. `blocked-path` for a path under `.git/` or `.github/`, a package manifest or lock file, or a `.env` file.
-3. `not-a-test-path` for a test path without a `.test` or `.spec` ending. `test-as-source` for a source path with one.
+1. `bad-path` for an empty or absolute path, or a path with a backslash or a NUL character. A path with an empty, `.`, or `..` segment also gives it.
+2. `blocked-path` for a path under `.git/` or `.github/`, or a `package.json` or lock file. A file name that starts with `.env` also gives it.
+3. `not-a-test-path` for a test path without a `.test.ts`, `.test.js`, `.spec.ts`, or `.spec.js` ending. `test-as-source` for a source path with one.
 4. `same-path` when both paths are equal.
 5. `source-missing` when the source file has no text. `no-source-change` when the new source equals the old.
 6. `too-many-changed-lines` when the source and test changes exceed `MAX_CHANGED_LINES`, 300.

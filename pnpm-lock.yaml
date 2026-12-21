@@ -270,9 +270,6 @@ importers:
       '@ravintio/application':
         specifier: workspace:*
         version: link:../application
-      '@ravintio/domain':
-        specifier: workspace:*
-        version: link:../domain
 
   src/test-support:
     dependencies:

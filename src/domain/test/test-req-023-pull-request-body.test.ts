@@ -170,6 +170,13 @@ describe("req-023-pull-request-body: renderPullRequest", () => {
     expect(body).not.toContain(secret);
   });
 
+  it("redacts a provider key that the model repeats in the diagnosis", () => {
+    const key = "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx";
+    const { body } = renderPullRequest(makeInput({ diagnosis: `the page leaked ${key}` }));
+    expect(body).not.toContain(key);
+    expect(body).toContain("the page leaked [REDACTED:key]");
+  });
+
   it("ends a body over the limit with the cut marker line within the limit", () => {
     const { body } = renderPullRequest(makeInput({ diagnosis: "d".repeat(70_000) }));
     expect(body.length).toBeLessThanOrEqual(MAX_PULL_REQUEST_BODY);

@@ -205,6 +205,31 @@ describe("req-011-redaction-rules", () => {
       expect(result).toEqual({ value: "eyJabc.def", redactions: 0 });
     });
 
+    it("replaces each known provider key format with the key marker", () => {
+      const keys = [
+        "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "gho_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "ghu_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "ghs_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "ghr_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "github_pat_xxxxxxxxxxxxxxxxxxxxxx",
+        "sk-ant-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "AKIAAAAAAAAAAAAAAAAA",
+        "xoxb-111111111111-xxxxxxxxxxxxxxxxxxxxxx",
+      ];
+      for (const key of keys) {
+        const result = redactText(`token: ${key} end`);
+        expect(result).toEqual({ value: "token: [REDACTED:key] end", redactions: 1 });
+      }
+    });
+
+    it("leaves a short or unprefixed lookalike of a provider key unchanged", () => {
+      for (const text of ["ghp_short", "sk-12", "AKIA123", "my_ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "risk-free"]) {
+        expect(redactText(text)).toEqual({ value: text, redactions: 0 });
+      }
+    });
+
     it("replaces an email address with the email marker", () => {
       const result = redactText("contact ana.b+tag@example.com today");
 

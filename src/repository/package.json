@@ -7,7 +7,6 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@ravintio/application": "workspace:*",
-    "@ravintio/domain": "workspace:*"
+    "@ravintio/application": "workspace:*"
   }
 }

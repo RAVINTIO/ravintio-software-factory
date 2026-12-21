@@ -19,7 +19,6 @@ flowchart LR
     browser -.tests only.-> test-support
     model-gateway --> application
     repository --> application
-    repository --> domain
 ```
 
 ## Rules
