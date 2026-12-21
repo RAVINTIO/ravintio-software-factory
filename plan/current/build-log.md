@@ -118,3 +118,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U4 (docs, 2026-12-21T10:22:32Z)
 - GREEN: U4 (docs, 2026-12-21T10:24:02Z)
 - Done: U4 (docs, inline, none, 2026-12-21T10:24:02Z)
+- Done: REQ-013 refactor (code, haiku, low, 2026-12-21T10:26:41Z)
+- Improve: REQ-013: cycle 2: no change worth making (2026-12-21T10:26:41Z)
+- Tests run: REQ-013: three test-req-013 files and the toolchain test, 869 passed, application mutation 90.94, domain 95.50 (2026-12-21T10:26:41Z)
