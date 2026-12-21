@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-21T08:15:53Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-21T08:19:39Z` |
+| Wall clock | `3` |
+| Wall clock (s) | `226` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -53,3 +53,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (error path): a wrong role or a missing reason fails with a named reason. The store stays as it was [source: agent] (2026-12-21T08:18:39Z)
 - Design confirmed: agent (2026-12-21T08:19:26Z)
 - Run speed: standard (2026-12-21T08:19:26Z) (2026-12-21T08:19:26Z)
+- Complete: P0 (2026-12-21T08:19:39Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-21T08:19:39Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Deviation: the demo walk yields five events, one create and four transitions. The brief said six, so the brief now says five. (2026-12-21T08:20:38Z)

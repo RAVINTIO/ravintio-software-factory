@@ -107,7 +107,7 @@ Every later roadmap row needs a deterministic workflow core and a build that rej
 
 **Happy path:**
 
-> The demo records a Candidate, then triage moves it to Triaging and Ready. A fixer moves it to In progress and PR open. The demo prints six events in order.
+> The demo records a Candidate, then triage moves it to Triaging and Ready. A fixer moves it to In progress and PR open. The demo prints five events in order.
 
 **First-run path:**
 
@@ -128,4 +128,4 @@ Every later roadmap row needs a deterministic workflow core and a build that rej
 - [ ] The domain allows exactly the transitions of brief section 6, each for one role, and rejects every other pair with a named reason.
 - [ ] Each accepted transition yields a frozen event with every required field, and Ready and PR open need at least one evidence reference.
 - [ ] The use case rejects a stale version, replays a repeated idempotency key without a new event, and reports role denials to the sink.
-- [ ] `pnpm demo` prints six events from Candidate to PR open and exits 0.
+- [ ] `pnpm demo` prints five events from Candidate to PR open and exits 0.
