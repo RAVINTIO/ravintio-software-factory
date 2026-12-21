@@ -26,6 +26,7 @@ export type TriageFindingOutcome =
   | { readonly kind: "not-candidate"; readonly findingId: string; readonly state: FindingState };
 
 const blank = (value: string): boolean => value.trim() === "";
+const entryOf = (catalogue: Catalogue, entryId: string) => catalogue.entries.find((e) => e.id === entryId);
 const sha256Hex = (text: string): string => createHash("sha256").update(text).digest("hex");
 
 export async function triageFinding(deps: Dependencies, command: TriageFindingCommand): Promise<TriageFindingOutcome> {
@@ -40,7 +41,7 @@ export async function triageFinding(deps: Dependencies, command: TriageFindingCo
   if (finding.state !== "Candidate") return { kind: "not-candidate", findingId, state: finding.state };
 
   const normalised = normaliseSignal(signal);
-  const entry = command.catalogue.entries.find((e) => e.id === signal.entryId);
+  const entry = entryOf(command.catalogue, signal.entryId);
   const dedupKey = sha256Hex(dedupBasis(signal.entryId, normalised));
 
   await move(deps, command, findingId, "Triaging", `triage:claim:${findingId}`, "triage claim", []);
@@ -93,7 +94,7 @@ async function decide(
   dedupKey: string,
   sightings: number,
 ): Promise<"promoted" | "deferred"> {
-  const entry = command.catalogue.entries.find((e) => e.id === signal.entryId);
+  const entry = entryOf(command.catalogue, signal.entryId);
   const verdict = decideTriage({ normalised: normaliseSignal(signal), entry, sightings });
   if (verdict.decision === "promote") {
     await move(deps, command, findingId, "Ready", `triage:ready:${findingId}:${sightings}`, verdict.reason, [
