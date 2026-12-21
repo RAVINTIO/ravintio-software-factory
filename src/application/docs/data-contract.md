@@ -2,14 +2,14 @@
 title: "Data Contract: Application"
 summary: "Defines the shape of the findings, events, idempotency records, leases, and coverage selections that application owns."
 status: "active"
-version: "0.4.0"
+version: "0.5.0"
 ---
 # Data Contract - Application
 
 **Component:** application
-**Feature:** 0000004-browser-evidence-capture
+**Feature:** 0000005-triage-and-deduplication
 **Owner:** application
-**Schema Version:** 0.4.0
+**Schema Version:** 0.5.0
 
 > `src/adapters/migrations/` holds the PostgreSQL schema. The in-memory stores in `@ravintio/test-support` keep the same shape.
 
@@ -93,6 +93,42 @@ version: "0.4.0"
 
 Each artefact lives under its SHA-256 digest in the evidence store. The digest in `observations.artefacts` names it.
 
+### finding_signals
+
+| Column | Type | Nullable | Default | Constraints |
+|--------|------|----------|---------|------------|
+| findingId | string | no | none | PK, a findings id |
+| observationId | string | no | none | an observations id |
+| entryId, viewport, browser | as in observations | no | none | none |
+| category | SignalCategory | no | none | one of the eight signal categories |
+| message, url | string | no | none | redacted text from the observation |
+| recordedAt | ISO-8601 string | no | none | none |
+
+### dedup_keys and dedup_sightings
+
+| Column | Type | Nullable | Default | Constraints |
+|--------|------|----------|---------|------------|
+| dedupKey | string | no | none | PK of dedup_keys, 64 hex characters |
+| primaryFindingId | string | no | none | the first finding under the key |
+| firstSeenAt | ISO-8601 string | no | none | none |
+| observationId | string | no | none | PK with dedupKey in dedup_sightings |
+| seenAt | ISO-8601 string | no | none | none |
+
+### triage_decisions
+
+| Column | Type | Nullable | Default | Constraints |
+|--------|------|----------|---------|------------|
+| id | string | no | none | PK |
+| findingId, observationId, dedupKey | string | no | none | none |
+| primaryFindingId | string | yes | null | null for a rejection |
+| decision | string | no | none | promoted, deferred, merged, or rejected |
+| reason, policyVersion | string | no | none | not empty |
+| severity, confidence, reproducibility | string | no | none | policy values |
+| customerImpact, owner | string | yes | null | null for an unknown entry |
+| sightings | integer | no | none | at least 0 |
+| actorId, correlationId | string | no | none | not empty |
+| decidedAt | ISO-8601 string | no | none | none |
+
 **Relationships:**
 - one to many from findings to transition_events via findingId
 - one to zero or one from findings to work_leases via findingId
@@ -103,6 +139,8 @@ Each artefact lives under its SHA-256 digest in the evidence store. The digest i
 - Events are append-only and never change.
 - Selections are append-only. `latest` returns the newest selection of each combination.
 - No store receives evidence before redaction and bounds.
+- A dedup key has one primary finding, set by the first register.
+- Only the discovery role creates a Candidate, and only the triage role decides it.
 - An artefact digest equals the SHA-256 of its stored bytes.
 - A lease write succeeds only when the stored token equals the token the writer read, or no lease row exists.
 
@@ -114,3 +152,5 @@ Each artefact lives under its SHA-256 digest in the evidence store. The digest i
 | M-002 | 0.2.0 | PostgreSQL schema and work leases (`src/adapters/migrations/0001-initial-schema.sql`) | applied | no |
 | M-003 | 0.3.0 | Coverage selections (`src/adapters/migrations/0002-coverage-selections.sql`) | applied | no |
 | M-004 | 0.4.0 | Observations (`src/adapters/migrations/0003-observations.sql`) | applied | no |
+| M-005 | 0.5.0 | Finding signals (`src/adapters/migrations/0004-finding-signals.sql`) | proposed | no |
+| M-006 | 0.5.0 | Dedup keys, sightings, and triage decisions (`src/adapters/migrations/0005-triage.sql`) | proposed | no |
