@@ -1,0 +1,83 @@
+# RAVINTIO Component Manifest
+id: "model-gateway"
+name: "Model gateway"
+feature: "0000006-model-gateway"
+version: "0.6.0"
+status: "active"
+type: "component-pack"
+domain: "defect-workflow"
+summary: "Implements the ModelProvider port with the official Claude SDK."
+systemContext: "Workers build a ClaudeModelProvider with a key from their environment and pass it to callModel. It calls the Claude Messages API and nothing else."
+
+responsibilities:
+  - "Send one Messages API request for each ModelRequest"
+  - "Map each reply and each SDK error to a ModelResponse"
+
+exceptions:
+  - "No output check, guard, role check, or record. callModel in application owns them"
+  - "Owns no data"
+
+stack:
+  language: "typescript"
+  runtime: "node"
+  framework: "none"
+  frontend: "none"
+  styling: "none"
+  componentLibrary: "none"
+  database: "none"
+  orm: "none"
+  testing: "vitest"
+  iac: "none"
+  cloud: "none"
+  compute: "none"
+  ci: "github-actions"
+
+contract:
+  apiSpec: ""
+  inputs: []
+  outputs: []
+  consumedBy: []
+  consumes: []
+  breakingChangePolicy: "requires-adr"
+
+data:
+  ownsData: false
+  dataContract: ""
+  tables: []
+  schemaVersion: "none"
+  migrationPath: ""
+
+scope:
+  inScope:
+    - "ClaudeModelProvider behind the ModelProvider port"
+  outOfScope:
+    - "Streaming, tools, thinking, and other providers"
+  deferred:
+    - "Traces and metrics for model calls, roadmap row 8"
+
+risk:
+  level: "low"
+  items: []
+
+quality:
+  testCoverage:
+    unit: 0
+    integration: 0
+    e2e: 0
+  techDebt:
+    - "ESLint waits for typescript-eslint support of TypeScript 7, roadmap row 9"
+  quirks: []
+
+pipeline:
+  templateVersion: "1.0.0"
+  featureMode: "greenfield"
+  domainKnowledgePath: "plan/current"
+
+metadata:
+  createdAt: "2026-12-21T11:34:12Z"
+  updatedAt: "2026-12-21T11:34:12Z"
+  createdBy: "agent"
+  lastModifiedBy: "agent"
+  skill: "ravintio-implement"
+  tool: "claude-code"
+  model: "primary tier"
