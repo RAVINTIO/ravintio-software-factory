@@ -11,6 +11,7 @@ export { SequentialIds } from "./sequential-ids.ts";
 export {
   coverageSelectionStoreContract,
   evidenceStoreContract,
+  findingSignalStoreContract,
   findingStoreContract,
   leaseStoreContract,
   observationStoreContract,

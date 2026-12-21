@@ -5,6 +5,8 @@ import type {
   CoverageSelection,
   CoverageSelectionStore,
   EvidenceStore,
+  FindingSignal,
+  FindingSignalStore,
   FindingStore,
   LeaseStore,
   Observation,
@@ -528,6 +530,64 @@ export function observationStoreContract(name: string, makeStore: () => Promise<
       await current.store.record(observationFor("obs-1", OBSERVATION_FIRST));
 
       await expect(current.store.recent(0)).resolves.toEqual([]);
+    });
+  });
+}
+
+const SIGNAL_RECORDED_AT = "2026-01-01T00:00:00.000Z";
+
+function signalFor(findingId: string, message = "status 500"): FindingSignal {
+  return {
+    findingId,
+    observationId: "obs-1",
+    entryId: "checkout-guest",
+    viewport: "desktop",
+    browser: "chromium",
+    category: "server-error",
+    message,
+    url: "https://shop.example/api/cart",
+    recordedAt: SIGNAL_RECORDED_AT,
+  };
+}
+
+export function findingSignalStoreContract(name: string, makeStore: () => Promise<Made<FindingSignalStore>>): void {
+  describe(`req-016 ${name} finding signal store contract`, () => {
+    let current: Made<FindingSignalStore>;
+
+    beforeEach(async () => {
+      current = await makeStore();
+    });
+
+    afterEach(async () => {
+      await current.close?.();
+    });
+
+    it("req-016 record then get returns a deep-equal signal", async () => {
+      const signal = signalFor("finding-1");
+
+      await current.store.record(signal);
+
+      await expect(current.store.get("finding-1")).resolves.toEqual(signal);
+    });
+
+    it("req-016 get of an unknown finding gives undefined", async () => {
+      await expect(current.store.get("finding-missing")).resolves.toBeUndefined();
+    });
+
+    it("req-016 recording a second signal for one finding rejects", async () => {
+      await current.store.record(signalFor("finding-1"));
+
+      await expect(current.store.record(signalFor("finding-1", "status 503"))).rejects.toThrow();
+    });
+
+    it("req-016 the stored signal is not changed by a later mutation of the recorded object", async () => {
+      const signal = signalFor("finding-1");
+      await current.store.record(signal);
+
+      (signal as { message: string }).message = "mutated after record";
+
+      const stored = await current.store.get("finding-1");
+      expect(stored?.message).toBe("status 500");
     });
   });
 }
