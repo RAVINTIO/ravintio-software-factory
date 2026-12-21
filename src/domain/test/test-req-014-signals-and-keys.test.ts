@@ -471,8 +471,8 @@ describe("req-014", () => {
         }),
       });
 
-      const a = normaliseSignal(first.signals[0]);
-      const b = normaliseSignal(second.signals[0]);
+      const a = normaliseSignal(first.signals[0]!);
+      const b = normaliseSignal(second.signals[0]!);
 
       expect(a.route).toBe("/orders/:n");
       expect(b.route).toBe("/orders/:n");
