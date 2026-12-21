@@ -15,6 +15,7 @@ This repository builds a controlled system that discovers customer-visible web d
 | `pnpm install --frozen-lockfile` | Installs the locked dependencies |
 | `pnpm check` | Runs type checks, tests, and mutation tests, and stops at the first failure |
 | `pnpm demo` | Walks one finding from Candidate to PrOpen and prints its events as JSON lines |
+| `pnpm catalogue:check {file}` | Checks a coverage catalogue file. It prints one line per error and exits 1 on any error |
 
 ## Layout
 

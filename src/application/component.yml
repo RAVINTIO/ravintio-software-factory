@@ -45,8 +45,8 @@ contract:
 data:
   ownsData: true
   dataContract: "src/application/docs/data-contract.md"
-  tables: ["findings", "transition_events", "idempotency_records", "work_leases"]
-  schemaVersion: "0.2.0"
+  tables: ["findings", "transition_events", "idempotency_records", "work_leases", "coverage_selections"]
+  schemaVersion: "0.3.0"
   migrationPath: "src/application/docs/migrations/"
 
 scope:

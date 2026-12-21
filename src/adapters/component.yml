@@ -45,7 +45,7 @@ data:
   ownsData: false
   dataContract: "src/application/docs/data-contract.md"
   tables: []
-  schemaVersion: "0.2.0"
+  schemaVersion: "0.3.0"
   migrationPath: "src/application/docs/migrations/"
 
 scope:
