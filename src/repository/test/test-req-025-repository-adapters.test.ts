@@ -134,6 +134,24 @@ describe("req-025-repository-adapters: GitFixWorkspaceFactory", () => {
     }
   });
 
+  it("read and write through a link that leaves the clone throw", async () => {
+    const before = new Set(await fs.readdir(workRoot));
+    const ws = await factory().prepare(spec());
+    const outside = await fs.mkdtemp(path.join(os.tmpdir(), "outside-"));
+    try {
+      const clone = (await fs.readdir(workRoot)).find((name) => !before.has(name));
+      expect(clone).toBeDefined();
+      await fs.writeFile(path.join(outside, "secret.txt"), "keep\n");
+      await fs.symlink(outside, path.join(workRoot, clone ?? "", "out"));
+      await expect(ws.write("out/x.ts", "no")).rejects.toThrow(/link/);
+      await expect(ws.read("out/secret.txt")).rejects.toThrow(/link/);
+      await expect(fs.access(path.join(outside, "x.ts"))).rejects.toThrow();
+    } finally {
+      await ws.dispose();
+      await fs.rm(outside, { recursive: true, force: true });
+    }
+  });
+
   it("write creates parent folders", async () => {
     const ws = await factory().prepare(spec());
     try {

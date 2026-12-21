@@ -9,7 +9,7 @@ Import from `@ravintio/repository`.
 
 The workspace follows these rules:
 
-- `read` and `write` reject a path outside the clone or inside `.git/`. A missing file reads as `undefined`.
+- `read` and `write` reject a path outside the clone or inside `.git/`. They also reject a path that leaves the clone through a symbolic link. A missing file reads as `undefined`.
 - `runCheck` runs the check command with an environment of `PATH`, `HOME` set to the clone, and `CI=1` only. A timeout stops the process with `SIGKILL` and gives `timedOut: true`. Output keeps its first 20,000 characters.
 - `commitAndPush` checks out the branch, adds only the written paths, commits as `ravintio-fixer`, and force-pushes that branch (ADR-0023).
 - `dispose` removes the clone. A second call does nothing.
