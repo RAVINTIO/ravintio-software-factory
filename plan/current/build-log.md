@@ -54,3 +54,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (error path): a failed reproduction, a refusal, a policy breach, or a failed proof blocks the finding with a reason [source: agent] (2026-12-21T11:57:25Z)
 - Scope Lock complete. All four scenario paths captured (2026-12-21T11:57:25Z)
 - Baseline: clean clone of 4ba2430 ran pnpm check with PostgreSQL and Chromium. 1123 passed, 0 failed (2026-12-21T11:59:44Z)
+- Design confirmed: agent (2026-12-21T11:59:44Z)
+- Run speed: standard (2026-12-21T11:59:44Z)
