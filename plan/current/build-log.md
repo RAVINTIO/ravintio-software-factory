@@ -51,3 +51,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (cross-session continuity): a repeated idempotency key replays the first result, and a stale version fails with a conflict [source: agent] (2026-12-21T08:18:34Z)
 - Scope Lock complete. All four scenario paths captured. (2026-12-21T08:18:34Z)
 - Scope Lock (error path): a wrong role or a missing reason fails with a named reason. The store stays as it was [source: agent] (2026-12-21T08:18:39Z)
+- Design confirmed: agent (2026-12-21T08:19:26Z)
+- Run speed: standard (2026-12-21T08:19:26Z) (2026-12-21T08:19:26Z)
