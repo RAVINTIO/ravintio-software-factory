@@ -88,3 +88,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - In progress: REQ-005 test-writer (2026-12-21T08:58:11Z) (2026-12-21T08:58:11Z)
+- RED: REQ-005 (2026-12-21T08:58:51Z)
+- Done: REQ-005 test-writer (code, haiku, low, 2026-12-21T08:58:51Z)
+- In progress: REQ-005 implementer (2026-12-21T08:58:51Z) (2026-12-21T08:58:51Z)
