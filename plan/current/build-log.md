@@ -96,3 +96,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: REQ-019 (2026-12-21T11:35:39Z)
 - Done: REQ-019 implementer (code, sonnet, low, 2026-12-21T11:35:39Z)
 - Tests run: REQ-019: src/domain/test/test-req-019-request-guard.test.ts, 24 passed (2026-12-21T11:35:39Z)
+- RED: REQ-020 (2026-12-21T11:37:02Z)
+- Done: REQ-020 test-writer (code, sonnet, low, 2026-12-21T11:37:02Z)

@@ -9,6 +9,8 @@ import type {
   FindingSignalStore,
   FindingStore,
   LeaseStore,
+  ModelCall,
+  ModelCallStore,
   Observation,
   ObservationStore,
   Outcome,
@@ -682,6 +684,98 @@ export function triageStoreContract(name: string, makeStore: () => Promise<Made<
 
       expect(new Set(results.map((r) => r.primaryFindingId)).size).toBe(1);
       expect(results.map((r) => r.sightings).sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    });
+  });
+}
+
+function modelCallFor(id: string, correlationId: string, startedAt: string, overrides: Partial<ModelCall> = {}): ModelCall {
+  return {
+    id,
+    promptId: "fix-proposal",
+    promptVersion: "1.0.0",
+    provider: "scripted",
+    modelId: "test-model",
+    actorId: "worker-fixer",
+    role: "fixer",
+    correlationId,
+    startedAt,
+    latencyMs: 1000,
+    inputDigest: "a".repeat(64),
+    redactions: 1,
+    inputTokens: 1234,
+    outputTokens: 567,
+    estimatedCostUsd: 0.016276,
+    outcome: "accepted",
+    reason: null,
+    failureCategory: null,
+    output: { summary: "fix the cart", confidence: 0.5, refused: false, files: ["a.ts", "b.ts"] },
+    ...overrides,
+  };
+}
+
+export function modelCallStoreContract(name: string, makeStore: () => Promise<Made<ModelCallStore>>): void {
+  describe(`req-020 ${name} model call store contract`, () => {
+    let current: Made<ModelCallStore>;
+
+    beforeEach(async () => {
+      current = await makeStore();
+    });
+
+    afterEach(async () => {
+      await current.close?.();
+    });
+
+    it("req-020 record then get returns every field, with output as an object", async () => {
+      const call = modelCallFor("call-1", "corr-1", T0);
+      await current.store.record(call);
+
+      await expect(current.store.get("call-1")).resolves.toEqual(call);
+    });
+
+    it("req-020 record then get returns a failed call with a null output and its category", async () => {
+      const call = modelCallFor("call-2", "corr-1", T0, {
+        outcome: "failed",
+        reason: null,
+        failureCategory: "rate-limited",
+        inputTokens: 0,
+        outputTokens: 0,
+        estimatedCostUsd: 0,
+        output: null,
+      });
+      await current.store.record(call);
+
+      await expect(current.store.get("call-2")).resolves.toEqual(call);
+    });
+
+    it("req-020 get of an unknown id is undefined", async () => {
+      await expect(current.store.get("call-missing")).resolves.toBeUndefined();
+    });
+
+    it("req-020 a second record with the same id rejects and keeps the first", async () => {
+      const first = modelCallFor("call-1", "corr-1", T0);
+      await current.store.record(first);
+
+      await expect(current.store.record(modelCallFor("call-1", "corr-2", T1))).rejects.toThrow();
+      await expect(current.store.get("call-1")).resolves.toEqual(first);
+    });
+
+    it("req-020 forCorrelation returns only that correlation id in startedAt order with ties by id", async () => {
+      const late = modelCallFor("call-a", "corr-1", T1);
+      const tieB = modelCallFor("call-c", "corr-1", T0);
+      const tieA = modelCallFor("call-b", "corr-1", T0);
+      const other = modelCallFor("call-d", "corr-2", T0);
+      for (const call of [late, tieB, other, tieA]) await current.store.record(call);
+
+      await expect(current.store.forCorrelation("corr-1")).resolves.toEqual([tieA, tieB, late]);
+      await expect(current.store.forCorrelation("corr-none")).resolves.toEqual([]);
+    });
+
+    it("req-020 estimatedCostUsd 0.016276 reads back exactly as a number", async () => {
+      await current.store.record(modelCallFor("call-1", "corr-1", T0, { estimatedCostUsd: 0.016276 }));
+
+      const read = await current.store.get("call-1");
+      expect(typeof read?.estimatedCostUsd).toBe("number");
+      expect(read?.estimatedCostUsd).toBe(0.016276);
     });
   });
 }
