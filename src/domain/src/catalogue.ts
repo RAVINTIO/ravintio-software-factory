@@ -1,6 +1,13 @@
 export const VIEWPORTS = Object.freeze(["mobile", "tablet", "desktop"] as const);
 export type Viewport = (typeof VIEWPORTS)[number];
 
+export const VIEWPORT_SIZES: Readonly<Record<Viewport, { readonly width: number; readonly height: number }>> =
+  Object.freeze({
+    mobile: Object.freeze({ width: 390, height: 844 }),
+    tablet: Object.freeze({ width: 820, height: 1180 }),
+    desktop: Object.freeze({ width: 1440, height: 900 }),
+  });
+
 export const BROWSERS = Object.freeze(["chromium", "firefox", "webkit"] as const);
 export type Browser = (typeof BROWSERS)[number];
 

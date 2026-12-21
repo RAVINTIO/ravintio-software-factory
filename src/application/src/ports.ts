@@ -1,6 +1,7 @@
 import type {
   Browser,
   Catalogue,
+  CoverageEntry,
   DroppedCounts,
   Evidence,
   Finding,
@@ -24,16 +25,26 @@ export type Outcome =
   | { readonly kind: "not-found"; readonly findingId: string }
   | { readonly kind: "invalid-command"; readonly detail: string };
 
-export type SecurityEvent = {
-  readonly kind: "denied-transition";
-  readonly occurredAt: string;
-  readonly actorId: string;
-  readonly role: Role;
-  readonly findingId: string;
-  readonly requestedState: FindingState;
-  readonly correlationId: string;
-  readonly reason: RejectionReason;
-};
+export type SecurityEvent =
+  | {
+      readonly kind: "denied-transition";
+      readonly occurredAt: string;
+      readonly actorId: string;
+      readonly role: Role;
+      readonly findingId: string;
+      readonly requestedState: FindingState;
+      readonly correlationId: string;
+      readonly reason: RejectionReason;
+    }
+  | {
+      readonly kind: "blocked-request";
+      readonly occurredAt: string;
+      readonly entryId: string;
+      readonly selectionId: string;
+      readonly method: string;
+      readonly url: string;
+      readonly correlationId: string;
+    };
 
 export type CommitInput = {
   readonly finding: Finding;
@@ -129,6 +140,7 @@ export type Dependencies = {
   readonly coverage: CoverageSelectionStore;
   readonly evidence: EvidenceStore;
   readonly observations: ObservationStore;
+  readonly journeys: JourneyRunner;
 };
 
 export type RecordCandidateCommand = {
@@ -221,3 +233,13 @@ export type RecordObservationCommand = {
 export type RecordObservationOutcome =
   | { readonly kind: "recorded"; readonly observation: Observation }
   | { readonly kind: "invalid-command"; readonly detail: string };
+
+export type JourneyRequest = {
+  readonly entry: CoverageEntry;
+  readonly viewport: Viewport;
+  readonly browser: Browser;
+  readonly startUrl: string;
+  readonly timeoutMs: number;
+};
+
+export type JourneyRunner = { run(request: JourneyRequest): Promise<RawJourney> };

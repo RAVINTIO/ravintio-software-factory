@@ -1,6 +1,6 @@
 // REGRESSION-CANDIDATE: covers the Playwright runner capturing evidence, blocking foreign hosts, and mapping navigation failures and timeouts, tagged for human review
 import { describe, expect, it } from "vitest";
-import { PlaywrightJourneyRunner } from "@ravintio/browser";
+import { PlaywrightJourneyRunner } from "../src/index.ts";
 import type { JourneyRequest } from "@ravintio/application";
 import type { CoverageEntry } from "@ravintio/domain";
 

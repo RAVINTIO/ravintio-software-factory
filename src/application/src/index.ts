@@ -17,6 +17,8 @@ export type {
   RecordObservationOutcome,
   StoredArtefact,
   FindingStore,
+  JourneyRequest,
+  JourneyRunner,
   AcquireLeaseCommand,
   IdGenerator,
   LeaseOutcome,
@@ -39,3 +41,5 @@ export { recordCandidate } from "./record-candidate.ts";
 export { transitionFinding } from "./transition-finding.ts";
 export { checkCatalogueText } from "./catalogue-check.ts";
 export type { CatalogueCheck } from "./catalogue-check.ts";
+export { DEFAULT_JOURNEY_TIMEOUT_MS, runDiscovery } from "./discovery.ts";
+export type { RunDiscoveryCommand, RunDiscoveryOutcome } from "./discovery.ts";

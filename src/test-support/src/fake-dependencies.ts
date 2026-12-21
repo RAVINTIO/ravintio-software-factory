@@ -1,4 +1,5 @@
 import type { Dependencies } from "@ravintio/application";
+import { FakeJourneyRunner } from "./fake-journey-runner.ts";
 import { FixedClock } from "./fixed-clock.ts";
 import { InMemoryCoverageSelectionStore } from "./in-memory-coverage-selection-store.ts";
 import { InMemoryEvidenceStore } from "./in-memory-evidence-store.ts";
@@ -18,6 +19,7 @@ export function fakeDependencies(): Dependencies & {
   coverage: InMemoryCoverageSelectionStore;
   evidence: InMemoryEvidenceStore;
   observations: InMemoryObservationStore;
+  journeys: FakeJourneyRunner;
 } {
   return {
     store: new InMemoryFindingStore(),
@@ -28,5 +30,6 @@ export function fakeDependencies(): Dependencies & {
     coverage: new InMemoryCoverageSelectionStore(),
     evidence: new InMemoryEvidenceStore(),
     observations: new InMemoryObservationStore(),
+    journeys: new FakeJourneyRunner(),
   };
 }
