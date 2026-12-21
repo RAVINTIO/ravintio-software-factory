@@ -18,6 +18,7 @@ responsibilities:
   - "Record redacted, bounded observations through the ObservationStore and EvidenceStore ports"
   - "Run discovery through the JourneyRunner port and report blocked requests"
   - "Record one Candidate and its signal for each signal through the FindingSignalStore port"
+  - "Guard, run, check, and record each model call through the ModelProvider and ModelCallStore ports"
   - "Triage Candidates, merge repeats, and record decisions through the TriageStore port"
   - "Check a catalogue file for catalogue:check"
   - "Run the demo walk"

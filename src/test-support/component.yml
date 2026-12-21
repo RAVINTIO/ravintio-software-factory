@@ -12,7 +12,8 @@ systemContext: "Used by tests and the demo. It depends on the application ports 
 responsibilities:
   - "In-memory FindingStore with version checks and idempotency records"
   - "In-memory LeaseStore, CoverageSelectionStore, EvidenceStore, and ObservationStore"
-  - "In-memory FindingSignalStore and TriageStore"
+  - "In-memory FindingSignalStore, TriageStore, and ModelCallStore"
+  - "Scripted model provider"
   - "Fake journey runner"
   - "Fixed clock, sequential id generator, and recording security sink"
   - "Store contract suites and the example catalogue"

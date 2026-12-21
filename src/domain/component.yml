@@ -18,6 +18,7 @@ responsibilities:
   - "Redact secrets from evidence and cut evidence to its limits"
   - "Extract and normalise signals and build the dedup basis"
   - "Classify signals and decide triage by a versioned policy"
+  - "Check model output against a prompt contract and guard each model request"
 
 exceptions:
   - "No storage, file, network, browser, model, or clock access"
