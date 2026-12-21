@@ -90,12 +90,12 @@ function redactQueryPair(pair: string): { pair: string; redacted: boolean } {
 }
 
 // Rebuilds the URL from its parts: no userinfo, redacted query values, and the hash kept.
-function rebuildUrl(url: URL, pairs: readonly string[]): string {
+function rebuildUrl(url: URL, pairs: readonly string[], hash: string): string {
   const search = pairs.length === 0 ? "" : `?${pairs.join("&")}`;
-  return `${url.protocol}//${url.host}${url.pathname}${search}${url.hash}`;
+  return `${url.protocol}//${url.host}${url.pathname}${search}${hash}`;
 }
 
-// URL rule. Strips userinfo and redacts secret query values. Returns the input unchanged
+// URL rule. Strips userinfo, redacts secret query and fragment values, then applies the text rules. Returns the input unchanged
 // when nothing is redacted, and falls back to the text rules when input is not an http(s) URL.
 export function redactUrl(input: string): Redacted<string> {
   let url: URL;
@@ -109,18 +109,22 @@ export function redactUrl(input: string): Redacted<string> {
   }
 
   let redactions = hasUserInfo(url) ? 1 : 0;
-  const rebuiltPairs = splitQueryPairs(url.search).map((pair) => {
-    const result = redactQueryPair(pair);
-    if (result.redacted) {
-      redactions += 1;
-    }
-    return result.pair;
-  });
+  const redactPairs = (pairs: readonly string[]): string[] =>
+    pairs.map((pair) => {
+      const result = redactQueryPair(pair);
+      if (result.redacted) {
+        redactions += 1;
+      }
+      return result.pair;
+    });
+  const rebuiltPairs = redactPairs(splitQueryPairs(url.search));
+  // A fragment such as "#access_token=x" carries secrets in the same pair form as a query.
+  const hash = url.hash.includes("=") ? `#${redactPairs(splitQueryPairs(url.hash)).join("&")}` : url.hash;
 
-  if (redactions === 0) {
-    return { value: input, redactions: 0 };
-  }
-  return { value: rebuildUrl(url, rebuiltPairs), redactions };
+  const rebuilt = redactions === 0 ? input : rebuildUrl(url, rebuiltPairs, hash);
+  // The path and fragment can still hold a JWT, a bearer value, or an email.
+  const rest = redactSecretTokens(rebuilt);
+  return { value: rest.value, redactions: redactions + rest.redactions };
 }
 
 // Text rule. Applies the URL rule to each http(s) URL in the text, then the plain-text rules.

@@ -299,4 +299,36 @@ describe("req-011-redaction-rules", () => {
       expect(result).toEqual({ value: "auth Bearer [REDACTED]", redactions: 1 });
     });
   });
+
+  describe("improvement: fragments and paths", () => {
+    it("redacts a secret value in the fragment and keeps other fragment pairs", () => {
+      expect(redactUrl("https://shop.example.com/cb#access_token=abc&state=xyz")).toEqual({
+        value: "https://shop.example.com/cb#access_token=[REDACTED]&state=xyz",
+        redactions: 1,
+      });
+    });
+
+    it("keeps a plain fragment unchanged", () => {
+      expect(redactUrl("https://shop.example.com/a?token=t#top")).toEqual({
+        value: "https://shop.example.com/a?token=[REDACTED]#top",
+        redactions: 1,
+      });
+    });
+
+    it("redacts an email and a JWT in the path", () => {
+      expect(
+        redactUrl("https://shop.example.com/users/ann@example.com/eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.c2ln"),
+      ).toEqual({
+        value: "https://shop.example.com/users/[REDACTED:email]/[REDACTED:jwt]",
+        redactions: 2,
+      });
+    });
+
+    it("counts a path email once inside text", () => {
+      expect(redactText("see https://shop.example.com/u/ann@example.com now")).toEqual({
+        value: "see https://shop.example.com/u/[REDACTED:email] now",
+        redactions: 1,
+      });
+    });
+  });
 });
