@@ -1,19 +1,23 @@
 import type {
   Browser,
   Catalogue,
+  Confidence,
   CoverageEntry,
   DroppedCounts,
   Evidence,
   Finding,
   FindingState,
   JourneyOutcome,
+  Level,
   Lease,
   LeaseRejectionReason,
   ModelMetadata,
   RawEvidence,
   RejectionReason,
+  Reproducibility,
   Role,
   SelectionRationale,
+  Severity,
   SignalCategory,
   TransitionEvent,
   Viewport,
@@ -143,6 +147,7 @@ export type Dependencies = {
   readonly observations: ObservationStore;
   readonly journeys: JourneyRunner;
   readonly signals: FindingSignalStore;
+  readonly triage: TriageStore;
 };
 
 export type RecordCandidateCommand = {
@@ -264,3 +269,36 @@ export type JourneyRequest = {
 };
 
 export type JourneyRunner = { run(request: JourneyRequest): Promise<RawJourney> };
+
+// req-017: triage decisions and the dedup registry.
+export type TriageDecisionRecordKind = "promoted" | "deferred" | "merged" | "rejected";
+
+export type TriageDecision = {
+  readonly id: string;
+  readonly findingId: string;
+  readonly primaryFindingId: string | null;
+  readonly observationId: string;
+  readonly dedupKey: string;
+  readonly decision: TriageDecisionRecordKind;
+  readonly reason: string;
+  readonly policyVersion: string;
+  readonly severity: Severity;
+  readonly confidence: Confidence;
+  readonly reproducibility: Reproducibility;
+  readonly customerImpact: Level | null;
+  readonly owner: string | null;
+  readonly sightings: number;
+  readonly actorId: string;
+  readonly correlationId: string;
+  readonly decidedAt: string;
+};
+
+export type TriageRegistration = { readonly primaryFindingId: string; readonly sightings: number };
+
+export type TriageStore = {
+  // First call for a key sets the primary. Repeat (key, observationId) pairs do not add a sighting.
+  register(dedupKey: string, findingId: string, observationId: string, at: string): Promise<TriageRegistration>;
+  record(decision: TriageDecision): Promise<void>;
+  // Record order.
+  decisions(findingId: string): Promise<readonly TriageDecision[]>;
+};

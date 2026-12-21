@@ -33,6 +33,10 @@ export type {
   SecurityEvent,
   SecurityEventSink,
   TransitionFindingCommand,
+  TriageDecision,
+  TriageDecisionRecordKind,
+  TriageRegistration,
+  TriageStore,
 } from "./ports.ts";
 export { DEMO_STEPS, runDemoWalk } from "./demo-walk.ts";
 export type { DemoResult, DemoStep } from "./demo-walk.ts";
@@ -45,3 +49,5 @@ export { checkCatalogueText } from "./catalogue-check.ts";
 export type { CatalogueCheck } from "./catalogue-check.ts";
 export { DEFAULT_JOURNEY_TIMEOUT_MS, runDiscovery } from "./discovery.ts";
 export type { RunDiscoveryCommand, RunDiscoveryOutcome } from "./discovery.ts";
+export { triageFinding } from "./triage.ts";
+export type { TriageFindingCommand, TriageFindingOutcome } from "./triage.ts";
