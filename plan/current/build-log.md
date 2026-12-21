@@ -46,3 +46,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - P0 exchange (security): Q: auth and data class? / A: no network surface. Authority enforced in code by role per transition. Data class internal, no personal data (source: brief section 10). (2026-12-21T08:17:46Z)
 - P0 exchange (problem): Q: what does this row deliver? / A: a TypeScript monorepo with CI and mutation gates. A finding state machine walks from Candidate to PR open with fakes (source: roadmap row 1, brief 6, 8, 12). (2026-12-21T08:17:51Z)
 - P0 exchange (nfr): Q: measurable targets? / A: mutation score of 90 or more for domain and 80 or more for application. The CI job ends in under 10 minutes (source: brief 12). (2026-12-21T08:17:51Z)
+- Scope Lock (happy path): the demo walks one finding from Candidate to PR open and prints six events in order [source: agent] (2026-12-21T08:18:34Z)
+- Scope Lock (first-run path): an empty store records a candidate at version 1 with one event [source: agent] (2026-12-21T08:18:34Z)
+- Scope Lock (cross-session continuity): a repeated idempotency key replays the first result, and a stale version fails with a conflict [source: agent] (2026-12-21T08:18:34Z)
+- Scope Lock complete. All four scenario paths captured. (2026-12-21T08:18:34Z)
