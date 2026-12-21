@@ -83,12 +83,9 @@ export function selectCoverage(
     for (const viewport of entry.viewports) {
       for (const browser of entry.browsers) {
         combinations += 1;
-        const at = lastSelectedMs.get(`${entry.id}|${viewport}|${browser}`);
-        const neverRun = at === undefined;
-        const stalenessHours =
-          at === undefined
-            ? MAX_STALENESS_HOURS
-            : Math.min(MAX_STALENESS_HOURS, Math.max(0, Math.floor((nowMs - at) / HOUR_MS)));
+        const lastSelected = lastSelectedMs.get(`${entry.id}|${viewport}|${browser}`);
+        const neverRun = lastSelected === undefined;
+        const stalenessHours = stalenessSince(lastSelected, nowMs);
         const candidate: Candidate = {
           entryId: entry.id,
           viewport,
@@ -129,6 +126,14 @@ export function selectCoverage(
     catalogueVersion: catalogue.version,
     rationale,
   });
+}
+
+function stalenessSince(lastSelectedMs: number | undefined, nowMs: number): number {
+  if (lastSelectedMs === undefined) {
+    return MAX_STALENESS_HOURS;
+  }
+  const wholeHours = Math.floor((nowMs - lastSelectedMs) / HOUR_MS);
+  return Math.min(MAX_STALENESS_HOURS, Math.max(0, wholeHours));
 }
 
 function beats(a: Candidate, b: Candidate): boolean {

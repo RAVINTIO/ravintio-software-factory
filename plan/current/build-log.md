@@ -103,3 +103,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: REQ-009 implementer (code, haiku, low, 2026-12-21T09:36:16Z)
 - In progress: REQ-009 refactor (2026-12-21T09:36:16Z) (2026-12-21T09:36:16Z)
 - In progress: REQ-010 test-writer (2026-12-21T09:38:32Z) (2026-12-21T09:38:32Z)
+- Done: REQ-009 refactor (code, haiku, low, 2026-12-21T09:39:56Z)
+- Improve: REQ-009: cycle 1: 4 tie-break and order tests added, selection.ts mutation 86.02 to 94.74 (2026-12-21T09:39:56Z) (2026-12-21T09:39:56Z)
+- Tests run: REQ-009: test-req-009-selection-policy.test.ts, 631 passed, domain mutation 94.19 (2026-12-21T09:39:56Z) (2026-12-21T09:39:56Z)

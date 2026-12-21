@@ -133,6 +133,47 @@ describe("req-009 selection-policy: AC-2 staleness rotates combinations", () => 
 
     expect(result.browser).toBe("chromium");
   });
+
+  it("req-009 AC-2: a higher score wins even when its entry id sorts later and is listed first", () => {
+    const catalogue = catalogueOf([
+      entry({ id: "zulu", risk: "high", traffic: "high", businessPriority: "high" }),
+      entry({ id: "alpha", risk: "low", traffic: "low", businessPriority: "low" }),
+    ]);
+
+    const result = picked(selectCoverage(catalogue, [], NOW));
+
+    expect(result.entryId).toBe("zulu");
+  });
+
+  it("req-009 AC-2: equal scores break the tie by entry id when the smaller id is listed first", () => {
+    const catalogue = catalogueOf([entry({ id: "alpha" }), entry({ id: "beta" })]);
+
+    const result = picked(selectCoverage(catalogue, [], NOW));
+
+    expect(result.entryId).toBe("alpha");
+  });
+
+  it("req-009 AC-2: equal scores on one viewport break the tie by browser when the smallest browser is listed first", () => {
+    const catalogue = catalogueOf([entry({ viewports: ["desktop"], browsers: ["chromium", "firefox", "webkit"] })]);
+
+    const result = picked(selectCoverage(catalogue, [], NOW));
+
+    expect(result.browser).toBe("chromium");
+  });
+});
+
+describe("req-009 selection-policy: latest selection per combination", () => {
+  it("req-009 latest: the most recent selection of a combination sets its staleness, whichever row comes first", () => {
+    const catalogue = catalogueOf([entry()]);
+    const newerFirst = [
+      selection("checkout", "desktop", "chromium", hoursBefore(1)),
+      selection("checkout", "desktop", "chromium", hoursBefore(5)),
+    ];
+    const olderFirst = [...newerFirst].reverse();
+
+    expect(rationaleOf(selectCoverage(catalogue, newerFirst, NOW)).stalenessHours).toBe(1);
+    expect(rationaleOf(selectCoverage(catalogue, olderFirst, NOW)).stalenessHours).toBe(1);
+  });
 });
 
 describe("req-009 selection-policy: AC-3 stale reviews never run", () => {
