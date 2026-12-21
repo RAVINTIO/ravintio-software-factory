@@ -154,3 +154,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Rework: REQ-001 (U1): CI actions used floating tags, so ci.yml now pins each action to a commit of its latest release (2026-12-21T08:43:27Z) (2026-12-21T08:43:27Z)
