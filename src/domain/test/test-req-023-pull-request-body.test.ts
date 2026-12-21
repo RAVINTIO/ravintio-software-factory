@@ -195,3 +195,55 @@ describe("req-023-pull-request-body: renderPullRequest", () => {
     expect(input).toEqual(snapshot);
   });
 });
+
+describe("req-023-pull-request-body: mutation-hardening", () => {
+  it("renders the exact body, with blank lines between sections", () => {
+    const { body } = renderPullRequest(makeInput({ before: { exitCode: null, timedOut: true } }));
+    expect(body).toBe(
+      [
+        "## Finding",
+        "- Finding: finding-42",
+        "- Entry: entry-7",
+        "- Category: page-error",
+        "- Route: /checkout/:id",
+        "",
+        "## Evidence",
+        "observation:obs-original-1",
+        "observation:obs-repro-2",
+        "",
+        "## Diagnosis",
+        "The handler reads a missing field.",
+        "",
+        "## Change",
+        "- Source: src/app/checkout.ts",
+        "- Test: src/app/checkout.test.ts",
+        "- Changed lines: 12",
+        "",
+        "## Tests",
+        "- Command: pnpm vitest run checkout",
+        "- Without the fix: exit none, timed out true",
+        "- With the fix: exit 0, timed out false",
+        "",
+        "## Risk",
+        "Low risk, one branch changed.",
+        "",
+        "## Uncertainty",
+        "The cause may differ in production.",
+        "- Confidence: 0.80",
+        "",
+        "## Review",
+        REVIEW_SENTENCE,
+      ].join("\n"),
+    );
+  });
+
+  it("keeps a body of exactly the limit uncut and cuts one character more", () => {
+    const base = renderPullRequest(makeInput({ diagnosis: "" })).body.length;
+    const exact = renderPullRequest(makeInput({ diagnosis: "x".repeat(MAX_PULL_REQUEST_BODY - base) })).body;
+    expect(exact.length).toBe(MAX_PULL_REQUEST_BODY);
+    expect(exact).not.toContain(CUT_LINE);
+    const over = renderPullRequest(makeInput({ diagnosis: "x".repeat(MAX_PULL_REQUEST_BODY - base + 1) })).body;
+    expect(over.length).toBe(MAX_PULL_REQUEST_BODY);
+    expect(over.endsWith(`\n${CUT_LINE}`)).toBe(true);
+  });
+});
