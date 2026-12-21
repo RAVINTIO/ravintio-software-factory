@@ -2,14 +2,14 @@
 title: "Data Contract: Application"
 summary: "Defines the shape of the findings, events, idempotency records, leases, and coverage selections that application owns."
 status: "active"
-version: "0.5.0"
+version: "0.6.0"
 ---
 # Data Contract - Application
 
 **Component:** application
-**Feature:** 0000005-triage-and-deduplication
+**Feature:** 0000006-model-gateway
 **Owner:** application
-**Schema Version:** 0.5.0
+**Schema Version:** 0.6.0
 
 > `src/adapters/migrations/` holds the PostgreSQL schema. The in-memory stores in `@ravintio/test-support` keep the same shape.
 
@@ -130,6 +130,21 @@ Each artefact lives under its SHA-256 digest in the evidence store. The digest i
 | actorId, correlationId | string | no | none | not empty |
 | decidedAt | ISO-8601 string | no | none | none |
 
+### model_calls
+
+| Column | Type | Nullable | Default | Constraints |
+|--------|------|----------|---------|------------|
+| id | string | no | none | PK |
+| promptId, promptVersion, provider, modelId | string | no | none | not empty |
+| actorId, role, correlationId | string | no | none | not empty |
+| startedAt | ISO-8601 string | no | none | none |
+| latencyMs, redactions, inputTokens, outputTokens | integer | no | none | at least 0 |
+| inputDigest | string | no | none | 64 hex characters, or empty for a denied call |
+| estimatedCostUsd | decimal | no | none | 6 decimal places |
+| outcome | string | no | none | accepted, refused, rejected, failed, or denied |
+| reason, failureCategory | string | yes | null | set for a rejection, a denial, or a failure |
+| output | JSON | yes | null | set only for an accepted call |
+
 **Relationships:**
 - one to many from findings to transition_events via findingId
 - one to zero or one from findings to work_leases via findingId
@@ -143,6 +158,7 @@ Each artefact lives under its SHA-256 digest in the evidence store. The digest i
 - A dedup key has one primary finding, set by the first register.
 - Only the discovery role creates a Candidate, and only the triage role decides it.
 - An artefact digest equals the SHA-256 of its stored bytes.
+- A model call record keeps a digest of the sent text, never the text.
 - A lease write succeeds only when the stored token equals the token the writer read, or no lease row exists.
 
 ## Migration History
@@ -155,3 +171,4 @@ Each artefact lives under its SHA-256 digest in the evidence store. The digest i
 | M-004 | 0.4.0 | Observations (`src/adapters/migrations/0003-observations.sql`) | applied | no |
 | M-005 | 0.5.0 | Finding signals (`src/adapters/migrations/0004-finding-signals.sql`) | applied | no |
 | M-006 | 0.5.0 | Dedup keys, sightings, and triage decisions (`src/adapters/migrations/0005-triage.sql`) | applied | no |
+| M-007 | 0.6.0 | Model calls (`src/adapters/migrations/0006-model-calls.sql`) | proposed | no |
