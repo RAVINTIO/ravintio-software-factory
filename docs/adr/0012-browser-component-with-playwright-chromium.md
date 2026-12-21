@@ -1,7 +1,7 @@
 ---
 title: "ADR 0012: A browser component runs Chromium through Playwright"
 summary: "A new browser component implements the JourneyRunner port with Playwright 1.66.1 and Chromium only."
-status: "proposed"
+status: "accepted"
 component: "browser"
 version: "0.4.0"
 ---

@@ -2,7 +2,7 @@
 id: "test-support"
 name: "Test support"
 feature: "0000001-walking-skeleton"
-version: "0.3.0"
+version: "0.4.0"
 status: "active"
 type: "component-pack"
 domain: "defect-workflow"

@@ -1,7 +1,7 @@
 ---
 title: "ADR 0013: Store artefacts by SHA-256 digest behind an EvidenceStore port"
 summary: "Artefacts go to a content-addressed store. A file adapter serves now, and an S3 adapter waits for row 8."
-status: "proposed"
+status: "accepted"
 component: "adapters"
 version: "0.4.0"
 ---

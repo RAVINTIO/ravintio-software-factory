@@ -1,7 +1,7 @@
 ---
 title: "ADR 0014: Redact and bound evidence before it reaches any store"
 summary: "Pure domain rules redact and bound raw journeys, and an additive observations table holds the result."
-status: "proposed"
+status: "accepted"
 component: "application"
 version: "0.4.0"
 ---
