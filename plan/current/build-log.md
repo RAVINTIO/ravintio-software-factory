@@ -76,9 +76,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-21T11:33:15Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-21T11:44:07Z` |
+| Wall clock | `10` |
+| Wall clock (s) | `652` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
@@ -115,3 +115,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: REQ-018 refactor (code, sonnet, low, 2026-12-21T11:41:12Z)
 - Improve: REQ-018: cycle 2: model-output.ts 96.05 and model-request.ts 99.03. The 11 survivors left are equivalent (2026-12-21T11:41:12Z)
 - Tests run: full suite: 1123 passed, 0 failed. Mutation: domain 96.53, application 92.72 (2026-12-21T11:44:07Z)
+- Complete: P2 (2026-12-21T11:44:07Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-21T11:44:07Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
