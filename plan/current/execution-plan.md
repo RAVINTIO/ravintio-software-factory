@@ -79,6 +79,7 @@ flowchart LR
 | src/test-support/src/ | new | U3 |
 | src/application/src/demo.ts | new | U4 |
 | README.md | c87d4bb | U5 |
+| docs/architecture-overview.md | new | U5 |
 
 ## Concurrency plan
 
@@ -86,7 +87,7 @@ flowchart LR
 |------|-----------|--------|-------|-------------------|------------------|
 | U1 | none | root config, `ci.yml`, component `package.json` and `stryker.config.json` | 1 | Every later unit needs the toolchain | pnpm-lock.yaml |
 | U2 | U1 | `src/domain/src/`, `src/domain/test/` | 2 | none | none |
-| U5 | U1 | `README.md`, `src/*/docs/README.md` | 2 | none | none |
+| U5 | U1 | `README.md`, `docs/architecture-overview.md`, `docs/manifest/architecture-overview.yml`, `src/*/docs/README.md` | 2 | none | none |
 | U3 | U2 | `src/application/src/`, `src/test-support/src/`, tests | 3 | Needs the domain types from U2 | none |
 | U4 | U3 | `src/application/src/demo.ts`, demo test, root `demo` script | 4 | Needs the use cases from U3 | none |
 
