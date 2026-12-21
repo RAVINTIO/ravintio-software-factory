@@ -1,0 +1,83 @@
+# RAVINTIO Component Manifest
+id: "domain"
+name: "Domain"
+feature: "0000001-walking-skeleton"
+version: "0.1.0"
+status: "planned"
+type: "component-pack"
+domain: "defect-workflow"
+summary: "Decides finding transitions by state and role and builds immutable transition events."
+systemContext: "The pure core of the workflow. The application component calls it. It calls nothing."
+
+responsibilities:
+  - "Define finding states and worker roles"
+  - "Hold the transition table with one authorised role per transition"
+  - "Validate transition requests and return accepted events or named rejections"
+
+exceptions:
+  - "No storage, network, browser, model, or clock access"
+  - "No side effects and no thrown errors for invalid requests"
+
+stack:
+  language: "typescript"
+  runtime: "node"
+  framework: "none"
+  frontend: "none"
+  styling: "none"
+  componentLibrary: "none"
+  database: "none"
+  orm: "none"
+  testing: "vitest"
+  iac: "none"
+  cloud: "none"
+  compute: "none"
+  ci: "github-actions"
+
+contract:
+  apiSpec: ""
+  inputs: []
+  outputs: []
+  consumedBy: []
+  consumes: []
+  breakingChangePolicy: "requires-adr"
+
+data:
+  ownsData: false
+  dataContract: ""
+  tables: []
+  schemaVersion: "0.1.0"
+  migrationPath: "src/domain/docs/migrations/"
+
+scope:
+  inScope:
+    - "Row 1 walking skeleton behaviour"
+  outOfScope:
+    - "Durable storage, leases, and external I/O"
+  deferred:
+    - "PostgreSQL adapter, roadmap row 2"
+
+risk:
+  level: "low"
+  items: []
+
+quality:
+  testCoverage:
+    unit: 0
+    integration: 0
+    e2e: 0
+  techDebt: []
+  quirks: []
+
+pipeline:
+  templateVersion: "1.0.0"
+  featureMode: "greenfield"
+  domainKnowledgePath: "plan/current"
+
+metadata:
+  createdAt: "2026-12-21T08:22:14Z"
+  updatedAt: "2026-12-21T08:22:14Z"
+  createdBy: "agent"
+  lastModifiedBy: "agent"
+  skill: "ravintio-plan"
+  tool: "claude-code"
+  model: "primary tier"

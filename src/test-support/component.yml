@@ -1,0 +1,81 @@
+# RAVINTIO Component Manifest
+id: "test-support"
+name: "Test support"
+feature: "0000001-walking-skeleton"
+version: "0.1.0"
+status: "planned"
+type: "component-pack"
+domain: "defect-workflow"
+summary: "Provides deterministic fakes for every application port."
+systemContext: "Used by tests and the demo. It depends on the application ports and the domain types."
+
+responsibilities:
+  - "In-memory FindingStore with version checks and idempotency records"
+  - "Fixed clock, sequential id generator, and recording security sink"
+
+exceptions:
+  - "Never used in production code paths"
+
+stack:
+  language: "typescript"
+  runtime: "node"
+  framework: "none"
+  frontend: "none"
+  styling: "none"
+  componentLibrary: "none"
+  database: "none"
+  orm: "none"
+  testing: "vitest"
+  iac: "none"
+  cloud: "none"
+  compute: "none"
+  ci: "github-actions"
+
+contract:
+  apiSpec: ""
+  inputs: []
+  outputs: []
+  consumedBy: []
+  consumes: []
+  breakingChangePolicy: "requires-adr"
+
+data:
+  ownsData: false
+  dataContract: ""
+  tables: []
+  schemaVersion: "0.1.0"
+  migrationPath: "src/test-support/docs/migrations/"
+
+scope:
+  inScope:
+    - "Row 1 walking skeleton behaviour"
+  outOfScope:
+    - "Durable storage, leases, and external I/O"
+  deferred:
+    - "PostgreSQL adapter, roadmap row 2"
+
+risk:
+  level: "low"
+  items: []
+
+quality:
+  testCoverage:
+    unit: 0
+    integration: 0
+    e2e: 0
+  techDebt: []
+  quirks: []
+
+pipeline:
+  templateVersion: "1.0.0"
+  featureMode: "greenfield"
+  domainKnowledgePath: "plan/current"
+
+metadata:
+  createdAt: "2026-12-21T08:22:14Z"
+  updatedAt: "2026-12-21T08:22:14Z"
+  createdBy: "agent"
+  lastModifiedBy: "agent"
+  skill: "ravintio-plan"
+  tool: "claude-code"
+  model: "primary tier"
