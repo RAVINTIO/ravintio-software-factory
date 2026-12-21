@@ -108,3 +108,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U5 (docs, inline, none, 2026-12-21T11:39:22Z)
 - RED: REQ-021 (2026-12-21T11:39:22Z)
 - Done: REQ-021 test-writer (code, sonnet, low, 2026-12-21T11:39:22Z)
+- GREEN: REQ-021 (2026-12-21T11:40:29Z)
+- Done: REQ-021 implementer (code, sonnet, low, 2026-12-21T11:40:29Z)
+- Tests run: REQ-021: src/model-gateway/test/test-req-021-claude-adapter.test.ts, 13 passed (2026-12-21T11:40:29Z)
+- Improve: REQ-020: cycle 1: application mutation 92.72, model-call.ts 96.59. Three survivors change only unspecified detail text (2026-12-21T11:40:29Z)
