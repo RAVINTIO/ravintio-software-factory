@@ -127,9 +127,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-21T09:46:10Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-21T09:50:55Z` |
+| Wall clock | `4` |
+| Wall clock (s) | `285` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
@@ -137,3 +137,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Docs edit pass: 15 docs changed, 1 cycle, prose-check exit 0. Three manifests list the new responsibilities (2026-12-21T09:50:28Z) (2026-12-21T09:50:28Z)
+- Accepted: every criterion verified, no open critical or high finding (2026-12-21T09:50:54Z) (2026-12-21T09:50:55Z)
+- Complete: P3 (2026-12-21T09:50:55Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-21T09:50:55Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
