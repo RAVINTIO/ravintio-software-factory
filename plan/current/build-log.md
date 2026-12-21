@@ -35,3 +35,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Adoption mode: standard-iterative (signal: plan/_archive/0000002-durable-workflow-store-2026-12-21 exists). Version 0.3.0. (2026-12-21T09:19:56Z) (2026-12-21T09:19:56Z)
+- Backlog pickup: 0 entries. (2026-12-21T09:19:56Z) (2026-12-21T09:19:56Z)
+- P0 exchange (problem): Q: what does this row deliver? / A: a versioned coverage catalogue, a host allowlist check, and a recorded selection with rationale (source: roadmap row 3, brief 5.1, 5.2, 11). (2026-12-21T09:19:56Z) (2026-12-21T09:19:56Z)
+- P0 exchange (decomposition): Q: fit the 8-point budget? / A: catalogue validation and host check (M, 3), selection policy (M, 2), selection use case and PostgreSQL store (M, 3). (2026-12-21T09:19:56Z) (2026-12-21T09:19:56Z)
+- P0 exchange (format): Q: catalogue format? / A: one JSON file with a version, checked by a hand-written domain parser. No schema library, per ADR-0002. (2026-12-21T09:19:56Z) (2026-12-21T09:19:56Z)
+- P0 exchange (ownership): Q: who owns selection records? / A: application, as with other workflow data (ADR-0004). Adapters stores them in a coverage_selections table. (2026-12-21T09:19:56Z) (2026-12-21T09:19:56Z)
+- P0 exchange (security): Q: how are hosts and test accounts enforced? / A: isHostAllowed in domain checks exact hostnames. Entries name a secret reference, never a credential. (2026-12-21T09:19:56Z) (2026-12-21T09:19:56Z)
+- P0 exchange (nfr): Q: measurable targets? / A: selection over 500 entries takes under 20 ms. Domain mutation stays at 90 or more. (2026-12-21T09:19:56Z) (2026-12-21T09:19:56Z)
+- Scope Lock (happy path): discovery selects the highest scoring live entry and stores the choice with its rationale and catalogue version [source: agent] (2026-12-21T09:19:56Z) (2026-12-21T09:19:56Z)
+- Scope Lock (first-run path): with no past selections, every entry scores as never run, and the tie breaks by entry id [source: agent] (2026-12-21T09:19:56Z) (2026-12-21T09:19:56Z)
+- Scope Lock (error path): an invalid catalogue lists every error and selects nothing. A host outside the allowlist fails the check [source: agent] (2026-12-21T09:19:56Z) (2026-12-21T09:19:56Z)
+- Scope Lock (cross-session continuity): past selections live in PostgreSQL, so a restarted worker keeps the rotation [source: agent] (2026-12-21T09:19:56Z) (2026-12-21T09:19:56Z)
+- Scope Lock complete. All four scenario paths captured. (2026-12-21T09:19:56Z) (2026-12-21T09:19:56Z)
+- Baseline: clean clone of 27acb95 ran pnpm check with PostgreSQL. 581 passed, 0 failed (2026-12-21T09:20:00Z) (2026-12-21T09:20:00Z)
