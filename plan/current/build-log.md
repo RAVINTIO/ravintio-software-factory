@@ -104,3 +104,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Rework: REQ-025 (implementer): a symbolic link in the clone let a write leave it, so the agent added a link check and a test (2026-12-21T12:14:08Z)
 - GREEN: REQ-025 (2026-12-21T12:14:08Z)
 - Tests run: REQ-025: repository project, 21 passed (2026-12-21T12:14:08Z)
+- Improve: REQ-024: cycle 1: mutation score for fix-finding.ts rose from 81.03 to 96.55 with 18 added tests (2026-12-21T12:15:25Z)
+- Done: REQ-024 refactor (code, sonnet, low, 2026-12-21T12:15:25Z)

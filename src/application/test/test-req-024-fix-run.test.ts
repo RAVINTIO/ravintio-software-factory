@@ -1,5 +1,5 @@
 // REGRESSION-CANDIDATE: covers fixFinding leasing a Ready finding, reproducing it, proving a model fix, and ending at one pull request or a reasoned block, tagged for human review
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { acquireLease, fixFinding, recordCandidate, transitionFinding } from "../src/index.ts";
 import type { FixFindingCommand, FixFindingOutcome } from "../src/index.ts";
 import type { RawJourney } from "../src/index.ts";
@@ -14,7 +14,7 @@ import {
   renderPullRequest,
 } from "@ravintio/domain";
 import type { Catalogue } from "@ravintio/domain";
-import { FakeJourneyRunner, exampleCatalogueText, fakeDependencies } from "@ravintio/test-support";
+import { FakeFixWorkspace, FakeJourneyRunner, exampleCatalogueText, fakeDependencies } from "@ravintio/test-support";
 
 const MODEL_ID = "test-model";
 const PRICING = { inputPerMillionUsd: 4, outputPerMillionUsd: 20 };
@@ -615,5 +615,263 @@ describe("req-024 fix-run: errors, guards, and cleanup", () => {
     await expect(deps.store.get(seed.findingId)).resolves.toMatchObject({ state: "Candidate" });
     await expect(deps.leases.get(seed.findingId)).resolves.toBeUndefined();
     expect(deps.pullRequests.findOpenCalls).toHaveLength(0);
+  });
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+function nthCallOf<A extends unknown[], R>(original: (...args: A) => R, failAt: number, failure: () => R) {
+  let calls = 0;
+  return (...args: A): R => {
+    calls += 1;
+    return calls === failAt ? failure() : original(...args);
+  };
+}
+
+describe("req-024 fix-run: exact details, stages, and vanishing state", () => {
+  it("req-024 a blank id gives the exact invalid-command detail", async () => {
+    const deps = makeDeps();
+    const seed = await seedFinding(deps);
+
+    const outcome = await fixFinding(deps, command(seed, { actorId: " " }));
+
+    expect(outcome).toEqual({ kind: "invalid-command", detail: "findingId, actorId and correlationId must be non-empty" });
+  });
+
+  it("req-024 a lease that cannot be acquired throws and leaves the finding Ready", async () => {
+    const deps = makeDeps();
+    const seed = await seedFinding(deps);
+
+    await expect(fixFinding(deps, command(seed, { leaseTtlSeconds: 0 }))).rejects.toThrow("fix: lease not acquired: rejected");
+    await expect(deps.store.get(seed.findingId)).resolves.toMatchObject({ state: "Ready" });
+  });
+
+  it("req-024 an unexpected error before any workspace is prepared propagates and frees the lease", async () => {
+    const deps = makeDeps();
+    const seed = await seedFinding(deps);
+    vi.spyOn(deps.signals, "get").mockRejectedValue(new Error("signals down"));
+
+    await expect(fixFinding(deps, command(seed))).rejects.toThrow("signals down");
+
+    await expect(deps.leases.get(seed.findingId)).resolves.toBeUndefined();
+  });
+
+  it("req-024 a finding that vanishes after the lease gives not-found and frees the lease", async () => {
+    const deps = makeDeps();
+    const seed = await seedFinding(deps);
+    const original = deps.store.get.bind(deps.store);
+    vi.spyOn(deps.store, "get").mockImplementation(nthCallOf(original, 3, async () => undefined));
+
+    const outcome = await fixFinding(deps, command(seed));
+
+    expect(outcome).toEqual({ kind: "not-found" });
+    await expect(deps.leases.get(seed.findingId)).resolves.toBeUndefined();
+  });
+
+  it("req-024 a finding that vanishes before the start transition throws naming the finding", async () => {
+    const deps = makeDeps();
+    const seed = await seedFinding(deps);
+    const original = deps.store.get.bind(deps.store);
+    vi.spyOn(deps.store, "get").mockImplementation(nthCallOf(original, 4, async () => undefined));
+
+    await expect(fixFinding(deps, command(seed))).rejects.toThrow(`fix: finding vanished: ${seed.findingId}`);
+    await expect(deps.leases.get(seed.findingId)).resolves.toBeUndefined();
+  });
+
+  it("req-024 a transition that does not commit throws naming the target state and outcome", async () => {
+    const deps = makeDeps();
+    const seed = await seedFinding(deps);
+    const original = deps.store.get.bind(deps.store);
+    vi.spyOn(deps.store, "get").mockImplementation(
+      nthCallOf(original, 4, async () => {
+        const current = await original(seed.findingId);
+        return current === undefined ? undefined : { ...current, version: current.version + 5 };
+      }),
+    );
+
+    await expect(fixFinding(deps, command(seed))).rejects.toThrow(/^fix: transition to InProgress failed: \w/);
+    await expect(deps.store.get(seed.findingId)).resolves.toMatchObject({ state: "Ready" });
+  });
+
+  it("req-024 the start and blocked transitions carry no evidence references", async () => {
+    const deps = makeDeps(false);
+    const seed = await seedFinding(deps);
+    readyWorkspace(deps);
+
+    await fixFinding(deps, command(seed));
+
+    const events = deps.store.allEvents().filter((e) => e.findingId === seed.findingId);
+    expect(events.find((e) => e.toState === "InProgress")?.evidenceRefs).toEqual([]);
+    expect(events.find((e) => e.toState === "Blocked")?.evidenceRefs).toEqual([]);
+  });
+
+  it("req-024 a finding with no stored signal blocks with not-reproduced", async () => {
+    const deps = makeDeps();
+    const seed = await seedFinding(deps);
+    vi.spyOn(deps.signals, "get").mockResolvedValue(undefined);
+
+    const outcome = await fixFinding(deps, command(seed));
+
+    await expectBlocked(deps, seed, outcome, "not-reproduced");
+    expect(deps.journeys.requests).toHaveLength(0);
+  });
+
+  it("req-024 a signal whose observation is missing blocks with not-reproduced", async () => {
+    const deps = makeDeps();
+    const seed = await seedFinding(deps);
+    vi.spyOn(deps.observations, "get").mockResolvedValue(undefined);
+
+    const outcome = await fixFinding(deps, command(seed));
+
+    await expectBlocked(deps, seed, outcome, "not-reproduced");
+    expect(deps.journeys.requests).toHaveLength(0);
+  });
+
+  it("req-024 a catalogue without the observation entry blocks with not-reproduced", async () => {
+    const deps = makeDeps();
+    const seed = await seedFinding(deps);
+    const entry = entryOf(seed.catalogue);
+    const catalogue = { ...seed.catalogue, entries: [{ ...entry, id: `${entry.id}-other` }] };
+
+    const outcome = await fixFinding(deps, command(seed, { catalogue }));
+
+    await expectBlocked(deps, seed, outcome, "not-reproduced");
+    expect(deps.journeys.requests).toHaveLength(0);
+  });
+
+  it("req-024 a reproduction journey that cannot be recorded gives invalid-command with the detail", async () => {
+    const base = fakeDependencies();
+    const bad = (startUrl: string): RawJourney => ({ ...journey(startUrl, [PAGE_ERROR]), finishedAt: "2025-01-01T00:00:00.000Z" });
+    const deps = { ...base, journeys: new FakeJourneyRunner((r) => bad(r.startUrl)) };
+    const seed = await seedFinding(deps);
+    readyWorkspace(deps);
+
+    const outcome = await fixFinding(deps, command(seed));
+
+    expect(outcome).toEqual({ kind: "invalid-command", detail: "finishedAt must not be before startedAt" });
+    expect(deps.workspaces.prepared).toHaveLength(0);
+    await expect(deps.leases.get(seed.findingId)).resolves.toBeUndefined();
+  });
+
+  it("req-024 an invalid model config gives invalid-command with the detail and writes nothing", async () => {
+    const deps = makeDeps();
+    const seed = await seedFinding(deps);
+    readyWorkspace(deps);
+
+    const outcome = await fixFinding(deps, command(seed, { model: { modelId: "", pricing: PRICING } }));
+
+    expect(outcome).toEqual({ kind: "invalid-command", detail: "actorId, correlationId and config.modelId must be non-empty" });
+    expect(deps.workspaces.created[0]?.writes).toEqual([]);
+    await expectCleanup(deps, seed);
+  });
+
+  it("req-024 a context path missing from the workspace is left out of the model input", async () => {
+    const deps = makeDeps();
+    const seed = await seedFinding(deps);
+    readyWorkspace(deps);
+    deps.models.queue(completed(proposal()));
+    deps.workspaces.queueCheck(check(1));
+    deps.workspaces.queueCheck(check(0));
+
+    await fixFinding(deps, command(seed, { contextPaths: ["src/missing.ts", HELPER_PATH] }));
+
+    const untrusted = deps.models.requests[0]?.untrusted ?? "";
+    expect(untrusted).not.toContain("src/missing.ts");
+    expect(untrusted).toContain(`--- ${HELPER_PATH}\n${HELPER_TEXT}`);
+  });
+
+  it.each([
+    ["a context file read", 1],
+    ["the source read", 3],
+    ["the test read", 4],
+  ] as const)("req-024 a workspace that fails on %s gives error at stage workspace", async (_name, failAt) => {
+    const deps = makeDeps();
+    const seed = await seedFinding(deps);
+    readyWorkspace(deps);
+    deps.models.queue(completed(proposal()));
+    const original = FakeFixWorkspace.prototype.read;
+    let calls = 0;
+    vi.spyOn(FakeFixWorkspace.prototype, "read").mockImplementation(async function (this: FakeFixWorkspace, path: string) {
+      calls += 1;
+      if (calls === failAt) throw new Error("read failed");
+      return original.call(this, path);
+    });
+
+    const outcome = await fixFinding(deps, command(seed));
+
+    expect(outcome).toEqual({ kind: "error", stage: "workspace", detail: "read failed" });
+    await expectCleanup(deps, seed);
+  });
+
+  it("req-024 a workspace whose second check throws gives error at stage workspace", async () => {
+    const deps = makeDeps();
+    const seed = await seedFinding(deps);
+    readyWorkspace(deps);
+    deps.models.queue(completed(proposal()));
+    let calls = 0;
+    vi.spyOn(FakeFixWorkspace.prototype, "runCheck").mockImplementation(async () => {
+      calls += 1;
+      if (calls === 2) throw new Error("second check failed");
+      return check(1);
+    });
+
+    const outcome = await fixFinding(deps, command(seed));
+
+    expect(outcome).toEqual({ kind: "error", stage: "workspace", detail: "second check failed" });
+    expect(deps.workspaces.created[0]?.pushes).toEqual([]);
+    await expectCleanup(deps, seed);
+  });
+
+  it("req-024 a workspace that fails to commit and push gives error at stage workspace with no pull request", async () => {
+    const deps = makeDeps();
+    const seed = await seedFinding(deps);
+    readyWorkspace(deps);
+    deps.models.queue(completed(proposal()));
+    deps.workspaces.queueCheck(check(1));
+    deps.workspaces.queueCheck(check(0));
+    vi.spyOn(FakeFixWorkspace.prototype, "commitAndPush").mockRejectedValue(new Error("push failed"));
+
+    const outcome = await fixFinding(deps, command(seed));
+
+    expect(outcome).toEqual({ kind: "error", stage: "workspace", detail: "push failed" });
+    expect(deps.pullRequests.opened).toHaveLength(0);
+    await expectCleanup(deps, seed);
+  });
+
+  it("req-024 changed lines count only differing lines of a multi-line source and a new test file", async () => {
+    const deps = makeDeps();
+    const seed = await seedFinding(deps);
+    const multi = "const a = 1;\nconst b = 2;\nconst c = 3;\nexport const price = (item) => item.price.amount;\n";
+    const fixed = "const a = 1;\nconst b = 2;\nconst c = 3;\nexport const price = (item) => item.price?.amount ?? 0;\n";
+    deps.workspaces.setFiles({ [SOURCE_PATH]: multi, [HELPER_PATH]: HELPER_TEXT });
+    deps.models.queue(completed(proposal({ sourceContent: fixed })));
+    deps.workspaces.queueCheck(check(1));
+    deps.workspaces.queueCheck(check(0));
+
+    const outcome = await fixFinding(deps, command(seed));
+
+    expect(outcome.kind).toBe("pr-open");
+    const reproduction = (await deps.observations.recent(10)).find((o) => o.id !== "obs-1");
+    const expected = renderPullRequest({
+      findingId: seed.findingId,
+      entryId: seed.entryId,
+      category: "page-error",
+      route: normaliseRoute(seed.startUrl),
+      observationIds: ["obs-1", reproduction?.id ?? ""],
+      diagnosis: "price is read from an undefined price object",
+      sourcePath: SOURCE_PATH,
+      testPath: TEST_PATH,
+      changedLines: countChangedLines(multi, fixed) + countChangedLines("", NEW_TEST),
+      checkCommand: WORKSPACE.checkCommand,
+      before: { exitCode: 1, timedOut: false },
+      after: { exitCode: 0, timedOut: false },
+      risk: "low, one expression changes",
+      uncertainty: "the missing price may need a product decision",
+      confidence: 0.6,
+    });
+    expect(countChangedLines(multi, fixed)).toBe(2);
+    expect(deps.pullRequests.opened[0]).toMatchObject({ title: expected.title, body: expected.body });
   });
 });
