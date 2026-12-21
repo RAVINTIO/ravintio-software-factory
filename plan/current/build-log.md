@@ -35,3 +35,15 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Adoption mode: standard-iterative (signal: plan/_archive/0000003-coverage-catalogue-2026-12-21 exists). Version 0.4.0. (2026-12-21T09:55:32Z) (2026-12-21T09:55:32Z)
+- Backlog pickup: 0 entries. (2026-12-21T09:55:32Z) (2026-12-21T09:55:32Z)
+- P0 exchange (problem): Q: what does this row deliver? / A: one catalogue journey in isolated Chromium, with redacted, bounded, hashed evidence stored as an observation (source: roadmap row 4, brief 5.2, 10, 11). (2026-12-21T09:55:32Z) (2026-12-21T09:55:32Z)
+- P0 exchange (decomposition): Q: fit the 8-point budget? / A: redaction rules (M, 2), observation recording and stores (M, 3), browser journey runner and discovery run (M, 3). (2026-12-21T09:55:32Z) (2026-12-21T09:55:32Z)
+- P0 exchange (storage): Q: where do artefacts go? / A: a content-addressed file store behind an EvidenceStore port. An S3 adapter waits for row 8 (source: brief 7, discovery). (2026-12-21T09:55:32Z) (2026-12-21T09:55:32Z)
+- P0 exchange (browser): Q: which browsers? / A: Chromium through playwright 1.66.1. Firefox and WebKit selections record unsupported-browser until a later row (source: brief 7). (2026-12-21T09:55:32Z) (2026-12-21T09:55:32Z)
+- P0 exchange (security): Q: how are hosts enforced? / A: a context route aborts every request whose URL fails isHostAllowed and records a security event (source: brief 10). (2026-12-21T09:55:32Z) (2026-12-21T09:55:32Z)
+- P0 exchange (nfr): Q: measurable targets? / A: a journey stops at 30 seconds. Evidence holds at most 50 console lines, 50 requests, 2,048 characters per text, and a 2 MB screenshot. (2026-12-21T09:55:32Z) (2026-12-21T09:55:32Z)
+- Scope Lock (first-run path): an empty evidence folder and schema fill on the first run. The same screenshot bytes store once [source: agent] (2026-12-21T09:55:32Z) (2026-12-21T09:55:33Z)
+- Scope Lock (error path): a blocked host, a timeout, or a crashed page still stores an observation with its outcome [source: agent] (2026-12-21T09:55:33Z) (2026-12-21T09:55:33Z)
+- Scope Lock (cross-session continuity): observations and artefacts outlive the worker, so triage in row 5 reads them later [source: agent] (2026-12-21T09:55:33Z) (2026-12-21T09:55:33Z)
+- Scope Lock complete. All four scenario paths captured. (2026-12-21T09:55:33Z) (2026-12-21T09:55:33Z)
