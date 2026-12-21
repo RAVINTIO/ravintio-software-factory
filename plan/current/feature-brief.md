@@ -17,7 +17,7 @@ A fixer must work only on real, repeated defects. This row turns each defect sig
 | Feature | User Stories | Priority | Wave |
 |---------|-------------|----------|------|
 | Signals and keys | As a triage owner, I rely on pure signal extraction and normalisation, so that the same defect always gets the same key | must-have | 1 |
-| Triage policy | As a triage owner, I rely on a versioned policy, so that each finding gets a severity, a confidence, and a decision with a reason | must-have | 1 |
+| Triage policy | As a triage owner, I rely on a versioned policy, so that each finding gets a classification and a decision with a reason | must-have | 1 |
 | Candidate signals | As a discovery owner, I record one Candidate per signal, so that triage sees each defect once | must-have | 1 |
 | Triage run | As a triage owner, I triage one Candidate at a time, so that repeats merge and passing findings reach Ready | must-have | 1 |
 
