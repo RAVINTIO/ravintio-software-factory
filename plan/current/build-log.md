@@ -131,9 +131,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-21T09:11:48Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-21T09:15:49Z` |
+| Wall clock | `4` |
+| Wall clock (s) | `241` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
@@ -142,3 +142,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | `none` |
 - Report: verification-report.md committed (2026-12-21T09:13:10Z) (2026-12-21T09:13:10Z)
 - Docs edit pass: 10 changes in 7 docs, 2 cycles, prose-check exit 0 (2026-12-21T09:15:27Z) (2026-12-21T09:15:27Z)
+- Accepted: every criterion verified or not-verifiable with a reason, no open critical or high finding (2026-12-21T09:15:49Z) (2026-12-21T09:15:49Z)
+- Complete: P3 (2026-12-21T09:15:49Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-21T09:15:49Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
