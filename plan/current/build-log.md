@@ -131,9 +131,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-21T12:26:00Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-21T12:37:21Z` |
+| Wall clock | `11` |
+| Wall clock (s) | `681` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement,ravintio-test-writer,ravintio-implementer,ravintio-refactor |
 | Agents spawned | `0` |
@@ -146,3 +146,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Rework: REQ-023 (implementer): the clean clone timed out on a quadratic email pattern, so the pattern now anchors with a lookbehind (2026-12-21T12:31:49Z)
 - Tests run: full suite: 1264 passed, 0 failed in a clean clone, domain mutation 96.55, application mutation 93.96 (2026-12-21T12:37:21Z)
 - Acceptance: all criteria verified, no open critical or high finding (2026-12-21T12:37:21Z)
+- Complete: P3 (2026-12-21T12:37:21Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-21T12:37:21Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept,ravintio-loop-runner |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
