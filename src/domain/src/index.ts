@@ -33,3 +33,9 @@ export type {
   Level,
   Viewport,
 } from "./catalogue.ts";
+export { MAX_STALENESS_HOURS, selectCoverage } from "./selection.ts";
+export type {
+  CoverageSelectionDecision,
+  LatestSelection,
+  SelectionRationale,
+} from "./selection.ts";
