@@ -99,6 +99,40 @@ describe("req-017 triage-run: AC-1 a repeat merges and promotes the primary", ()
     });
   });
 
+  it("req-017 a third repeat merges into the Ready primary without deciding it again", async () => {
+    const deps = fakeDependencies();
+    const catalogue = exampleCatalogue();
+    const entryId = entryIdOf(catalogue);
+    const first = await seedCandidate(deps, "obs-1", entryId);
+    const second = await seedCandidate(deps, "obs-2", entryId);
+    const third = await seedCandidate(deps, "obs-3", entryId);
+    await triageFinding(deps, command(first, catalogue));
+    await triageFinding(deps, command(second, catalogue));
+
+    const outcome = await triageFinding(deps, command(third, catalogue));
+
+    expect(outcome).toMatchObject({ kind: "triaged", decision: "merged", primaryFindingId: first });
+    await expect(deps.store.get(first)).resolves.toMatchObject({ state: "Ready" });
+    await expect(deps.store.get(third)).resolves.toMatchObject({ state: "Duplicate" });
+    const decisions = await deps.triage.decisions(first);
+    expect(decisions.map((d) => d.decision)).toEqual(["deferred", "promoted"]);
+  });
+
+  it("req-017 claim and duplicate transitions carry no evidence references", async () => {
+    const deps = fakeDependencies();
+    const catalogue = exampleCatalogue();
+    const entryId = entryIdOf(catalogue);
+    const first = await seedCandidate(deps, "obs-1", entryId);
+    const second = await seedCandidate(deps, "obs-2", entryId);
+    await triageFinding(deps, command(first, catalogue));
+    await triageFinding(deps, command(second, catalogue));
+
+    const claim = (await deps.store.events(first)).find((e) => e.toState === "Triaging");
+    const duplicate = (await deps.store.events(second)).find((e) => e.toState === "Duplicate");
+    expect(claim?.evidenceRefs).toEqual([]);
+    expect(duplicate?.evidenceRefs).toEqual([]);
+  });
+
   it("req-017 the second triage promotes the primary to Ready with the observation evidence reference", async () => {
     const { deps, catalogue, first, second } = await twoObservations();
     await triageFinding(deps, command(first, catalogue));
@@ -192,6 +226,16 @@ describe("req-017 triage-run: AC-2 rejection keeps its reason", () => {
     expect(rejected[0]).toMatchObject({ role: "triage", reason: "unknown-entry" });
   });
 
+  it("req-017 the rejection transition carries no evidence references", async () => {
+    const deps = fakeDependencies();
+    const finding = await seedCandidate(deps, "obs-1", "no-such-entry");
+
+    await triageFinding(deps, command(finding, exampleCatalogue()));
+
+    const rejected = (await deps.store.events(finding)).find((e) => e.toState === "Rejected");
+    expect(rejected?.evidenceRefs).toEqual([]);
+  });
+
   it("req-017 a rejected finding does not register a dedup key", async () => {
     const deps = fakeDependencies();
     const catalogue = exampleCatalogue();
@@ -218,6 +262,30 @@ describe("req-017 triage-run: refusals", () => {
       await expect(triageFinding(deps, bad)).resolves.toMatchObject({ kind: "invalid-command" });
     }
     expect(deps.store.allEvents()).toEqual([]);
+  });
+
+  it("req-017 the invalid-command detail names the three required fields", async () => {
+    const deps = fakeDependencies();
+
+    await expect(
+      triageFinding(deps, { findingId: "f", catalogue: exampleCatalogue(), actorId: "a", correlationId: " " }),
+    ).resolves.toEqual({
+      kind: "invalid-command",
+      detail: "findingId, actorId and correlationId must be non-empty",
+    });
+  });
+
+  it("req-017 a store that refuses the claim fails the run and leaves the finding Candidate", async () => {
+    const deps = fakeDependencies();
+    const catalogue = exampleCatalogue();
+    const finding = await seedCandidate(deps, "obs-1", entryIdOf(catalogue));
+    deps.store.commit = async () => ({ kind: "version-conflict", actualVersion: 9 });
+
+    await expect(triageFinding(deps, command(finding, catalogue))).rejects.toThrow(
+      "triage: transition to Triaging failed: version-conflict",
+    );
+    await expect(deps.store.get(finding)).resolves.toMatchObject({ state: "Candidate" });
+    await expect(deps.triage.decisions(finding)).resolves.toEqual([]);
   });
 
   it("req-017 an unknown finding is not-found", async () => {
