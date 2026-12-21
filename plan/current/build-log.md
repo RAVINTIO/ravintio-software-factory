@@ -84,12 +84,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-21T08:23:03Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-21T08:41:39Z` |
+| Wall clock | `18` |
+| Wall clock (s) | `1116` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `0` |
+| Agents spawned | `8` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
@@ -138,3 +138,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Deviation: baselineCommand in product.yml is now pnpm check, because P2 added a suite. (2026-12-21T08:40:44Z)
 - Rework: REQ-001 (U1): pnpm -r failed with ERR_PNPM_TASK_CYCLE from the test-support link, so mutate now passes --no-sort (2026-12-21T08:41:34Z) (2026-12-21T08:41:34Z)
 - Tests run: full suite: 495 passed, 0 failed, mutation domain 100 and application 94.17 (2026-12-21T08:41:34Z) (2026-12-21T08:41:34Z)
+- Complete: P2 (2026-12-21T08:41:39Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-21T08:41:39Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
