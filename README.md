@@ -8,6 +8,8 @@ This repository builds a controlled system that discovers customer-visible web d
 2. It records one Candidate finding for each signal in that evidence.
 3. Triage merges repeats under one dedup key. It promotes a finding to Ready, defers it, or rejects it by `triage-policy/v1`.
 
+A model gateway serves later workers. It refuses a caller outside the prompt's role list and redacts the input. Only output that meets the prompt contract counts as a proposal.
+
 No step merges, deploys, or releases code.
 
 ## Requirements
@@ -37,5 +39,6 @@ Each brief package is a component under `src/` (ADR-0003).
 | `packages/adapters` | `src/adapters/` |
 | `packages/test-support` | `src/test-support/` |
 | `packages/browser` | `src/browser/` |
+| `packages/model-gateway` | `src/model-gateway/` |
 
 Later roadmap rows add the other brief packages and apps. See `docs/component-registry.md` for the current list and `docs/architecture-overview.md` for how they fit together.
