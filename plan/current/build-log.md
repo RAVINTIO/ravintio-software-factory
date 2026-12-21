@@ -74,9 +74,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-21T10:01:16Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-21T10:28:21Z` |
+| Wall clock | `27` |
+| Wall clock (s) | `1625` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
@@ -121,3 +121,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: REQ-013 refactor (code, haiku, low, 2026-12-21T10:26:41Z)
 - Improve: REQ-013: cycle 2: no change worth making (2026-12-21T10:26:41Z)
 - Tests run: REQ-013: three test-req-013 files and the toolchain test, 869 passed, application mutation 90.94, domain 95.50 (2026-12-21T10:26:41Z)
+- Tests run: full suite: 869 passed, 0 failed (2026-12-21T10:28:21Z)
+- Complete: P2 (2026-12-21T10:28:21Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-21T10:28:21Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement,ravintio-test-writer,ravintio-implementer,ravintio-refactor |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
