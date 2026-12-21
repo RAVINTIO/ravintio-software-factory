@@ -18,10 +18,11 @@ Brief section 10 asks for redaction of tokens, cookies, credentials, and persona
 
 ## Decision
 
-- Redaction and bounds are pure domain rules under the 90 mutation gate.
+- Redaction and bounds are pure domain rules. The domain mutation gate of 90 covers them.
 - `recordObservation` applies both before any store call. No adapter sees raw evidence.
 - Migration 0003 adds an `observations` table owned by application. It is additive, so the agent decides it here.
-- Lists and texts keep their first items and characters. The observation counts what the bounds dropped.
+- Bounds keep the first items of each list and the first characters of each text. They drop an oversized screenshot whole.
+- The observation counts the items and screenshots that the bounds dropped.
 
 ## Alternatives Considered
 

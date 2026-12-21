@@ -19,8 +19,8 @@ Brief section 7 names S3-compatible storage for artefacts. Section 11 asks for c
 ## Decision
 
 - The `EvidenceStore` port stores bytes under their SHA-256 hex digest and returns the digest.
-- `FileEvidenceStore` writes each artefact once, under a two-character folder, through a temp file and a rename.
-- `get` accepts only a 64-character lowercase hex digest, so no input can name another path.
+- `FileEvidenceStore` writes each artefact once, as a file named by its digest. An exclusive create skips bytes it already holds.
+- `get` rejects any input other than a 64-character lowercase hex digest, so no input can name another path.
 - An S3-compatible adapter joins in row 8 behind the same port.
 
 ## Alternatives Considered

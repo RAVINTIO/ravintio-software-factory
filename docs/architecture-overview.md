@@ -4,7 +4,7 @@
 
 ## System Summary
 
-The north star is a system that discovers, triages, and prepares fixes for customer-visible web defects. The system holds the workflow core: a finding state machine, the use cases that apply it, and deterministic fakes. A demo walks one finding from Candidate to PrOpen. PostgreSQL adapters keep findings, events, work leases, and coverage selections durable. A versioned coverage catalogue lists the approved journeys and hosts. A scoring rule picks the next journey, viewport, and browser to test. A Chromium runner loads the journey and blocks every host outside the entry. The system redacts and bounds the evidence, then stores the screenshot by its SHA-256 digest.
+The north star is a system that discovers, triages, and prepares fixes for customer-visible web defects. The system holds the workflow core: a finding state machine, the use cases that apply it, and deterministic fakes. A demo walks one finding from Candidate to PrOpen. PostgreSQL adapters keep findings, events, work leases, and coverage selections durable. A versioned coverage catalogue lists the approved journeys and hosts. A scoring rule picks the next journey, viewport, and browser to test. A Chromium runner loads the journey and blocks every host that the catalogue entry does not allow. Application redacts and bounds the evidence, then stores the screenshot by its SHA-256 digest.
 
 ## Components
 
@@ -14,7 +14,7 @@ The north star is a system that discovers, triages, and prepares fixes for custo
 | application | library | Applies domain decisions through ports with concurrency and idempotency checks | active |
 | test-support | library | Deterministic fakes for every application port, and contract suites for the two store ports | active |
 | adapters | library | PostgreSQL stores, a file evidence store, and schema migrations | active |
-| browser | library | Runs one journey in Playwright Chromium behind the host check | active |
+| browser | library | Runs one journey in Playwright Chromium and blocks hosts that the entry does not allow | active |
 
 ## Communication Patterns
 
@@ -64,4 +64,4 @@ Evidence files live in a folder that a worker passes to `FileEvidenceStore`. App
 - [ADR-0010](adr/0010-coverage-selection-scoring.md): selection scores each combination by priority and staleness.
 - [ADR-0011](adr/0011-coverage-selection-records.md): coverage selections live in an additive table that application owns.
 - [ADR-0012](adr/0012-browser-component-with-playwright-chromium.md): a browser component runs Playwright Chromium.
-- [ADR-0013](adr/0013-content-addressed-file-evidence-store.md) and [ADR-0014](adr/0014-redact-and-bound-before-storage.md): evidence passes redaction and bounds, then lives under its SHA-256 digest.
+- [ADR-0013](adr/0013-content-addressed-file-evidence-store.md) and [ADR-0014](adr/0014-redact-and-bound-before-storage.md): evidence passes redaction and bounds, then each artefact lives under its SHA-256 digest.

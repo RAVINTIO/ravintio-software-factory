@@ -19,9 +19,9 @@ Brief section 7 names Playwright for Chromium control. Section 8 names a `packag
 ## Decision
 
 - A new `browser` component holds `PlaywrightJourneyRunner`, which implements the application `JourneyRunner` port.
-- It pins `playwright` 1.66.1 and runs Chromium only. Other browsers record `unsupported-browser`.
+- It pins `playwright` 1.66.1 and runs Chromium only. For any other browser, discovery records `unsupported-browser` and skips the run.
 - Each run launches a browser and a fresh context, so no cookie or storage survives a run.
-- A context route checks every request with `isHostAllowed` before it leaves the browser.
+- A context route checks every HTTP request with `isHostAllowed` before it leaves the browser. A WebSocket route checks each socket the same way.
 - The component has no mutation run, as with adapters (ADR-0007). Fixture-page tests check its behaviour.
 
 ## Alternatives Considered
