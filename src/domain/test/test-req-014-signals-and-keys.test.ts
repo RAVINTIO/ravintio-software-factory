@@ -310,6 +310,26 @@ describe("req-014", () => {
       expect(normaliseRoute("https://shop.example.com/blobs/0123456789abcde")).toBe("/blobs/0123456789abcde");
     });
 
+    it("leaves a hex segment with a leading non-hex character unchanged", () => {
+      expect(normaliseRoute("https://shop.example.com/blobs/g0123456789abcdef")).toBe("/blobs/g0123456789abcdef");
+    });
+
+    it("leaves a hex segment with a trailing non-hex character unchanged", () => {
+      expect(normaliseRoute("https://shop.example.com/blobs/0123456789abcdefg")).toBe("/blobs/0123456789abcdefg");
+    });
+
+    it("leaves a UUID segment with trailing text unchanged", () => {
+      expect(normaliseRoute("https://shop.example.com/users/550e8400-e29b-41d4-a716-446655440000x")).toBe(
+        "/users/550e8400-e29b-41d4-a716-446655440000x",
+      );
+    });
+
+    it("leaves a UUID segment with leading text unchanged", () => {
+      expect(normaliseRoute("https://shop.example.com/users/x550e8400-e29b-41d4-a716-446655440000")).toBe(
+        "/users/x550e8400-e29b-41d4-a716-446655440000",
+      );
+    });
+
     it("lower-cases the path", () => {
       expect(normaliseRoute("https://SHOP.example.com/Orders/Open")).toBe("/orders/open");
     });
@@ -338,6 +358,10 @@ describe("req-014", () => {
   describe("normaliseMessage", () => {
     it("replaces a URL with <url>, then lower-cases", () => {
       expect(normaliseMessage("Failed at https://shop.example.com/a?x=1 now")).toBe("failed at <url> now");
+    });
+
+    it("replaces an http url with <url> as well as an https url", () => {
+      expect(normaliseMessage("GET http://shop.example.com/a failed")).toBe("get <url> failed");
     });
 
     it("replaces a UUID with <uuid>", () => {
