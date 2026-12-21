@@ -145,12 +145,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-21T08:41:39Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-21T08:47:52Z` |
+| Wall clock | `6` |
+| Wall clock (s) | `373` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
@@ -160,3 +160,21 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - In progress: P3 docs-edit cycle 1 (2026-12-21T08:44:44Z) (2026-12-21T08:44:44Z)
 - Done: P3 docs-edit cycle 1 (code, primary, low, 2026-12-21T08:46:27Z)
 - Docs edit pass: 8 docs changed in 1 cycle, prose-check exit 0 (2026-12-21T08:46:27Z) (2026-12-21T08:46:27Z)
+- Tests run: full suite: 495 passed, 0 failed, clean clone after P3 fixes (2026-12-21T08:47:51Z) (2026-12-21T08:47:51Z)
+- Accepted: 10 criteria verified, 1 not-verifiable until CI, no open critical or high finding. (2026-12-21T08:47:51Z)
+- Complete: P3 (2026-12-21T08:47:52Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-21T08:47:52Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
