@@ -1,5 +1,6 @@
 # Adapters - scope
 
-- In: PostgreSQL adapters for `FindingStore`, `LeaseStore`, and `CoverageSelectionStore`, and schema migrations.
+- In: PostgreSQL adapters for `FindingStore`, `LeaseStore`, `CoverageSelectionStore`, and `ObservationStore`, a file `EvidenceStore`, and schema migrations.
 - Out: queues, object storage, and HTTP.
+- Deferred: evidence retention, roadmap row 8.
 - Deferred: connection pool tuning, roadmap row 8.

@@ -7,5 +7,8 @@
 | `test/test-req-005-lease-policy.test.ts` | Grant, renewal, held, expiry boundaries, and invalid lease requests |
 | `test/test-req-008-catalogue-validation.test.ts` | Every catalogue error code and path, frozen output, and the host check |
 | `test/test-req-009-selection-policy.test.ts` | Scoring, staleness bounds, review dates, tie breaks, and the 20 ms limit for 4,500 combinations |
+| `test/test-req-011-redaction-rules.test.ts` | Each header, URL, fragment, and text rule, counts, and unchanged input |
+| `test/test-req-012-evidence-bounds.test.ts` | Each limit at and past its edge, drop counts, and frozen output |
+| `test/test-req-013-viewport-sizes.test.ts` | The size of each viewport |
 
 Mutation score: 94.19 (break threshold 90). The surviving mutants in `catalogue.ts` and `selection.ts` change nothing a caller can observe.

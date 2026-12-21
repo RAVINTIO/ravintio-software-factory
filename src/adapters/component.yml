@@ -12,6 +12,8 @@ systemContext: "Workers pass a pg.Pool to these adapters and hand them to applic
 responsibilities:
   - "Store findings, events, and idempotency records in PostgreSQL through FindingStore"
   - "Store work leases in PostgreSQL through LeaseStore"
+  - "Store observations in PostgreSQL through ObservationStore"
+  - "Store evidence files by SHA-256 digest through EvidenceStore"
   - "Apply schema migrations under an advisory lock"
 
 exceptions:

@@ -7,6 +7,8 @@ The test-support component provides deterministic fakes for every application po
 - `SequentialIds`: `finding-1`, `finding-2`, and so on.
 - `InMemoryLeaseStore`: the token compare-and-swap rule of `LeaseStore`. It stores copies.
 - `InMemoryCoverageSelectionStore`: keeps every selection and returns the newest of each combination.
+- `InMemoryEvidenceStore` and `InMemoryObservationStore`: keep copies, and follow the same digest and order rules as the adapters.
+- `FakeJourneyRunner`: returns a scripted raw journey with one blocked request by default.
 - `exampleCatalogueText()` and `EXAMPLE_CATALOGUE_PATH`: the example catalogue in `fixtures/`.
 - `RecordingSecuritySink`: keeps each security event in `events`.
-- `fakeDependencies()`: all six fakes, with the clock starting at `FIXED_TIME`, `2026-01-01T00:00:00.000Z`.
+- `fakeDependencies()`: all nine fakes, with the clock starting at `FIXED_TIME`, `2026-01-01T00:00:00.000Z`.

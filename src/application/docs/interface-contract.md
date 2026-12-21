@@ -11,6 +11,8 @@ Import from `@ravintio/application`.
 | `acquireLease(deps, command)` | unknown finding, `decideLease` with the clock time and a new token, guarded `put` |
 | `releaseLease(deps, command)` | `remove` with the token |
 | `selectNextCoverage(deps, command)` | blank correlation id, `latest`, `selectCoverage` with the clock time, `record` |
+| `recordObservation(deps, command)` | blank correlation id, timestamps, redaction, `boundEvidence`, screenshot `put`, `record` |
+| `runDiscovery(deps, command)` | timeout range, `selectNextCoverage`, the runner for Chromium only, one security event per blocked request, `recordObservation` |
 | `checkCatalogueText(text)` | JSON parse, then `parseCatalogue`. Returns the exit code and output lines of `pnpm catalogue:check` |
 
 ## Outcomes
@@ -23,7 +25,7 @@ Import from `@ravintio/application`.
 | `not-found` | No finding has that id |
 | `invalid-command` | The idempotency key is blank |
 
-`acquireLease` returns `acquired`, `held`, `rejected`, `conflict`, or `not-found`. A `conflict` means another worker wrote the lease first. `releaseLease` returns `released` or `not-holder`. `selectNextCoverage` returns `selected`, `none`, or `invalid-command`. It writes a record only for `selected`.
+`acquireLease` returns `acquired`, `held`, `rejected`, `conflict`, or `not-found`. A `conflict` means another worker wrote the lease first. `releaseLease` returns `released` or `not-holder`. `selectNextCoverage` returns `selected`, `none`, or `invalid-command`. It writes a record only for `selected`. `recordObservation` returns `recorded` or `invalid-command`. `runDiscovery` returns `observed`, `none`, or `invalid-command`. A browser other than Chromium gives an observation with outcome `unsupported-browser` and no run.
 
 A seen key returns the stored outcome and writes nothing. The store keeps only committed outcomes. A repeated refused request therefore reaches the domain again. Each repeated role denial records one more security event.
 
@@ -34,9 +36,12 @@ A seen key returns the stored outcome and writes nothing. The store keeps only c
 | `FindingStore` | `get`, `events`, `outcomeFor`, and `commit`. `commit` checks the expected version, then writes finding, event, and outcome together |
 | `LeaseStore` | `get`, `put(lease, expectedToken)`, and `remove(findingId, token)`. `put` with `null` succeeds only when no lease exists. Otherwise the stored token must match |
 | `CoverageSelectionStore` | `latest()` returns the newest selection of each combination. `record` appends one |
+| `EvidenceStore` | `put(bytes, mediaType)` returns the SHA-256 digest and byte count. A repeated put stores nothing new. `get` refuses a digest that is not 64 lowercase hex characters |
+| `ObservationStore` | `record`, `get(id)`, and `recent(limit)`, newest first |
+| `JourneyRunner` | `run(request)` loads the start URL and returns a raw journey |
 | `Clock` | `now()` returns an ISO-8601 time |
 | `IdGenerator` | `next()` returns a new finding id or lease token |
-| `SecurityEventSink` | `record(event)` stores one `denied-transition` event |
+| `SecurityEventSink` | `record(event)` stores one `denied-transition` or `blocked-request` event |
 
 ## Demo
 

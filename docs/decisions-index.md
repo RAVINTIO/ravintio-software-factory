@@ -17,6 +17,9 @@
 | [ADR-0009](adr/0009-coverage-catalogue-format.md) | A JSON coverage catalogue checked by a hand-written domain parser | accepted |
 | [ADR-0010](adr/0010-coverage-selection-scoring.md) | Score coverage combinations by priority and staleness | accepted |
 | [ADR-0011](adr/0011-coverage-selection-records.md) | Store coverage selections in an additive table owned by application | accepted |
+| [ADR-0012](adr/0012-browser-component-with-playwright-chromium.md) | A browser component runs Chromium through Playwright | proposed |
+| [ADR-0013](adr/0013-content-addressed-file-evidence-store.md) | Store artefacts by SHA-256 digest behind an EvidenceStore port | proposed |
+| [ADR-0014](adr/0014-redact-and-bound-before-storage.md) | Redact and bound evidence before it reaches any store | proposed |
 
 ## Status key
 
