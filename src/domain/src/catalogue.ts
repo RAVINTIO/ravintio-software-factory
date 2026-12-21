@@ -181,10 +181,14 @@ function parseId(value: unknown, path: string, errors: Errors, ids: Set<string>)
 }
 
 function parseText(value: unknown, path: string, errors: Errors): string {
+  return parseNonBlank(value, path, errors, "blank-field");
+}
+
+function parseNonBlank(value: unknown, path: string, errors: Errors, code: string): string {
   if (typeof value === "string" && value.trim() !== "") {
     return value;
   }
-  errors.push({ path, code: "blank-field" });
+  errors.push({ path, code });
   return "";
 }
 
@@ -248,15 +252,9 @@ function parseTextList(value: unknown, path: string, errors: Errors): readonly s
     errors.push({ path, code: "invalid-list" });
     return [];
   }
-  return Object.freeze(value.map((item, index) => parseListText(item, `${path}[${index}]`, errors)));
-}
-
-function parseListText(value: unknown, path: string, errors: Errors): string {
-  if (typeof value === "string" && value.trim() !== "") {
-    return value;
-  }
-  errors.push({ path, code: "invalid-list" });
-  return "";
+  return Object.freeze(
+    value.map((item, index) => parseNonBlank(item, `${path}[${index}]`, errors, "invalid-list")),
+  );
 }
 
 function parseChoices<T extends string>(

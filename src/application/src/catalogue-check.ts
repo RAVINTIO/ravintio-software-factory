@@ -27,16 +27,16 @@ function readJson(text: string): { readonly value: unknown } | undefined {
   }
 }
 
-function formatError(error: CatalogueError): string {
-  return `${error.code}: ${error.path}`;
-}
-
 function readText(file: string): string | undefined {
   try {
     return readFileSync(file, "utf8");
   } catch {
     return undefined;
   }
+}
+
+function formatError(error: CatalogueError): string {
+  return `${error.code}: ${error.path}`;
 }
 
 function main(args: readonly string[]): void {

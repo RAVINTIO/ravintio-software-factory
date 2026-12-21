@@ -8,5 +8,8 @@
   },
   "scripts": {
     "mutate": "stryker run"
+  },
+  "devDependencies": {
+    "@ravintio/test-support": "workspace:*"
   }
 }

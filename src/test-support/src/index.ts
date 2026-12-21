@@ -5,3 +5,4 @@ export { InMemoryLeaseStore } from "./in-memory-lease-store.ts";
 export { RecordingSecuritySink } from "./recording-security-sink.ts";
 export { SequentialIds } from "./sequential-ids.ts";
 export { findingStoreContract, leaseStoreContract } from "./contracts.ts";
+export { EXAMPLE_CATALOGUE_PATH, exampleCatalogueText } from "./fixtures.ts";

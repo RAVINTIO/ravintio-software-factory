@@ -91,3 +91,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: REQ-008 (2026-12-21T09:27:11Z)
 - Done: REQ-008 implementer (code, haiku, low, 2026-12-21T09:27:11Z)
 - In progress: REQ-008 refactor (2026-12-21T09:27:11Z) (2026-12-21T09:27:11Z)
+- Done: REQ-008 refactor (code, haiku, low, 2026-12-21T09:34:20Z)
+- Rework: REQ-008 (test-writer): the fixture path left the mutation sandbox. Tests now read it through test-support (2026-12-21T09:34:20Z) (2026-12-21T09:34:20Z)
+- Improve: REQ-008: cycle 1: 24 tests added for boundaries and paths, domain mutation 89.72 to 94.10 (2026-12-21T09:34:20Z) (2026-12-21T09:34:20Z)
+- Tests run: REQ-008: both REQ-008 test files, 669 passed, mutation domain 94.10, application 85.64 (2026-12-21T09:34:20Z) (2026-12-21T09:34:20Z)

@@ -1,5 +1,4 @@
 // REGRESSION-CANDIDATE: covers the pure coverage catalogue parser (every error code, all-errors reporting, frozen output, no input mutation) and the HTTPS host check, tagged for human review
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   isHostAllowed,
@@ -8,9 +7,9 @@ import {
   type CatalogueError,
   type CoverageEntry,
 } from "../src/index.ts";
+import { exampleCatalogueText } from "@ravintio/test-support";
 
-const FIXTURE = new URL("../../test-support/fixtures/coverage-catalogue.example.json", import.meta.url);
-const EXAMPLE_TEXT = readFileSync(FIXTURE, "utf8");
+const EXAMPLE_TEXT = exampleCatalogueText();
 
 const LEVEL_FIELDS = ["risk", "traffic", "businessPriority"] as const;
 const ENTRY_FIELDS = [
@@ -418,5 +417,106 @@ describe("req-008-catalogue-validation: AC-3: only listed HTTPS hosts pass", () 
     ["not a url"],
   ])("returns false for %s", (url) => {
     expect(isHostAllowed(entryOf(), url)).toBe(false);
+  });
+
+  it.each([["https://user@shop.staging.example.com/"], ["https://:pw@shop.staging.example.com/"]])(
+    "returns false for a URL with only one credential part: %s",
+    (url) => {
+      expect(isHostAllowed(entryOf(), url)).toBe(false);
+    },
+  );
+});
+
+describe("req-008-catalogue-validation: boundary and type guards", () => {
+  it.each([123, null, ["shop"]])("rejects a non-string id %j", (id) => {
+    const input = withEntry(0, (entry) => {
+      entry.id = id;
+    });
+
+    expect(errorsOf(input)).toEqual(single("entries[0].id", "invalid-id"));
+  });
+
+  it.each([123, null, ["shop.staging.example.com"]])("rejects a non-string host %j", (host) => {
+    const input = withEntry(0, (entry) => {
+      entry.allowedHosts = [host];
+    });
+
+    expect(errorsOf(input)).toEqual(single("entries[0].allowedHosts[0]", "invalid-host"));
+  });
+
+  it("accepts a host of exactly 253 characters and rejects one of 254", () => {
+    const label = "a".repeat(63);
+    const host253 = [label, label, label, "a".repeat(61)].join(".");
+    const host254 = [label, label, label, "a".repeat(62)].join(".");
+
+    const catalogue = validCatalogue(
+      withEntry(0, (entry) => {
+        entry.allowedHosts = [host253];
+      }),
+    );
+
+    expect(catalogue.entries[0]?.allowedHosts).toEqual([host253]);
+    expect(
+      errorsOf(
+        withEntry(0, (entry) => {
+          entry.allowedHosts = [host254];
+        }),
+      ),
+    ).toEqual(single("entries[0].allowedHosts[0]", "invalid-host"));
+  });
+
+  it("accepts single-character labels at the start and in the middle of a host", () => {
+    const catalogue = validCatalogue(
+      withEntry(0, (entry) => {
+        entry.allowedHosts = ["a", "shop.a.example.com"];
+      }),
+    );
+
+    expect(catalogue.entries[0]?.allowedHosts).toEqual(["a", "shop.a.example.com"]);
+  });
+
+  it("reports an auth value that is not an object at the auth path", () => {
+    const input = withEntry(0, (entry) => {
+      entry.auth = "none";
+    });
+
+    expect(errorsOf(input)).toEqual(single("entries[0].auth", "invalid-auth"));
+  });
+
+  it("reports an unknown method at the method path, even when an accountRef is present", () => {
+    const input = withEntry(0, (entry) => {
+      entry.auth = { method: "oauth", accountRef: "STAGING_SHOPPER" };
+    });
+
+    expect(errorsOf(input)).toEqual(single("entries[0].auth.method", "invalid-auth"));
+  });
+
+  it.each([
+    ["none with an accountRef", { method: "none", accountRef: "STAGING_SHOPPER" }],
+    ["test-account with a lowercase accountRef", { method: "test-account", accountRef: "staging_shopper" }],
+    ["test-account with a hyphen in accountRef", { method: "test-account", accountRef: "STAGING-SHOPPER" }],
+    ["test-account with a non-string accountRef", { method: "test-account", accountRef: ["STAGING_SHOPPER"] }],
+  ])("reports the accountRef path for %s", (_label, auth) => {
+    const input = withEntry(0, (entry) => {
+      entry.auth = auth;
+    });
+
+    expect(errorsOf(input)).toEqual(single("entries[0].auth.accountRef", "invalid-auth"));
+  });
+
+  it.each([42, null, ["/account"]])("rejects a non-string startRoute %j", (startRoute) => {
+    const input = withEntry(0, (entry) => {
+      entry.startRoute = startRoute;
+    });
+
+    expect(errorsOf(input)).toEqual(single("entries[0].startRoute", "invalid-route"));
+  });
+
+  it.each(["x2027-06-30", "2027-06-30x", "2027-06-30 ", " 2027-06-30", ["2027-06-30"]])("rejects a malformed reviewBy %j", (reviewBy) => {
+    const input = withEntry(0, (entry) => {
+      entry.reviewBy = reviewBy;
+    });
+
+    expect(errorsOf(input)).toEqual(single("entries[0].reviewBy", "invalid-date"));
   });
 });

@@ -1,18 +1,19 @@
 // REGRESSION-CANDIDATE: covers the catalogue:check command, its output lines, and exit codes
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { checkCatalogueText } from "@ravintio/application";
+import { EXAMPLE_CATALOGUE_PATH, exampleCatalogueText } from "@ravintio/test-support";
 
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const fixture = resolve(packageRoot, "../test-support/fixtures/coverage-catalogue.example.json");
+const fixture = EXAMPLE_CATALOGUE_PATH;
 
 describe("req-008-catalogue-check: checkCatalogueText", () => {
   it("returns exit code 0 and one ok line for the example catalogue", () => {
-    const result = checkCatalogueText(readFileSync(fixture, "utf8"));
+    const result = checkCatalogueText(exampleCatalogueText());
     expect(result).toEqual({ exitCode: 0, lines: ["ok: catalogue version 1 with 3 entries"] });
   });
 
