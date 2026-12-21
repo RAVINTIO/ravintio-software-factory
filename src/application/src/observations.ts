@@ -17,6 +17,24 @@ const BLANK_CORRELATION_ID_DETAIL = "correlationId must not be blank";
 const FINISHED_BEFORE_STARTED_DETAIL = "finishedAt must not be before startedAt";
 const SCREENSHOT_MEDIA_TYPE = "image/png";
 
+// Redacts text and URLs and keeps a running total of every redaction made.
+function countingRedactor() {
+  let total = 0;
+  return {
+    text(input: string): string {
+      const result = redactText(input);
+      total += result.redactions;
+      return result.value;
+    },
+    url(input: string): string {
+      const result = redactUrl(input);
+      total += result.redactions;
+      return result.value;
+    },
+    total: () => total,
+  };
+}
+
 export async function recordObservation(
   deps: Pick<Dependencies, "ids" | "evidence" | "observations">,
   command: RecordObservationCommand,
@@ -30,27 +48,17 @@ export async function recordObservation(
   }
 
   // Redact before bounding, so the stored text and URLs never carry the original values.
-  let redactions = 0;
-  const redactedText = (input: string): string => {
-    const result = redactText(input);
-    redactions += result.redactions;
-    return result.value;
-  };
-  const redactedUrl = (input: string): string => {
-    const result = redactUrl(input);
-    redactions += result.redactions;
-    return result.value;
-  };
-  const startUrl = redactedUrl(raw.startUrl);
+  const redact = countingRedactor();
+  const startUrl = redact.url(raw.startUrl);
   const redacted: RawEvidence = {
-    console: raw.console.map((message) => ({ level: message.level, text: redactedText(message.text) })),
-    pageErrors: raw.pageErrors.map(redactedText),
+    console: raw.console.map((message) => ({ level: message.level, text: redact.text(message.text) })),
+    pageErrors: raw.pageErrors.map((message) => redact.text(message)),
     failedRequests: raw.failedRequests.map((request) => ({
       method: request.method,
-      url: redactedUrl(request.url),
+      url: redact.url(request.url),
       status: request.status,
     })),
-    blockedRequests: raw.blockedRequests.map((request) => ({ method: request.method, url: redactedUrl(request.url) })),
+    blockedRequests: raw.blockedRequests.map((request) => ({ method: request.method, url: redact.url(request.url) })),
     screenshot: raw.screenshot,
   };
 
@@ -83,7 +91,7 @@ export async function recordObservation(
     environment: raw.environment,
     evidence: bounded.evidence,
     artefacts: Object.freeze(artefacts),
-    redactions,
+    redactions: redact.total(),
     dropped: bounded.dropped,
     correlationId,
   });

@@ -102,7 +102,8 @@ export function boundEvidence(raw: RawEvidence, limits: EvidenceLimits = DEFAULT
     return Object.freeze({ method: request.method, url: url.value, truncated: url.truncated });
   });
 
-  const screenshotDropped = raw.screenshot !== null && raw.screenshot.byteLength > maxScreenshotBytes;
+  // A screenshot is all-or-nothing: an oversized one is dropped whole, never cut.
+  const screenshotOverLimit = raw.screenshot !== null && raw.screenshot.byteLength > maxScreenshotBytes;
 
   return Object.freeze({
     evidence: Object.freeze({
@@ -111,13 +112,13 @@ export function boundEvidence(raw: RawEvidence, limits: EvidenceLimits = DEFAULT
       failedRequests: failedRequests.kept,
       blockedRequests: blockedRequests.kept,
     }),
-    screenshot: screenshotDropped ? null : raw.screenshot,
+    screenshot: screenshotOverLimit ? null : raw.screenshot,
     dropped: Object.freeze({
       console: consoleLines.dropped,
       pageErrors: pageErrors.dropped,
       failedRequests: failedRequests.dropped,
       blockedRequests: blockedRequests.dropped,
-      screenshots: screenshotDropped ? 1 : 0,
+      screenshots: screenshotOverLimit ? 1 : 0,
     }),
   });
 }
