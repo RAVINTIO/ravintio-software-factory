@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-21T09:54:15Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-21T09:57:31Z` |
+| Wall clock | `3` |
+| Wall clock (s) | `196` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -48,3 +48,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (cross-session continuity): observations and artefacts outlive the worker, so triage in row 5 reads them later [source: agent] (2026-12-21T09:55:33Z) (2026-12-21T09:55:33Z)
 - Scope Lock complete. All four scenario paths captured. (2026-12-21T09:55:33Z) (2026-12-21T09:55:33Z)
 - Scope Lock (happy path): discovery runs a selected entry in fresh Chromium and stores a redacted observation with hashed artefacts [source: agent] (2026-12-21T09:55:49Z) (2026-12-21T09:55:49Z)
+- Design confirmed: agent (2026-12-21T09:57:17Z)
+- Run speed: standard (2026-12-21T09:57:17Z) (2026-12-21T09:57:17Z)
+- Baseline: clean clone of 30a2cad ran pnpm check with PostgreSQL. 744 passed, 0 failed (2026-12-21T09:57:31Z) (2026-12-21T09:57:31Z)
+- Complete: P0 (2026-12-21T09:57:31Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-21T09:57:31Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-north-star,ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
