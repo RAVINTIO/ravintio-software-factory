@@ -121,3 +121,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Improve: REQ-003: cycle 2: no change worth making. One equivalent mutant remains in withModel (2026-12-21T08:35:14Z) (2026-12-21T08:35:14Z)
 - Tests run: REQ-003: test-req-003-transition-use-case.test.ts, 27 passed, mutation 98.46 (2026-12-21T08:35:14Z) (2026-12-21T08:35:14Z)
 - In progress: REQ-004 test-writer (2026-12-21T08:35:24Z) (2026-12-21T08:35:24Z)
+- RED: REQ-004 (2026-12-21T08:36:19Z)
+- Done: REQ-004 test-writer (code, haiku, low, 2026-12-21T08:36:19Z)
+- In progress: REQ-004 implementer (2026-12-21T08:36:19Z) (2026-12-21T08:36:19Z)
