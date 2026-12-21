@@ -20,6 +20,9 @@
 | [ADR-0012](adr/0012-browser-component-with-playwright-chromium.md) | A browser component runs Chromium through Playwright | accepted |
 | [ADR-0013](adr/0013-content-addressed-file-evidence-store.md) | Store artefacts by SHA-256 digest behind an EvidenceStore port | accepted |
 | [ADR-0014](adr/0014-redact-and-bound-before-storage.md) | Redact and bound evidence before it reaches any store | accepted |
+| [ADR-0015](adr/0015-discovery-records-one-candidate-per-signal.md) | Discovery records one Candidate per signal | proposed |
+| [ADR-0016](adr/0016-versioned-dedup-key.md) | A versioned deduplication key over normalised signals | proposed |
+| [ADR-0017](adr/0017-triage-policy-v1.md) | Triage policy v1 promotes repeated defects only | proposed |
 
 ## Status key
 

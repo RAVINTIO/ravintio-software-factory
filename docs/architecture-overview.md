@@ -4,13 +4,13 @@
 
 ## System Summary
 
-The north star is a system that discovers, triages, and prepares fixes for customer-visible web defects. The system holds the workflow core: a finding state machine, the use cases that apply it, and deterministic fakes. A demo walks one finding from Candidate to PrOpen. PostgreSQL adapters keep findings, events, work leases, and coverage selections durable. A versioned coverage catalogue lists the approved journeys and hosts. A scoring rule picks the next journey, viewport, and browser to test. A Chromium runner loads the journey and blocks every host that the catalogue entry does not allow. Application redacts and bounds the evidence, then stores the screenshot by its SHA-256 digest.
+The north star is a system that discovers, triages, and prepares fixes for customer-visible web defects. The system holds the workflow core: a finding state machine, the use cases that apply it, and deterministic fakes. A demo walks one finding from Candidate to PrOpen. PostgreSQL adapters keep findings, events, work leases, and coverage selections durable. A versioned coverage catalogue lists the approved journeys and hosts. A scoring rule picks the next journey, viewport, and browser to test. A Chromium runner loads the journey and blocks every host that the catalogue entry does not allow. Application redacts and bounds the evidence, then stores the screenshot by its SHA-256 digest. Discovery records one Candidate for each signal in the evidence. Triage merges repeats under a versioned key and promotes a finding to Ready by a versioned policy.
 
 ## Components
 
 | Component | Type | Purpose | Status |
 |-----------|------|---------|--------|
-| domain | library | Decides finding transitions by state and role and builds frozen events | active |
+| domain | library | Decides finding transitions, extracts signals, builds dedup keys, and applies the triage policy | active |
 | application | library | Applies domain decisions through ports with concurrency and idempotency checks | active |
 | test-support | library | Deterministic fakes for every application port, and contract suites for the two store ports | active |
 | adapters | library | PostgreSQL stores, a file evidence store, and schema migrations | active |
@@ -23,10 +23,11 @@ flowchart LR
     W[worker or demo] -->|use case call| A[application]
     A -->|decideTransition, createCandidate| D[domain]
     A -->|decideLease, selectCoverage, redact, boundEvidence| D
+    A -->|extractSignals, dedupBasis, decideTriage| D
     A -->|JourneyRunner| B[browser]
     B -->|Chromium, allowed hosts only| S[staging site]
     C[coverage catalogue JSON] -->|parseCatalogue| D
-    A -->|FindingStore, LeaseStore, CoverageSelectionStore, ObservationStore, EvidenceStore, Clock, IdGenerator, SecurityEventSink| P[port adapters]
+    A -->|FindingStore, LeaseStore, CoverageSelectionStore, ObservationStore, EvidenceStore, FindingSignalStore, TriageStore, Clock, IdGenerator, SecurityEventSink| P[port adapters]
     T[test-support] -.implements.-> P
     G[adapters] -.implements.-> P
     G -->|SQL| DB[(PostgreSQL)]
@@ -37,7 +38,7 @@ flowchart LR
 
 | Data Store | Owner | Consumers |
 |------------|-------|-----------|
-| Findings, transition events, idempotency records, work leases, coverage selections, observations | application | adapters stores them through the ports |
+| Findings, transition events, idempotency records, work leases, coverage selections, observations, finding signals, dedup keys, triage decisions | application | adapters stores them through the ports |
 
 ## External Dependencies
 
@@ -57,11 +58,11 @@ Evidence files live in a folder that a worker passes to `FileEvidenceStore`. App
 - [ADR-0002](adr/0002-typescript-node-toolchain.md): TypeScript 7 runs on Node 26 through type stripping, with pnpm, Vitest, and StrykerJS.
 - [ADR-0003](adr/0003-component-layout.md): brief packages live as components under `src/`.
 - [ADR-0004](adr/0004-finding-data-ownership.md): the application component owns finding state and events.
-- [ADR-0006](adr/0006-postgres-with-pg-and-sql-migrations.md): PostgreSQL through `pg` with plain SQL migrations.
-- [ADR-0007](adr/0007-adapters-component.md): a separate adapters component holds the PostgreSQL code.
+- [ADR-0006](adr/0006-postgres-with-pg-and-sql-migrations.md) and [ADR-0007](adr/0007-adapters-component.md): an adapters component reaches PostgreSQL through `pg` with plain SQL migrations.
 - [ADR-0008](adr/0008-work-lease-model.md): a work lease with a token and an expiry guards each finding.
 - [ADR-0009](adr/0009-coverage-catalogue-format.md): the catalogue is one JSON file, checked by a domain parser with no schema library.
 - [ADR-0010](adr/0010-coverage-selection-scoring.md): selection scores each combination by priority and staleness.
 - [ADR-0011](adr/0011-coverage-selection-records.md): coverage selections live in an additive table that application owns.
 - [ADR-0012](adr/0012-browser-component-with-playwright-chromium.md): a browser component runs Playwright Chromium.
 - [ADR-0013](adr/0013-content-addressed-file-evidence-store.md) and [ADR-0014](adr/0014-redact-and-bound-before-storage.md): evidence passes redaction and bounds, then each artefact lives under its SHA-256 digest.
+- [ADR-0015](adr/0015-discovery-records-one-candidate-per-signal.md), [ADR-0016](adr/0016-versioned-dedup-key.md), and [ADR-0017](adr/0017-triage-policy-v1.md): discovery records one Candidate for each signal. Triage keys repeats by a versioned basis and decides by a versioned policy.
