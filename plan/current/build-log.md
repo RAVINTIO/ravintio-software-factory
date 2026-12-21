@@ -87,3 +87,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: REQ-014 (2026-12-21T10:48:10Z)
 - Done: REQ-014 test-writer (code, haiku, low, 2026-12-21T10:48:10Z)
 - In progress: REQ-014 implementer (2026-12-21T10:48:10Z)
+- Rework: REQ-014 (test-writer): two indexed reads failed the strict type check (2026-12-21T10:49:20Z)
+- GREEN: REQ-014 (2026-12-21T10:49:20Z)
+- Done: REQ-014 implementer (code, haiku, low, 2026-12-21T10:49:20Z)
+- In progress: REQ-014 refactor (2026-12-21T10:49:20Z)
