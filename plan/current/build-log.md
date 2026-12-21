@@ -142,3 +142,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - P3 report: verification-report.md, 11 checks verified (2026-12-21T10:30:59Z)
 - Rework: REQ-012 (implementer): FileEvidenceStore wrote in place, so a cut-off write could keep a partial file (2026-12-21T10:33:36Z)
 - Docs edit pass: 8 docs reviewed, 4 edited, 1 cycle, prose-check exit 0 (2026-12-21T10:33:36Z)
+- Tests run: full suite after the rework: 869 passed, 0 failed (2026-12-21T10:33:49Z)
