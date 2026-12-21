@@ -20,7 +20,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 6 | 0000006-model-gateway | Model gateway | A provider-neutral gateway validates every model output against a schema and records model, prompt version, cost, and failure | shipped | [#6](https://github.com/ravintio/ravintio-software-factory/pull/6) |
 | 7 | 0000007-fixer-pull-request | Fixer to open pull request | A fixer leases one promoted finding, reproduces it in a sandbox, adds a regression test, and opens a linked pull request in a non-production repository | active | - |
 | 8 | 0000008-operations-and-observability | Operations and observability | Workers emit OpenTelemetry traces and metrics and support pause, drain, revoke, and replay from an audited checkpoint | planned | - |
-| 9 | 0000009-hardening-and-runbooks | Hardening and runbooks | Resilience and security tests, cost limits, a weekly mutation campaign, and runbooks meet the definition of done | planned | - |
+| 9 | 0000009-hardening-and-runbooks | Hardening and runbooks | Resilience and security tests, a sandbox for the fix check, cost limits, a weekly mutation campaign, and runbooks meet the definition of done | planned | - |
 
 ## Change log
 
@@ -40,3 +40,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-21T11:22:53Z: 0000006-model-gateway set to active (first planned row).
 - 2026-12-21T11:55:18Z: 0000006-model-gateway set to shipped (PR 6 squashed into main).
 - 2026-12-21T11:55:27Z: 0000007-fixer-pull-request set to active (first planned row).
+- 2026-12-21T12:27:49Z: 0000009-hardening-and-runbooks gains a sandbox for the fix check (security report S-001 of feature 7).
