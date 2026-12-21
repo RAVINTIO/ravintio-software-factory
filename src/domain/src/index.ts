@@ -77,3 +77,14 @@ export type {
   SignalCategory,
   SignalExtraction,
 } from "./signals.ts";
+export { SEVERITIES, TRIAGE_POLICY_VERSION, classifySignal, decideTriage } from "./triage-policy.ts";
+export type {
+  Confidence,
+  Reproducibility,
+  Severity,
+  TriageClassification,
+  TriageDecisionKind,
+  TriageInput,
+  TriageReason,
+  TriageVerdict,
+} from "./triage-policy.ts";
