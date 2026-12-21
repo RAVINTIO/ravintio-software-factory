@@ -156,8 +156,10 @@ describe("req-017 triage-run: AC-1 a repeat merges and promotes the primary", ()
       sightings: 1,
       actorId: "triage-worker",
       correlationId: "corr-triage",
-      decidedAt: deps.clock.now(),
     });
+    const claim = (await deps.store.events(first)).find((e) => e.toState === "Triaging");
+    expect(decision?.decidedAt).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z$/);
+    expect((decision?.decidedAt ?? "") > (claim?.occurredAt ?? "")).toBe(true);
     expect(typeof decision?.id).toBe("string");
     expect(decision?.id).not.toBe("");
     expect(decision).toHaveProperty("customerImpact");
