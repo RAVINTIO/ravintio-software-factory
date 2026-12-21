@@ -119,3 +119,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Skipped: REQ-025 refactor (adapters get no mutation run, ADR-0007) (2026-12-21T12:15:37Z)
 - Done: REQ-022 refactor (code, sonnet, low, 2026-12-21T12:15:37Z)
 - Done: REQ-023 refactor (code, sonnet, low, 2026-12-21T12:15:37Z)
+- In progress: full suite run (2026-12-21T12:15:44Z)
