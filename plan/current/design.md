@@ -84,7 +84,7 @@ Duplicate, Rejected, Resolved, and Blocked are terminal in this row. Ready and P
 ## Dependencies
 - Upstream: none
 - Downstream: every later roadmap row
-- Approved dependencies: typescript, vitest, @vitest/coverage-v8, @stryker-mutator/core, @stryker-mutator/vitest-runner, @types/node. All dev only.
+- Approved dependencies: typescript, vitest, @vitest/coverage-v8, @stryker-mutator/core, @stryker-mutator/vitest-runner, @types/node. All dev only. Overrides: qs ^6.17.2 and minimatch ^11.0.20 (ADR-0005).
 
 ## Active Skills
 None
