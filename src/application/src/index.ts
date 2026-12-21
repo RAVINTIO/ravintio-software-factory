@@ -22,3 +22,5 @@ export type { DemoResult, DemoStep } from "./demo-walk.ts";
 export { acquireLease, releaseLease } from "./leases.ts";
 export { recordCandidate } from "./record-candidate.ts";
 export { transitionFinding } from "./transition-finding.ts";
+export { checkCatalogueText } from "./catalogue-check.ts";
+export type { CatalogueCheck } from "./catalogue-check.ts";

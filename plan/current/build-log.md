@@ -88,3 +88,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: REQ-008 test-writer (code, haiku, low, 2026-12-21T09:25:22Z)
 - Deviation: the agent wrote the catalogue:check command test inline. The test-writer covered the parser only (2026-12-21T09:25:22Z) (2026-12-21T09:25:22Z)
 - In progress: REQ-008 implementer (2026-12-21T09:25:22Z) (2026-12-21T09:25:22Z)
+- GREEN: REQ-008 (2026-12-21T09:27:11Z)
+- Done: REQ-008 implementer (code, haiku, low, 2026-12-21T09:27:11Z)
+- In progress: REQ-008 refactor (2026-12-21T09:27:11Z) (2026-12-21T09:27:11Z)

@@ -21,3 +21,15 @@ export type {
   TransitionEvent,
   TransitionRequest,
 } from "./types.ts";
+export { BROWSERS, CHECKS, LEVELS, VIEWPORTS, isHostAllowed, parseCatalogue } from "./catalogue.ts";
+export type {
+  Browser,
+  Catalogue,
+  CatalogueError,
+  CatalogueResult,
+  Check,
+  CoverageAuth,
+  CoverageEntry,
+  Level,
+  Viewport,
+} from "./catalogue.ts";
