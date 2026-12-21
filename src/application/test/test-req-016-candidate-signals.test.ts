@@ -159,6 +159,29 @@ describe("req-016 candidate-signals: AC-1 each signal becomes a Candidate", () =
     }
     expect(categories).toEqual(["page-error", "server-error"]);
   });
+
+  it("req-016 a candidate that is not committed records no signal and leaves its id out", async () => {
+    const deps = defectDeps();
+    const commit = deps.store.commit.bind(deps.store);
+    const rejectedIds: string[] = [];
+    deps.store.commit = async (input) => {
+      if (rejectedIds.length === 0) {
+        rejectedIds.push(input.finding.id);
+        return { kind: "version-conflict", actualVersion: 1 };
+      }
+      return commit(input);
+    };
+    const outcome = await runObserved(deps, { catalogue: chromiumOnlyCatalogue(), correlationId: "corr-1" });
+
+    const [rejectedId] = rejectedIds;
+    if (rejectedId === undefined) throw new Error("expected a rejected candidate");
+    expect(outcome.candidates).toHaveLength(1);
+    expect(outcome.candidates).not.toContain(rejectedId);
+    expect(await deps.signals.get(rejectedId)).toBeUndefined();
+    const [committedId] = outcome.candidates;
+    if (committedId === undefined) throw new Error("expected one committed candidate");
+    expect(await deps.signals.get(committedId)).toMatchObject({ category: "server-error" });
+  });
 });
 
 describe("req-016 candidate-signals: AC-2 a quiet run creates nothing", () => {
