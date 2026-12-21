@@ -36,3 +36,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Baseline: clean clone of 4ba2430 started, output at scratchpad/baseline-7.txt (2026-12-21T11:55:53Z)
+- Adoption mode: standard-iterative (signal: plan/_archive/0000006-model-gateway-2026-12-21 exists). Version 0.7.0 (2026-12-21T11:57:19Z)
+- Backlog pickup: 0 entries (2026-12-21T11:57:19Z)
+- P0 exchange (problem): Q: what does this row deliver? / A: a fixer that turns one Ready finding into a tested pull request in a non-production repository (source: roadmap row 7, brief 5.4) (2026-12-21T11:57:19Z)
+- P0 exchange (decomposition): Q: fit the 8-point budget? / A: fix policy (S, 2), pull request body (S, 1), the fix use case (M, 3), and the repository component (M, 2) (2026-12-21T11:57:19Z)
+- P0 exchange (authority): Q: who may fix? / A: the fixer role only, under a work lease. It may push a branch and open a pull request, and never merge or approve (2026-12-21T11:57:19Z)
+- P0 exchange (change): Q: what change may a proposal make? / A: one source file and one test file, each inside the repository, with size limits and a path blocklist (2026-12-21T11:57:19Z)
+- P0 exchange (proof): Q: what proves the fix? / A: the new test fails with only the test applied, then passes with the change applied (2026-12-21T11:57:19Z)
+- P0 exchange (retry): Q: how does a retry avoid duplicates? / A: the branch name derives from the finding id, and the host returns the open pull request for that branch (2026-12-21T11:57:19Z)
+- P0 exchange (sandbox): Q: how does the check run? / A: an argument list with no shell, a scrubbed environment, a timeout, and bounded output in a temporary clone (2026-12-21T11:57:19Z)
+- P0 exchange (host): Q: which host? / A: the GitHub REST API through fetch, tested against a local server, with a local bare git remote (2026-12-21T11:57:19Z)
+- P0 exchange (nfr): Q: measurable targets? / A: domain mutation 90, application mutation 80, and a check timeout from configuration (2026-12-21T11:57:19Z)
+- Scope Lock (happy path): a Ready finding reproduces, the proposal passes policy and proof, and the fixer opens one linked pull request [source: agent] (2026-12-21T11:57:20Z)
+- Scope Lock (first-run path): the repository has no fix branch for the finding, so the fixer creates it [source: agent] (2026-12-21T11:57:20Z)
+- Scope Lock (cross-session continuity): a retry after a crash finds the branch and the open pull request, and opens no second one [source: agent] (2026-12-21T11:57:20Z)
+- Scope Lock complete. All four scenario paths captured (2026-12-21T11:57:20Z)
