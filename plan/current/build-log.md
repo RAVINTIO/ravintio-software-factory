@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-21T10:39:04Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-21T10:43:41Z` |
+| Wall clock | `4` |
+| Wall clock (s) | `277` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -51,3 +51,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Design confirmed: agent (2026-12-21T10:43:36Z)
 - Run speed: standard (2026-12-21T10:43:40Z)
 - Baseline: clean clone of 2b95551 ran pnpm check with PostgreSQL and Chromium. 869 passed, 0 failed (2026-12-21T10:43:40Z)
+- Complete: P0 (2026-12-21T10:43:41Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-21T10:43:41Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-north-star,ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
