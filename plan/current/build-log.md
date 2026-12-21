@@ -98,3 +98,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U1 (code, inline, low, 2026-12-21T08:24:20Z)
 - Tests run: REQ-001: src/domain/test/req-001-toolchain.test.ts (2026-12-21T08:24:20Z) (2026-12-21T08:24:20Z)
 - Deviation: U1 ran inline in the main context. Every later unit needs its toolchain, and its test reads config only. (2026-12-21T08:24:20Z)
+- In progress: REQ-002 test-writer (2026-12-21T08:24:39Z) (2026-12-21T08:24:39Z)
