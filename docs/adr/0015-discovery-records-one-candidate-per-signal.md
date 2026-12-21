@@ -1,7 +1,7 @@
 ---
 title: "ADR 0015: Discovery records one Candidate per signal"
 summary: "runDiscovery turns each defect signal into a Candidate finding, and triage alone merges, rejects, defers, or promotes it."
-status: "proposed"
+status: "accepted"
 component: "application"
 version: "0.5.0"
 ---

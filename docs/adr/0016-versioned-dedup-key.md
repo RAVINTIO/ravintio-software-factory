@@ -1,7 +1,7 @@
 ---
 title: "ADR 0016: A versioned deduplication key over normalised signals"
 summary: "The domain builds a versioned key basis from the entry, category, route, and message, and application hashes it with SHA-256."
-status: "proposed"
+status: "accepted"
 component: "domain"
 version: "0.5.0"
 ---

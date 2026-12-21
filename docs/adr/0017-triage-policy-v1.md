@@ -1,7 +1,7 @@
 ---
 title: "ADR 0017: Triage policy v1 promotes repeated defects only"
 summary: "A pure, versioned policy sets severity by category and promotes on repeated sightings, and every decision keeps its reason."
-status: "proposed"
+status: "accepted"
 component: "domain"
 version: "0.5.0"
 ---
