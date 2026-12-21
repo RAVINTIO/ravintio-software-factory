@@ -126,7 +126,7 @@ Each artefact lives under its SHA-256 digest in the evidence store. The digest i
 | reason, policyVersion | string | no | none | not empty |
 | severity, confidence, reproducibility | string | no | none | policy values |
 | customerImpact, owner | string | yes | null | null for an unknown entry |
-| sightings | integer | no | none | at least 0 |
+| sightings | integer | no | none | at least 1 |
 | actorId, correlationId | string | no | none | not empty |
 | decidedAt | ISO-8601 string | no | none | none |
 
