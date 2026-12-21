@@ -110,3 +110,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: REQ-013 (2026-12-21T10:18:57Z)
 - Done: REQ-013 test-writer (code, sonnet, low, 2026-12-21T10:18:57Z)
 - In progress: REQ-013 implementer (2026-12-21T10:18:57Z)
+- Rework: REQ-013 (test-writer): AC-3 picked a WebKit second run and two checks read an advancing clock (2026-12-21T10:21:16Z)
+- GREEN: REQ-013 (2026-12-21T10:21:16Z)
+- Done: REQ-013 implementer (code, sonnet, low, 2026-12-21T10:21:16Z)
+- In progress: REQ-013 refactor (2026-12-21T10:21:16Z)
