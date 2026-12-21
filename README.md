@@ -41,6 +41,6 @@ Each brief package is a component under `src/` (ADR-0003).
 | `packages/test-support` | `src/test-support/` |
 | `packages/browser` | `src/browser/` |
 | `packages/model-gateway` | `src/model-gateway/` |
-| `packages/repository` | `src/repository/` |
+| `packages/adapters`, external APIs (ADR-0021) | `src/repository/` |
 
 Later roadmap rows add the other brief packages and apps. See `docs/component-registry.md` for the current list and `docs/architecture-overview.md` for how they fit together.
