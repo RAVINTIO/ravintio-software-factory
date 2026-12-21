@@ -35,3 +35,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Baseline: clean clone of c6d23f8 ran pnpm install and pnpm check. 495 passed, 0 failed (2026-12-21T08:53:21Z) (2026-12-21T08:53:21Z)
+- Adoption mode: standard-iterative (signal: plan/_archive/0000001-walking-skeleton-2026-12-21 exists). Version 0.2.0. (2026-12-21T08:53:21Z)
+- Backlog pickup: 0 entries. (2026-12-21T08:53:21Z)
