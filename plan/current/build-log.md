@@ -119,3 +119,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: REQ-015 refactor (code, haiku, low, 2026-12-21T11:00:13Z)
 - Improve: REQ-015: cycle 1: no change worth making, two equivalent survivors remain (2026-12-21T11:00:13Z)
 - Tests run: REQ-015: domain 797 passed, domain mutation 96.41, triage-policy.ts 98.20 (2026-12-21T11:00:13Z)
+- Rework: REQ-017 (test-writer): one assertion read the ticking clock after the run (2026-12-21T11:01:50Z)
+- GREEN: REQ-017 (2026-12-21T11:01:50Z)
+- Done: REQ-017 implementer (code, sonnet, low, 2026-12-21T11:01:50Z)
+- Deviation: PostgresTriageStore takes an advisory lock per key, so concurrent registers count sightings in order (2026-12-21T11:01:50Z)
+- Tests run: REQ-017: application, test-support, and adapters 220 passed, typecheck exit 0 (2026-12-21T11:01:50Z)
