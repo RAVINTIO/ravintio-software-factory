@@ -17,7 +17,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 3 | 0000003-coverage-catalogue | Coverage catalogue | A versioned catalogue of journeys, roles, viewports, and allowed hosts that discovery selects from with a recorded rationale | shipped | [#3](https://github.com/ravintio/ravintio-software-factory/pull/3) |
 | 4 | 0000004-browser-evidence-capture | Browser evidence capture | A discovery worker runs one catalogue journey in isolated Playwright, then stores bounded, redacted, hashed evidence as observations | shipped | [#4](https://github.com/ravintio/ravintio-software-factory/pull/4) |
 | 5 | 0000005-triage-and-deduplication | Triage and deduplication | A triage worker normalises observations, computes a deterministic deduplication key, and promotes, rejects, or defers each one with a reason | shipped | [#5](https://github.com/ravintio/ravintio-software-factory/pull/5) |
-| 6 | 0000006-model-gateway | Model gateway | A provider-neutral gateway validates every model output against a schema and records model, prompt version, cost, and failure | planned | - |
+| 6 | 0000006-model-gateway | Model gateway | A provider-neutral gateway validates every model output against a schema and records model, prompt version, cost, and failure | active | - |
 | 7 | 0000007-fixer-pull-request | Fixer to open pull request | A fixer leases one promoted finding, reproduces it in a sandbox, adds a regression test, and opens a linked pull request in a non-production repository | planned | - |
 | 8 | 0000008-operations-and-observability | Operations and observability | Workers emit OpenTelemetry traces and metrics and support pause, drain, revoke, and replay from an audited checkpoint | planned | - |
 | 9 | 0000009-hardening-and-runbooks | Hardening and runbooks | Resilience and security tests, cost limits, a weekly mutation campaign, and runbooks meet the definition of done | planned | - |
@@ -37,3 +37,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-21T10:38:55Z: 0000004-browser-evidence-capture set to shipped (PR 4 squashed into main).
 - 2026-12-21T10:39:04Z: 0000005-triage-and-deduplication set to active (first planned row).
 - 2026-12-21T11:22:36Z: 0000005-triage-and-deduplication set to shipped (PR 5 squashed into main).
+- 2026-12-21T11:22:53Z: 0000006-model-gateway set to active (first planned row).
