@@ -78,9 +78,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-21T08:56:38Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-21T09:11:48Z` |
+| Wall clock | `15` |
+| Wall clock (s) | `910` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -117,3 +117,26 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: REQ-007 refactor (code, haiku, low, 2026-12-21T09:09:10Z)
 - Improve: REQ-007: cycle 1: no change worth making, guarded writes hold under the 10-way race (2026-12-21T09:09:10Z) (2026-12-21T09:09:10Z)
 - Tests run: REQ-007: postgres adapter and in-memory contract tests, 35 passed (2026-12-21T09:09:10Z) (2026-12-21T09:09:11Z)
+- RED: U4 (docs, 2026-12-21T09:10:13Z)
+- GREEN: U4 (docs, 2026-12-21T09:10:43Z)
+- Done: U4 (docs, inline, none, 2026-12-21T09:10:43Z)
+- Deviation: the agent wrote the adapters package scaffold and the CI service inline. Both are config, and the toolchain test guards them (2026-12-21T09:11:48Z) (2026-12-21T09:11:48Z)
+- Deviation: the data contract now names the migration file 0001-initial-schema.sql, the file that exists (2026-12-21T09:11:48Z) (2026-12-21T09:11:48Z)
+- Self-correction: local PostgreSQL stopped when the scratchpad lost its permissions. The agent moved its data dir to /var/tmp (2026-12-21T09:11:48Z) (2026-12-21T09:11:48Z)
+- Tests run: full suite: 581 passed, 0 failed, mutation domain 100 and application 95.57 (2026-12-21T09:11:48Z) (2026-12-21T09:11:48Z)
+- Complete: P2 (2026-12-21T09:11:48Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-21T09:11:48Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
