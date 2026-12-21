@@ -110,3 +110,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-002: test-req-002-finding-state-machine.test.ts, 458 passed, mutation 100 (2026-12-21T08:29:59Z) (2026-12-21T08:29:59Z)
 - Improve: REQ-002: cycle 2: no change worth making (2026-12-21T08:30:17Z) (2026-12-21T08:30:17Z)
 - In progress: REQ-003 test-writer (2026-12-21T08:30:17Z) (2026-12-21T08:30:17Z)
+- RED: REQ-003 (2026-12-21T08:31:39Z)
+- Done: REQ-003 test-writer (code, haiku, low, 2026-12-21T08:31:39Z)
+- In progress: REQ-003 implementer (2026-12-21T08:31:39Z) (2026-12-21T08:31:39Z)
