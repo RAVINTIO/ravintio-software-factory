@@ -112,3 +112,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: REQ-015 (2026-12-21T10:56:06Z)
 - Done: REQ-015 implementer (code, haiku, low, 2026-12-21T10:56:06Z)
 - In progress: REQ-015 refactor, parallel with the REQ-017 test-writer (2026-12-21T10:56:07Z)
+- RED: REQ-017 (2026-12-21T10:59:25Z)
+- Done: REQ-017 test-writer (code, sonnet, low, 2026-12-21T10:59:25Z)
+- Tests run: REQ-017: three test-req-017 files fail on missing triageFinding and triageStoreContract, 191 existing tests pass (2026-12-21T10:59:25Z)
