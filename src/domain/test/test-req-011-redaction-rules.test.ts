@@ -1,0 +1,236 @@
+// REGRESSION-CANDIDATE: covers the pure redaction rules for headers, URLs, and text (name lists, query key substrings, userinfo removal, bearer, JWT, email, embedded URLs, counts, frozen output, no input mutation), tagged for human review
+import { describe, expect, it } from "vitest";
+import { redactHeaders, redactText, redactUrl } from "../src/index.ts";
+
+const REDACTED = "[REDACTED]";
+
+function queryEntries(url: string): Array<[string, string]> {
+  return [...new URL(url).searchParams.entries()];
+}
+
+describe("req-011-redaction-rules", () => {
+  describe("AC-1: secrets in headers and URLs disappear", () => {
+    it("redacts Authorization, Cookie, X-Api-Key and the URL token and userinfo, keeps page=2, and totals 5", () => {
+      const headers = redactHeaders({
+        Authorization: "Bearer abc",
+        Cookie: "sid=1",
+        "X-Api-Key": "k1",
+      });
+      const url = redactUrl("https://user:pw@shop.example.com/a?token=abc&page=2");
+
+      expect(headers.value).toEqual({
+        Authorization: REDACTED,
+        Cookie: REDACTED,
+        "X-Api-Key": REDACTED,
+      });
+      expect(queryEntries(url.value)).toEqual([
+        ["token", REDACTED],
+        ["page", "2"],
+      ]);
+      expect(new URL(url.value).username).toBe("");
+      expect(new URL(url.value).password).toBe("");
+      expect(headers.redactions + url.redactions).toBe(5);
+    });
+  });
+
+  describe("AC-2: secrets in text disappear", () => {
+    it("replaces the bearer token, JWT, and email, and counts 3", () => {
+      const result = redactText(
+        "token: Bearer abc123 jwt eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.c2ln mail ana@example.com",
+      );
+
+      expect(result.value).toBe(
+        "token: Bearer [REDACTED] jwt [REDACTED:jwt] mail [REDACTED:email]",
+      );
+      expect(result.redactions).toBe(3);
+    });
+  });
+
+  describe("AC-3: clean input stays the same", () => {
+    it("returns text, headers, and URL unchanged with a count of 0", () => {
+      const text = "The build passed in 4 seconds.";
+      const headers = { Accept: "text/html", "X-Trace": "plain" };
+      const url = "https://shop.example.com/a?page=2";
+
+      expect(redactText(text)).toEqual({ value: text, redactions: 0 });
+      expect(redactHeaders(headers)).toEqual({ value: headers, redactions: 0 });
+      expect(redactUrl(url)).toEqual({ value: url, redactions: 0 });
+    });
+  });
+
+  describe("header rule", () => {
+    it("redacts each listed header name in any case, keeps the names as given, and counts each", () => {
+      const result = redactHeaders({
+        AUTHORIZATION: "a",
+        "Proxy-Authorization": "b",
+        coOkIe: "c",
+        "Set-Cookie": "d",
+        "x-API-key": "e",
+        "X-Auth-Token": "f",
+        "X-CSRF-Token": "g",
+      });
+
+      expect(result.value).toEqual({
+        AUTHORIZATION: REDACTED,
+        "Proxy-Authorization": REDACTED,
+        coOkIe: REDACTED,
+        "Set-Cookie": REDACTED,
+        "x-API-key": REDACTED,
+        "X-Auth-Token": REDACTED,
+        "X-CSRF-Token": REDACTED,
+      });
+      expect(result.redactions).toBe(7);
+    });
+
+    it("matches header names exactly, so a longer name that contains a listed name is kept", () => {
+      const result = redactHeaders({ "X-Api-Key-Id": "plain" });
+
+      expect(result.value).toEqual({ "X-Api-Key-Id": "plain" });
+      expect(result.redactions).toBe(0);
+    });
+
+    it("passes other header values through redactText", () => {
+      const result = redactHeaders({
+        "X-Note": "mail ana@example.com",
+        "X-Bearer": "Bearer xyz",
+      });
+
+      expect(result.value).toEqual({
+        "X-Note": "mail [REDACTED:email]",
+        "X-Bearer": "Bearer [REDACTED]",
+      });
+      expect(result.redactions).toBe(2);
+    });
+
+    it("returns a frozen header record", () => {
+      const result = redactHeaders({ Cookie: "a=b", Accept: "text/html" });
+
+      expect(Object.isFrozen(result.value)).toBe(true);
+    });
+
+    it("does not mutate the input headers", () => {
+      const input = Object.freeze({ Cookie: "a=b", "X-Note": "ana@example.com" });
+      const snapshot = { ...input };
+
+      expect(() => redactHeaders(input)).not.toThrow();
+      expect(input).toEqual(snapshot);
+    });
+  });
+
+  describe("URL rule", () => {
+    it("removes a user name and password as one redaction", () => {
+      const result = redactUrl("https://user:pw@shop.example.com/");
+
+      expect(new URL(result.value).username).toBe("");
+      expect(new URL(result.value).password).toBe("");
+      expect(new URL(result.value).hostname).toBe("shop.example.com");
+      expect(result.redactions).toBe(1);
+    });
+
+    it("removes a user name without a password as one redaction", () => {
+      const result = redactUrl("https://user@shop.example.com/");
+
+      expect(new URL(result.value).username).toBe("");
+      expect(result.redactions).toBe(1);
+    });
+
+    it("redacts query values whose lower-cased name contains a key word, in any case, and keeps the other params in order", () => {
+      const result = redactUrl(
+        "https://shop.example.com/a?api_key=1&SessionId=2&q=3&Access_CODE=4&X-Signature=5&Password=6&client_secret=7&Auth=8&sort=asc",
+      );
+
+      expect(queryEntries(result.value)).toEqual([
+        ["api_key", REDACTED],
+        ["SessionId", REDACTED],
+        ["q", "3"],
+        ["Access_CODE", REDACTED],
+        ["X-Signature", REDACTED],
+        ["Password", REDACTED],
+        ["client_secret", REDACTED],
+        ["Auth", REDACTED],
+        ["sort", "asc"],
+      ]);
+      expect(result.redactions).toBe(7);
+    });
+
+    it("returns a text that does not parse as a URL through redactText", () => {
+      const result = redactUrl("not a url, mail ana@example.com");
+
+      expect(result).toEqual({
+        value: "not a url, mail [REDACTED:email]",
+        redactions: 1,
+      });
+    });
+
+    it("does not mutate the input URL string", () => {
+      const input = "https://user:pw@shop.example.com/a?token=abc";
+      const before = input;
+
+      redactUrl(input);
+
+      expect(input).toBe(before);
+    });
+  });
+
+  describe("text rules", () => {
+    it("replaces the bearer value, matching Bearer in any case", () => {
+      const result = redactText("auth bearer xyz");
+
+      expect(result.value).toMatch(/^auth bearer \[REDACTED\]$/i);
+      expect(result.value).not.toContain("xyz");
+      expect(result.redactions).toBe(1);
+    });
+
+    it("replaces every bearer value and every email in one text", () => {
+      const result = redactText(
+        "Bearer aaa and Bearer bbb, ana@example.com and ben@example.org",
+      );
+
+      expect(result.value).toBe(
+        "Bearer [REDACTED] and Bearer [REDACTED], [REDACTED:email] and [REDACTED:email]",
+      );
+      expect(result.redactions).toBe(4);
+    });
+
+    it("replaces a JWT that has three base64url parts and starts with eyJ", () => {
+      const result = redactText("x eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.c2ln_-x y");
+
+      expect(result.value).toBe("x [REDACTED:jwt] y");
+      expect(result.redactions).toBe(1);
+    });
+
+    it("leaves a two-part dotted token that is not a JWT unchanged", () => {
+      const result = redactText("eyJabc.def");
+
+      expect(result).toEqual({ value: "eyJabc.def", redactions: 0 });
+    });
+
+    it("replaces an email address with the email marker", () => {
+      const result = redactText("contact ana.b+tag@example.com today");
+
+      expect(result.value).toBe("contact [REDACTED:email] today");
+      expect(result.redactions).toBe(1);
+    });
+
+    it("applies the URL rule to each http and https URL inside the text", () => {
+      const result = redactText(
+        "see https://user:pw@shop.example.com/a?token=abc&page=2 and http://b.example.com/?secret=9 now",
+      );
+
+      expect(result.value).not.toContain("pw@");
+      expect(result.value).not.toContain("abc");
+      expect(result.value).not.toContain("secret=9");
+      expect(result.value).toContain("shop.example.com/a?");
+      expect(result.value).toContain("page=2");
+      expect(result.value).toContain("b.example.com/?");
+      expect(result.value).toContain(" now");
+      expect(result.redactions).toBe(3);
+    });
+
+    it("leaves text with no secret unchanged", () => {
+      const text = "The build passed in 4 seconds.";
+
+      expect(redactText(text)).toEqual({ value: text, redactions: 0 });
+    });
+  });
+});
