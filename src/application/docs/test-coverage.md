@@ -9,4 +9,4 @@
 | `test/test-req-016-candidate-signals.test.ts` | One Candidate and one stored signal for each signal, idempotency keys, and evidence references |
 | `test/test-req-017-triage-run.test.ts` | Merge and promotion, rejection, refusals, the dedup key, the triage role, and decision fields |
 
-Mutation score: 90.94 (break threshold 80). The survivors sit in demo fixture literals, `catalogue-check.ts`, and two equivalent guards in `discovery.ts`.
+Mutation score: 92.00 (break threshold 80). The survivors sit in demo fixture literals, `catalogue-check.ts`, equivalent guards in `discovery.ts`, and unreachable guards in `triage.ts`.

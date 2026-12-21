@@ -129,3 +129,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U5 (docs, 2026-12-21T11:03:26Z)
 - GREEN: U5 (docs, 2026-12-21T11:03:27Z)
 - Done: U5 (docs, inline, none, 2026-12-21T11:03:27Z)
+- Done: REQ-017 refactor (code, haiku, low, 2026-12-21T11:09:07Z)
+- Improve: REQ-017: cycle 1: six tests kill triage survivors, six unreachable guards remain (2026-12-21T11:09:07Z)
+- Tests run: REQ-017: application 128 passed, application mutation 92.00, triage.ts 93.86 (2026-12-21T11:09:07Z)
