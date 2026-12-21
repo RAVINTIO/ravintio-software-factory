@@ -25,6 +25,6 @@ flowchart LR
 - The domain imports nothing outside its own files. Its tests read the example catalogue through test-support.
 - Production code in application never imports test-support. Only its tests and `src/demo.ts` do.
 - Only browser imports `playwright`. No other component launches a browser.
-- Only model-gateway imports `@anthropic-ai/sdk`. No other component calls a model provider.
+- Only model-gateway imports `@anthropic-ai/sdk`. No other component sends a request to a model API.
 - Only adapters imports `pg`. Its tests import test-support for the contract suites.
 - The domain builds the dedup basis as text. Application hashes it with `node:crypto`, so the domain stays free of Node imports.

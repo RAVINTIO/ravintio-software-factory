@@ -22,4 +22,4 @@ The caller passes the key from its own environment. No file in the repository ho
 | `APIConnectionError` | `failed` with `network` |
 | Any other `APIError` | `failed` with `provider-error` |
 
-A failure `detail` holds the error class name and the HTTP status only.
+For an SDK error, `detail` holds the error class name and the HTTP status only. A refusal gives `stop_reason refusal`, and a truncation gives `stop_reason max_tokens`.

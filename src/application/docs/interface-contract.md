@@ -62,7 +62,7 @@ A seen key returns the stored outcome and writes nothing. The store keeps only c
 5. A promoted primary moves to Ready with the evidence reference `observation:{observationId}`. A deferred one stays in Triaging.
 6. Each outcome records one decision with `triage-policy/v1`, the classification, and the sighting count.
 
-A transition that does not commit throws.
+A transition that does not commit throws. Each move carries an idempotency key, so a retry after a crash replays the moves that already committed.
 
 ## Model call
 
@@ -73,6 +73,6 @@ A transition that does not commit throws.
 3. Redacted text over the prompt limit gives `rejected` with `input-too-large`. No provider call runs.
 4. A provider failure gives `failed` with its category and zero tokens.
 5. Otherwise the output policy decides `accepted`, `refused`, or `rejected`. Only `accepted` returns the output.
-6. Each outcome but `invalid-command` records one call with latency, tokens, cost, and a SHA-256 digest of the sent text. The record never holds the text.
+6. Each outcome but `invalid-command` records one call. A call that reaches the provider also records latency, tokens, cost, and a SHA-256 digest of the sent text. The record never holds the text.
 
-The output is a proposal only. `callModel` moves no finding. Each move carries an idempotency key, so a retry after a crash replays the moves that already committed.
+The output is a proposal only. `callModel` moves no finding.

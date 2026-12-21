@@ -22,7 +22,7 @@ Brief section 9 asks for structured output with runtime checks, versioned prompt
 - The output schema is a small subset: one flat object of string, number, integer, boolean, and string-array fields. It refuses extra fields.
 - `checkOutput` parses the whole text as one JSON object. It never strips code fences or searches the text for JSON.
 - `checkOutputPolicy` names each outcome: `accepted`, `refused`, or `rejected` with `malformed`, `incomplete`, or `overconfident`.
-- `guardModelRequest` refuses a role outside the prompt, redacts the untrusted text, and refuses text over the limit. It never truncates.
+- `guardModelRequest` refuses a role outside the prompt's role list, redacts the untrusted text, and refuses text over the limit. It never truncates.
 - Every rule is pure domain code under the domain mutation threshold of 90.
 
 ## Alternatives Considered

@@ -25,7 +25,7 @@ flowchart LR
     A -->|decideTransition, createCandidate| D[domain]
     A -->|decideLease, selectCoverage, redact, boundEvidence| D
     A -->|extractSignals, dedupBasis, decideTriage| D
-    A -->|guardModelRequest, checkOutputPolicy, estimateCost| D
+    A -->|checkPromptDefinition, guardModelRequest, checkOutputPolicy, estimateCost| D
     A -->|ModelProvider| M[model-gateway]
     M -->|Messages API| L[Claude API]
     A -->|JourneyRunner| B[browser]

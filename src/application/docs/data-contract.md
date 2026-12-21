@@ -139,10 +139,11 @@ Each artefact lives under its SHA-256 digest in the evidence store. The digest i
 | actorId, role, correlationId | string | no | none | not empty |
 | startedAt | ISO-8601 string | no | none | none |
 | latencyMs, redactions, inputTokens, outputTokens | integer | no | none | at least 0 |
-| inputDigest | string | no | none | 64 hex characters, or empty for a denied call |
+| inputDigest | string | no | none | 64 hex characters, or empty for a call that never reached the provider |
 | estimatedCostUsd | decimal | no | none | 6 decimal places |
 | outcome | string | no | none | accepted, refused, rejected, failed, or denied |
-| reason, failureCategory | string | yes | null | set for a rejection, a denial, or a failure |
+| reason | string | yes | null | set for a rejection or a denial |
+| failureCategory | string | yes | null | set only for a failed call |
 | output | JSON | yes | null | set only for an accepted call |
 
 **Relationships:**
