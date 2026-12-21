@@ -109,7 +109,7 @@ describe("req-022-fix-policy: checkChangeSet", () => {
   });
 
   it("reports not-a-test-path at testPath unless it ends in a test suffix", () => {
-    expect(problems(makeChange({ testPath: "src/a.ts" }), makeOriginals())).toEqual(["not-a-test-path@testPath"]);
+    expect(problems(makeChange({ testPath: "src/b.ts" }), makeOriginals())).toEqual(["not-a-test-path@testPath"]);
     for (const path of ["a.test.ts", "a.test.js", "a.spec.ts", "a.spec.js"]) {
       expect(problems(makeChange({ testPath: path }), makeOriginals())).toEqual([]);
     }
@@ -224,7 +224,7 @@ describe("req-022-fix-policy: countChangedLines", () => {
   });
 
   it("uses a longest common subsequence", () => {
-    expect(countChangedLines("a\nb\nc\nd", "b\nd\na")).toBe(5);
+    expect(countChangedLines("a\nb\nc\nd", "b\nd\na")).toBe(3);
     expect(countChangedLines("a\nb\nc", "b\nc\nd")).toBe(2);
   });
 });

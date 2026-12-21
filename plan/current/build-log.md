@@ -93,3 +93,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: REQ-022 (2026-12-21T12:05:23Z)
 - RED: REQ-023 (2026-12-21T12:05:23Z)
 - RED: REQ-025 (2026-12-21T12:05:23Z)
+- Rework: REQ-022 (test-writer): an LCS expectation and a same-path fixture contradicted the requirement (2026-12-21T12:07:55Z)
+- GREEN: REQ-022 (2026-12-21T12:07:55Z)
+- GREEN: REQ-023 (2026-12-21T12:07:55Z)
+- Tests run: REQ-022, REQ-023: domain project, 913 passed (2026-12-21T12:07:56Z)
+- RED: REQ-024 (2026-12-21T12:07:56Z)
