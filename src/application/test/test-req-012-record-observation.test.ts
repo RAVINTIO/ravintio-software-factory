@@ -194,4 +194,34 @@ describe("req-012 record-observation: AC-5 invalid commands are refused and noth
     expect(outcome.kind).toBe("invalid-command");
     await expect(deps.observations.recent(10)).resolves.toEqual([]);
   });
+
+  it("req-012 a blank correlation id is refused with the blank-correlation detail", async () => {
+    const selection = await selectionFromCatalogue();
+
+    const outcome = await recordObservation(fakeDependencies(), commandWith(selection, {}, "  "));
+
+    expect(outcome).toEqual({ kind: "invalid-command", detail: "correlationId must not be blank" });
+  });
+
+  it("req-012 a finishedAt before startedAt is refused with the ordering detail", async () => {
+    const selection = await selectionFromCatalogue();
+
+    const outcome = await recordObservation(
+      fakeDependencies(),
+      commandWith(selection, { startedAt: FINISHED_AT, finishedAt: STARTED_AT }),
+    );
+
+    expect(outcome).toEqual({ kind: "invalid-command", detail: "finishedAt must not be before startedAt" });
+  });
+
+  it("req-012 a finishedAt equal to startedAt is accepted as recorded", async () => {
+    const selection = await selectionFromCatalogue();
+
+    const outcome = await recordObservation(
+      fakeDependencies(),
+      commandWith(selection, { startedAt: STARTED_AT, finishedAt: STARTED_AT }),
+    );
+
+    expect(outcome.kind).toBe("recorded");
+  });
 });
