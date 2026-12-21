@@ -1,6 +1,8 @@
 import type {
   Finding,
   FindingState,
+  Lease,
+  LeaseRejectionReason,
   ModelMetadata,
   RejectionReason,
   Role,
@@ -56,11 +58,40 @@ export type SecurityEventSink = {
   record(event: SecurityEvent): Promise<void>;
 };
 
+export type LeasePutResult = { readonly kind: "ok" } | { readonly kind: "conflict" };
+
+export type LeaseStore = {
+  get(findingId: string): Promise<Lease | undefined>;
+  put(lease: Lease, expectedToken: string | null): Promise<LeasePutResult>;
+  remove(findingId: string, token: string): Promise<boolean>;
+};
+
+export type AcquireLeaseCommand = {
+  readonly findingId: string;
+  readonly holder: string;
+  readonly ttlSeconds: number;
+};
+
+export type ReleaseLeaseCommand = {
+  readonly findingId: string;
+  readonly token: string;
+};
+
+export type LeaseOutcome =
+  | { readonly kind: "acquired"; readonly lease: Lease }
+  | { readonly kind: "held"; readonly holder: string; readonly expiresAt: string }
+  | { readonly kind: "rejected"; readonly reason: LeaseRejectionReason }
+  | { readonly kind: "conflict" }
+  | { readonly kind: "not-found"; readonly findingId: string };
+
+export type ReleaseOutcome = { readonly kind: "released" } | { readonly kind: "not-holder" };
+
 export type Dependencies = {
   readonly store: FindingStore;
   readonly clock: Clock;
   readonly ids: IdGenerator;
   readonly security: SecurityEventSink;
+  readonly leases: LeaseStore;
 };
 
 export type RecordCandidateCommand = {
