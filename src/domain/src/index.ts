@@ -41,3 +41,23 @@ export type {
 } from "./selection.ts";
 export { redactHeaders, redactText, redactUrl } from "./redaction.ts";
 export type { Redacted } from "./redaction.ts";
+export {
+  DEFAULT_EVIDENCE_LIMITS,
+  JOURNEY_OUTCOMES,
+  boundEvidence,
+} from "./evidence.ts";
+export type {
+  BlockedRequestEvidence,
+  BoundedEvidence,
+  ConsoleEvidence,
+  DroppedCounts,
+  Evidence,
+  EvidenceLimits,
+  FailedRequestEvidence,
+  JourneyOutcome,
+  PageErrorEvidence,
+  RawBlockedRequest,
+  RawConsoleMessage,
+  RawEvidence,
+  RawFailedRequest,
+} from "./evidence.ts";

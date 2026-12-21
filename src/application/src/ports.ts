@@ -1,11 +1,15 @@
 import type {
   Browser,
   Catalogue,
+  DroppedCounts,
+  Evidence,
   Finding,
   FindingState,
+  JourneyOutcome,
   Lease,
   LeaseRejectionReason,
   ModelMetadata,
+  RawEvidence,
   RejectionReason,
   Role,
   SelectionRationale,
@@ -123,6 +127,8 @@ export type Dependencies = {
   readonly security: SecurityEventSink;
   readonly leases: LeaseStore;
   readonly coverage: CoverageSelectionStore;
+  readonly evidence: EvidenceStore;
+  readonly observations: ObservationStore;
 };
 
 export type RecordCandidateCommand = {
@@ -147,3 +153,71 @@ export type TransitionFindingCommand = {
   readonly evidenceRefs: readonly string[];
   readonly model?: ModelMetadata;
 };
+
+// req-012: evidence bytes are stored by digest; the digest is the lowercase hex SHA-256 of the bytes.
+export type EvidencePutResult = { readonly sha256: string; readonly bytes: number };
+
+export type EvidenceStore = {
+  put(bytes: Uint8Array, mediaType: string): Promise<EvidencePutResult>;
+  // Rejects with Error("invalid-digest") unless the digest matches /^[0-9a-f]{64}$/.
+  get(sha256: string): Promise<Uint8Array | undefined>;
+};
+
+export type StoredArtefact = {
+  readonly kind: "screenshot";
+  readonly sha256: string;
+  readonly bytes: number;
+  readonly mediaType: string;
+};
+
+export type ObservationEnvironment = {
+  readonly browserName: string;
+  readonly browserVersion: string;
+  readonly viewport: { readonly width: number; readonly height: number };
+  readonly locale: string;
+};
+
+export type Observation = {
+  readonly id: string;
+  readonly selectionId: string;
+  readonly entryId: string;
+  readonly viewport: Viewport;
+  readonly browser: Browser;
+  readonly catalogueVersion: number;
+  readonly startUrl: string;
+  readonly outcome: JourneyOutcome;
+  readonly startedAt: string;
+  readonly finishedAt: string;
+  readonly environment: ObservationEnvironment;
+  readonly evidence: Evidence;
+  readonly artefacts: readonly StoredArtefact[];
+  readonly redactions: number;
+  readonly dropped: DroppedCounts;
+  readonly correlationId: string;
+};
+
+export type ObservationStore = {
+  // Rejects when an observation with the same id is already stored.
+  record(observation: Observation): Promise<void>;
+  get(id: string): Promise<Observation | undefined>;
+  // Newest startedAt first, ties by id descending, at most limit.
+  recent(limit: number): Promise<readonly Observation[]>;
+};
+
+export type RawJourney = RawEvidence & {
+  readonly outcome: JourneyOutcome;
+  readonly startUrl: string;
+  readonly startedAt: string;
+  readonly finishedAt: string;
+  readonly environment: ObservationEnvironment;
+};
+
+export type RecordObservationCommand = {
+  readonly selection: CoverageSelection;
+  readonly raw: RawJourney;
+  readonly correlationId: string;
+};
+
+export type RecordObservationOutcome =
+  | { readonly kind: "recorded"; readonly observation: Observation }
+  | { readonly kind: "invalid-command"; readonly detail: string };
