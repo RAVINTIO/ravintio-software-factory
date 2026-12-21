@@ -1,0 +1,14 @@
+doc: docs/dependency-graph.md
+type: reference
+scope: The direction of package dependencies between components.
+out_of_scope:
+  - "Third-party library choices belong in docs/adr/."
+sections:
+  - "Graph"
+  - "Rules"
+limits:
+  words: 400
+  list_items: 10
+owner: ravintio-implement
+update_when:
+  - "src/*/package.json"

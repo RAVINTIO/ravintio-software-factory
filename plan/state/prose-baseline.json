@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "files": {
+    "Autonomous_Defect_Discovery_Full_Build_Brief.md": {
+      "blocklist": 1,
+      "passive": 3,
+      "semicolon": 1,
+      "sentence-length": 3
+    },
+    "plan/north-star.md": {
+      "passive": 3,
+      "sentence-length": 1
+    }
+  }
+}

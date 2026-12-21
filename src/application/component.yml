@@ -1,0 +1,86 @@
+# RAVINTIO Component Manifest
+id: "application"
+name: "Application"
+feature: "0000001-walking-skeleton"
+version: "0.1.0"
+status: "active"
+type: "component-pack"
+domain: "defect-workflow"
+summary: "Applies domain transition decisions to findings through ports."
+systemContext: "Sits between workers and adapters. Workers call its use cases. It calls the domain and its ports."
+
+responsibilities:
+  - "Record candidates and apply transitions through the FindingStore port"
+  - "Enforce optimistic concurrency and idempotency keys"
+  - "Report role denials to the SecurityEventSink port"
+  - "Run the demo walk"
+
+exceptions:
+  - "No direct storage, network, or browser access"
+  - "No state rules of its own beyond the domain decision"
+
+stack:
+  language: "typescript"
+  runtime: "node"
+  framework: "none"
+  frontend: "none"
+  styling: "none"
+  componentLibrary: "none"
+  database: "none"
+  orm: "none"
+  testing: "vitest"
+  iac: "none"
+  cloud: "none"
+  compute: "none"
+  ci: "github-actions"
+
+contract:
+  apiSpec: ""
+  inputs: []
+  outputs: []
+  consumedBy: []
+  consumes: []
+  breakingChangePolicy: "requires-adr"
+
+data:
+  ownsData: true
+  dataContract: "src/application/docs/data-contract.md"
+  tables: []
+  schemaVersion: "0.1.0"
+  migrationPath: "src/application/docs/migrations/"
+
+scope:
+  inScope:
+    - "Row 1 walking skeleton behaviour"
+  outOfScope:
+    - "Durable storage, leases, and external I/O"
+  deferred:
+    - "PostgreSQL adapter, roadmap row 2"
+
+risk:
+  level: "low"
+  items: []
+
+quality:
+  testCoverage:
+    unit: 0
+    integration: 0
+    e2e: 0
+  techDebt:
+    - "ESLint waits for typescript-eslint support of TypeScript 7, roadmap row 9"
+  quirks:
+    - "pnpm demo imports test-support fakes from a dev dependency"
+
+pipeline:
+  templateVersion: "1.0.0"
+  featureMode: "greenfield"
+  domainKnowledgePath: "plan/_archive/0000001-walking-skeleton-2026-12-21"
+
+metadata:
+  createdAt: "2026-12-21T08:22:14Z"
+  updatedAt: "2026-12-21T08:40:20Z"
+  createdBy: "agent"
+  lastModifiedBy: "agent"
+  skill: "ravintio-implement"
+  tool: "claude-code"
+  model: "primary tier"

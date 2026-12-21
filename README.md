@@ -1,1 +1,28 @@
-[placeholder]
+# RAVINTIO Defect Discovery
+
+This repository builds a controlled system that discovers customer-visible web defects, triages them, and prepares small pull requests for human review. The goal and limits are in `plan/north-star.md`. The full specification is in `Autonomous_Defect_Discovery_Full_Build_Brief.md`. The feature order is in `plan/roadmap.md`.
+
+## Requirements
+
+- Node.js 26 LTS
+- pnpm 12
+
+## Commands
+
+| Command | Effect |
+|---------|--------|
+| `pnpm install --frozen-lockfile` | Installs the locked dependencies |
+| `pnpm check` | Runs type checks, tests, and mutation tests, and stops at the first failure |
+| `pnpm demo` | Walks one finding from Candidate to PrOpen and prints its events as JSON lines |
+
+## Layout
+
+Each brief package is a component under `src/` (ADR-0003).
+
+| Brief path | Component |
+|------------|-----------|
+| `packages/domain` | `src/domain/` |
+| `packages/application` | `src/application/` |
+| `packages/test-support` | `src/test-support/` |
+
+Later roadmap rows add the other brief packages and apps. See `docs/component-registry.md` for the current list and `docs/architecture-overview.md` for how they fit together.

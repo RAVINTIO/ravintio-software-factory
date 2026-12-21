@@ -1,0 +1,10 @@
+packages:
+  - "src/*"
+
+# Dev-only advisory fixes for StrykerJS transitive packages (ADR-0005).
+minimumReleaseAgeExclude:
+  - minimatch@11.0.20
+
+overrides:
+  qs: "^6.17.2"
+  minimatch: "^11.0.20"
