@@ -6,5 +6,7 @@ The adapters component implements the application store ports against PostgreSQL
 - `PostgresLeaseStore`: one guarded statement per write. A put succeeds when the stored token matches the expected token. A put with `null` succeeds only when no row exists.
 - `PostgresCoverageSelectionStore`: appends each selection. `latest` reads the newest row of each combination with `DISTINCT ON`.
 - `PostgresObservationStore`: appends each observation. `recent` reads by start time, newest first.
+- `PostgresFindingSignalStore`: one row for each finding. A second row for the same finding fails on the primary key.
+- `PostgresTriageStore`: `register` runs in one transaction under an advisory lock on the key. It inserts the key and the sighting with `ON CONFLICT DO NOTHING`, then reads the primary and the count. Decisions append in sequence order.
 - `FileEvidenceStore`: writes each artefact once under its SHA-256 digest. It checks the digest before it builds a path.
 - `migrate(pool)`: in one transaction under an advisory lock, applies each unrecorded SQL file in `migrations/` in name order. It records each file in `schema_migrations`.

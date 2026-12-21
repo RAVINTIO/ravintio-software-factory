@@ -13,6 +13,7 @@ responsibilities:
   - "Store findings, events, and idempotency records in PostgreSQL through FindingStore"
   - "Store work leases in PostgreSQL through LeaseStore"
   - "Store observations in PostgreSQL through ObservationStore"
+  - "Store finding signals, dedup keys, sightings, and triage decisions in PostgreSQL"
   - "Store evidence files by SHA-256 digest through EvidenceStore"
   - "Apply schema migrations under an advisory lock"
 
