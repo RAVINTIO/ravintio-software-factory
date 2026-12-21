@@ -10,6 +10,8 @@ The test-support component provides deterministic fakes for every application po
 - `InMemoryEvidenceStore` and `InMemoryObservationStore`: keep copies, and follow the same digest and order rules as the adapters.
 - `InMemoryFindingSignalStore`: keeps one signal for each finding and refuses a second.
 - `InMemoryTriageStore`: sets the first finding of a key as its primary and counts distinct observations.
+- `ScriptedModelProvider`: returns queued responses in order and keeps each request in `requests`. An empty queue returns `failed` with `provider-error`.
+- `InMemoryModelCallStore`: keeps model calls by id.
 - `FakeJourneyRunner`: returns a scripted raw journey with one blocked request by default.
 - `exampleCatalogueText()` and `EXAMPLE_CATALOGUE_PATH`: the example catalogue in `fixtures/`.
 - `RecordingSecuritySink`: keeps each security event in `events`.

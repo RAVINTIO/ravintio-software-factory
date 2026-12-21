@@ -10,6 +10,7 @@ The application component applies domain decisions to stored findings. It is the
 - `recordObservation` redacts and bounds journey evidence, stores the screenshot by digest, and records the observation.
 - `runDiscovery` selects a combination, runs it in Chromium, and reports each blocked request. It records one Candidate for each signal.
 - `triageFinding` merges repeats under one dedup key and promotes, defers, or rejects by the domain triage policy.
+- `callModel` guards one model call, calls the provider port, checks the output, and records the call.
 - `checkCatalogueText` and `pnpm catalogue:check` report every error in a catalogue file.
 - `runDemoWalk` and `src/demo.ts` walk one finding from Candidate to PrOpen.
 
