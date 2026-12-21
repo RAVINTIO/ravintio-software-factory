@@ -20,6 +20,7 @@ version: "0.1.0"
 | TransitionRequest | A request to move a finding to a target state, with actor, role, reason, and evidence | request | domain, application |
 | TransitionEvent | The immutable record of one accepted transition | audit event | domain, application |
 | Rejection | The named reason the domain refuses a request | denial | domain, application |
+| ModelMetadata | The model id and prompt version recorded on an event when a model took part | model metadata | domain |
 | PolicyDecision | The id of the rule that allowed the transition, such as `transition-table/v1` | policy version | domain |
 | EvidenceRef | A string reference to stored evidence for a transition | evidence reference | domain |
 | CorrelationId | An id that links every event of one workflow chain | trace id | domain, application |

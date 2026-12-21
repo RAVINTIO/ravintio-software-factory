@@ -7,7 +7,7 @@ export type Finding = {
   readonly createdAt: string;
 };
 
-export type ModelMeta = {
+export type ModelMetadata = {
   readonly modelId: string;
   readonly promptVersion: string;
 };
@@ -20,7 +20,7 @@ export type TransitionRequest = {
   readonly correlationId: string;
   readonly reason: string;
   readonly evidenceRefs: readonly string[];
-  readonly model?: ModelMeta;
+  readonly model?: ModelMetadata;
 };
 
 export type CandidateRequest = {
@@ -31,6 +31,7 @@ export type CandidateRequest = {
   readonly correlationId: string;
   readonly reason: string;
   readonly evidenceRefs: readonly string[];
+  readonly model?: ModelMetadata;
 };
 
 export type TransitionEvent = {
@@ -45,7 +46,7 @@ export type TransitionEvent = {
   readonly reason: string;
   readonly policyDecision: string;
   readonly evidenceRefs: readonly string[];
-  readonly model?: ModelMeta;
+  readonly model?: ModelMetadata;
 };
 
 export type RejectionReason =

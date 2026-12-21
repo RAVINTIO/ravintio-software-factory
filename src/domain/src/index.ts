@@ -8,7 +8,7 @@ export type {
   CandidateRequest,
   Decision,
   Finding,
-  ModelMeta,
+  ModelMetadata,
   Rejected,
   RejectionReason,
   TransitionEvent,

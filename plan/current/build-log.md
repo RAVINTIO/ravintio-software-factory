@@ -105,3 +105,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: REQ-002 (2026-12-21T08:28:09Z)
 - Done: REQ-002 implementer (code, haiku, low, 2026-12-21T08:28:09Z)
 - In progress: REQ-002 refactor (2026-12-21T08:28:09Z) (2026-12-21T08:28:09Z)
+- Done: REQ-002 refactor (code, haiku, low, 2026-12-21T08:29:53Z)

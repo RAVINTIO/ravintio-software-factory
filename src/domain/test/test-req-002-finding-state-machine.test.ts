@@ -171,6 +171,36 @@ describe("req-002-finding-state-machine: finding transitions", () => {
       expect(decision.event.policyDecision).toBe(POLICY_DECISION);
     });
 
+    it("copies every candidate request field into the first event", () => {
+      const model = { modelId: "model-a", promptVersion: "discovery/v1" };
+      const decision = expectAccepted(createCandidate(candidate({ model })));
+      expect(decision.event).toEqual({
+        findingId: "finding-1",
+        sequence: 1,
+        actorId: "scout-1",
+        role: "discovery",
+        occurredAt: OCCURRED,
+        correlationId: "corr-42",
+        fromState: null,
+        toState: "Candidate",
+        reason: "new defect claim",
+        policyDecision: POLICY_DECISION,
+        evidenceRefs: ["evidence-1"],
+        model,
+      });
+      expect(Object.isFrozen(decision.event.model)).toBe(true);
+    });
+
+    it("omits model from the first event when the candidate request has none", () => {
+      const decision = expectAccepted(createCandidate(candidate()));
+      expect(Object.hasOwn(decision.event, "model")).toBe(false);
+    });
+
+    it("keeps the authority table frozen", () => {
+      expect(Object.isFrozen(TRANSITIONS)).toBe(true);
+      expect(TRANSITIONS.every((rule) => Object.isFrozen(rule))).toBe(true);
+    });
+
     it.each(LISTED_FROM.map(([from, to, role]) => ({ from, to, role })))(
       "accepts $from -> $to for role $role, raising the version by 1 and naming both states",
       ({ from, to, role }) => {

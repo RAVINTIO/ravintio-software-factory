@@ -6,18 +6,21 @@ export type TransitionRule = {
   readonly role: Role;
 };
 
-export const TRANSITIONS: readonly TransitionRule[] = [
-  { from: null, to: "Candidate", role: "discovery" },
-  { from: "Candidate", to: "Triaging", role: "triage" },
-  { from: "Triaging", to: "Duplicate", role: "triage" },
-  { from: "Triaging", to: "Rejected", role: "triage" },
-  { from: "Triaging", to: "Ready", role: "triage" },
-  { from: "Ready", to: "InProgress", role: "fixer" },
-  { from: "InProgress", to: "PrOpen", role: "fixer" },
-  { from: "InProgress", to: "Blocked", role: "fixer" },
-  { from: "PrOpen", to: "HumanDecision", role: "human" },
-  { from: "HumanDecision", to: "Resolved", role: "human" },
-  { from: "HumanDecision", to: "Blocked", role: "human" },
-];
+const rule = (from: FindingState | null, to: FindingState, role: Role): TransitionRule =>
+  Object.freeze({ from, to, role });
 
-export const EVIDENCE_TARGETS: readonly FindingState[] = ["Ready", "PrOpen"];
+export const TRANSITIONS: readonly TransitionRule[] = Object.freeze([
+  rule(null, "Candidate", "discovery"),
+  rule("Candidate", "Triaging", "triage"),
+  rule("Triaging", "Duplicate", "triage"),
+  rule("Triaging", "Rejected", "triage"),
+  rule("Triaging", "Ready", "triage"),
+  rule("Ready", "InProgress", "fixer"),
+  rule("InProgress", "PrOpen", "fixer"),
+  rule("InProgress", "Blocked", "fixer"),
+  rule("PrOpen", "HumanDecision", "human"),
+  rule("HumanDecision", "Resolved", "human"),
+  rule("HumanDecision", "Blocked", "human"),
+]);
+
+export const EVIDENCE_TARGETS: readonly FindingState[] = Object.freeze(["Ready", "PrOpen"]);
