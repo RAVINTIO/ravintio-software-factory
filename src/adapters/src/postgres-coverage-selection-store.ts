@@ -1,7 +1,6 @@
 import type pg from "pg";
 import type { CoverageSelection, CoverageSelectionStore } from "@ravintio/application";
-import type { SelectionRationale } from "@ravintio/domain";
-import type { Browser, Viewport } from "@ravintio/domain";
+import type { Browser, SelectionRationale, Viewport } from "@ravintio/domain";
 
 type CoverageSelectionRow = {
   id: string;
@@ -13,6 +12,17 @@ type CoverageSelectionRow = {
   correlation_id: string;
   selected_at: Date;
 };
+
+const toCoverageSelection = (row: CoverageSelectionRow): CoverageSelection => ({
+  id: row.id,
+  entryId: row.entry_id,
+  viewport: row.viewport,
+  browser: row.browser,
+  catalogueVersion: row.catalogue_version,
+  rationale: row.rationale,
+  correlationId: row.correlation_id,
+  selectedAt: row.selected_at.toISOString(),
+});
 
 export class PostgresCoverageSelectionStore implements CoverageSelectionStore {
   private readonly pool: pg.Pool;
@@ -28,16 +38,7 @@ export class PostgresCoverageSelectionStore implements CoverageSelectionStore {
          FROM coverage_selections
         ORDER BY entry_id, viewport, browser, selected_at DESC`,
     );
-    return result.rows.map((row) => ({
-      id: row.id,
-      entryId: row.entry_id,
-      viewport: row.viewport,
-      browser: row.browser,
-      catalogueVersion: row.catalogue_version,
-      rationale: row.rationale,
-      correlationId: row.correlation_id,
-      selectedAt: row.selected_at.toISOString(),
-    }));
+    return result.rows.map(toCoverageSelection);
   }
 
   async record(selection: CoverageSelection): Promise<void> {

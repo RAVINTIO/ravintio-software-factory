@@ -72,6 +72,14 @@ describe("req-010 select-next-coverage: invalid commands record nothing", () => 
     expect(outcome.kind).toBe("invalid-command");
     await expect(deps.coverage.latest()).resolves.toEqual([]);
   });
+
+  it("explains a blank correlation id in the invalid-command detail", async () => {
+    const { deps } = harness();
+
+    const outcome = await selectNextCoverage(deps, { catalogue: exampleCatalogue(), correlationId: " " });
+
+    expect(outcome).toEqual({ kind: "invalid-command", detail: "correlationId must not be blank" });
+  });
 });
 
 describe("req-010 select-next-coverage: no live entries records nothing", () => {

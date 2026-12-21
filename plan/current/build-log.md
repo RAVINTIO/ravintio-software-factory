@@ -113,3 +113,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: REQ-010 implementer (code, haiku, low, 2026-12-21T09:42:07Z)
 - Deviation: the agent typed the stored rationale as the domain SelectionRationale and cast one contract read through unknown (2026-12-21T09:42:07Z) (2026-12-21T09:42:07Z)
 - In progress: REQ-010 refactor (2026-12-21T09:42:07Z) (2026-12-21T09:42:07Z)
+- Done: REQ-010 refactor (code, haiku, low, 2026-12-21T09:43:49Z)
+- Improve: REQ-010: cycle 1: detail text test added, coverage.ts mutation 95 to 100 (2026-12-21T09:43:49Z) (2026-12-21T09:43:49Z)
+- Tests run: REQ-010: three REQ-010 test files, 744 passed, application mutation 87.00 (2026-12-21T09:43:49Z) (2026-12-21T09:43:49Z)
