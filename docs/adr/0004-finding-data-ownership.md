@@ -1,7 +1,7 @@
 ---
 title: "ADR 0004: The application component owns finding state and events"
 summary: "Finding state and transition events belong to the application component through its FindingStore port."
-status: "proposed"
+status: "accepted"
 component: "application"
 version: "0.1.0"
 ---

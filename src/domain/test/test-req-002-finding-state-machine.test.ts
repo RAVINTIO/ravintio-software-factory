@@ -21,7 +21,7 @@ import {
 type Rule = readonly [from: FindingState | null, to: FindingState, role: Role];
 type ListedRule = readonly [from: FindingState, to: FindingState, role: Role];
 
-// Independent copy of the table in plan/current/design.md. The test does not read the implementation's table.
+// Independent copy of the table in plan/_archive/0000001-walking-skeleton-2026-12-21/design.md. The test does not read the implementation's table.
 const LISTED: readonly Rule[] = [
   [null, "Candidate", "discovery"],
   ["Candidate", "Triaging", "triage"],

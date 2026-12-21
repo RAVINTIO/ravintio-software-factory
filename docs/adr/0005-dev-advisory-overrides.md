@@ -1,7 +1,7 @@
 ---
 title: "ADR 0005: Override qs and minimatch under StrykerJS"
 summary: "pnpm overrides lift two dev-only transitive packages of StrykerJS past six moderate advisories."
-status: "proposed"
+status: "accepted"
 component: "workspace"
 version: "0.1.0"
 ---

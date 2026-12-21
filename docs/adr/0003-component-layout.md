@@ -1,7 +1,7 @@
 ---
 title: "ADR 0003: Brief packages live as components under src"
 summary: "Each package from brief section 8 becomes a component folder under src with its own manifest."
-status: "proposed"
+status: "accepted"
 component: "workspace"
 version: "0.1.0"
 ---

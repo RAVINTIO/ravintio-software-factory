@@ -1,7 +1,7 @@
 ---
 title: "ADR 0002: TypeScript 7 on Node 26 with pnpm, Vitest, and StrykerJS"
 summary: "The workspace runs strict TypeScript 7 on Node 26 LTS through type stripping, with pnpm 12, Vitest 5, and StrykerJS 10."
-status: "proposed"
+status: "accepted"
 component: "workspace"
 version: "0.1.0"
 ---
