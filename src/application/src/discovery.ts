@@ -1,6 +1,7 @@
-import { VIEWPORT_SIZES, redactUrl } from "@ravintio/domain";
+import { VIEWPORT_SIZES, extractSignals, redactUrl } from "@ravintio/domain";
 import type { Catalogue } from "@ravintio/domain";
 import { selectNextCoverage } from "./coverage.ts";
+import { recordCandidate } from "./record-candidate.ts";
 import { recordObservation } from "./observations.ts";
 import type { CoverageSelection, Dependencies, Observation, RawJourney } from "./ports.ts";
 
@@ -14,10 +15,18 @@ export type RunDiscoveryCommand = {
   readonly catalogue: Catalogue;
   readonly correlationId: string;
   readonly timeoutMs?: number;
+  readonly actorId?: string;
 };
 
+const DEFAULT_ACTOR_ID = "discovery-worker";
+
 export type RunDiscoveryOutcome =
-  | { readonly kind: "observed"; readonly selection: CoverageSelection; readonly observation: Observation }
+  | {
+      readonly kind: "observed";
+      readonly selection: CoverageSelection;
+      readonly observation: Observation;
+      readonly candidates: readonly string[];
+    }
   | { readonly kind: "none"; readonly reason: "no-live-entries" }
   | { readonly kind: "invalid-command"; readonly detail: string };
 
@@ -47,7 +56,49 @@ export async function runDiscovery(deps: Dependencies, command: RunDiscoveryComm
   await recordBlockedRequests(deps, raw, selection, command.correlationId);
   const recorded = await recordObservation(deps, { selection, raw, correlationId: command.correlationId });
   if (recorded.kind === "invalid-command") return recorded;
-  return { kind: "observed", selection, observation: recorded.observation };
+  const candidates = await recordSignals(deps, recorded.observation, command);
+  return { kind: "observed", selection, observation: recorded.observation, candidates };
+}
+
+// Each signal of the stored observation becomes one Candidate finding, in signal order.
+// A signal whose Candidate is not committed is skipped and its id is left out.
+async function recordSignals(
+  deps: Dependencies,
+  observation: Observation,
+  command: RunDiscoveryCommand,
+): Promise<string[]> {
+  const actorId = command.actorId ?? DEFAULT_ACTOR_ID;
+  const { signals } = extractSignals({
+    outcome: observation.outcome,
+    evidence: observation.evidence,
+    startUrl: observation.startUrl,
+  });
+  const findingIds: string[] = [];
+  for (const [index, signal] of signals.entries()) {
+    const outcome = await recordCandidate(deps, {
+      idempotencyKey: `candidate:${observation.id}:${index}`,
+      actorId,
+      role: "discovery",
+      correlationId: command.correlationId,
+      reason: `${signal.category} signal from observation ${observation.id}`,
+      evidenceRefs: [`observation:${observation.id}`],
+    });
+    if (outcome.kind !== "committed") continue;
+    const findingId = outcome.finding.id;
+    await deps.signals.record({
+      findingId,
+      observationId: observation.id,
+      entryId: observation.entryId,
+      viewport: observation.viewport,
+      browser: observation.browser,
+      category: signal.category,
+      message: signal.message,
+      url: signal.url,
+      recordedAt: deps.clock.now(),
+    });
+    findingIds.push(findingId);
+  }
+  return findingIds;
 }
 
 function isValidTimeout(timeoutMs: number): boolean {

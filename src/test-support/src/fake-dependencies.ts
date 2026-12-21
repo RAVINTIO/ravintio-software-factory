@@ -3,6 +3,7 @@ import { FakeJourneyRunner } from "./fake-journey-runner.ts";
 import { FixedClock } from "./fixed-clock.ts";
 import { InMemoryCoverageSelectionStore } from "./in-memory-coverage-selection-store.ts";
 import { InMemoryEvidenceStore } from "./in-memory-evidence-store.ts";
+import { InMemoryFindingSignalStore } from "./in-memory-finding-signal-store.ts";
 import { InMemoryFindingStore } from "./in-memory-finding-store.ts";
 import { InMemoryLeaseStore } from "./in-memory-lease-store.ts";
 import { InMemoryObservationStore } from "./in-memory-observation-store.ts";
@@ -20,6 +21,7 @@ export function fakeDependencies(): Dependencies & {
   evidence: InMemoryEvidenceStore;
   observations: InMemoryObservationStore;
   journeys: FakeJourneyRunner;
+  signals: InMemoryFindingSignalStore;
 } {
   return {
     store: new InMemoryFindingStore(),
@@ -31,5 +33,6 @@ export function fakeDependencies(): Dependencies & {
     evidence: new InMemoryEvidenceStore(),
     observations: new InMemoryObservationStore(),
     journeys: new FakeJourneyRunner(),
+    signals: new InMemoryFindingSignalStore(),
   };
 }

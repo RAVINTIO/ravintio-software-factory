@@ -14,6 +14,7 @@ import type {
   RejectionReason,
   Role,
   SelectionRationale,
+  SignalCategory,
   TransitionEvent,
   Viewport,
 } from "@ravintio/domain";
@@ -141,6 +142,7 @@ export type Dependencies = {
   readonly evidence: EvidenceStore;
   readonly observations: ObservationStore;
   readonly journeys: JourneyRunner;
+  readonly signals: FindingSignalStore;
 };
 
 export type RecordCandidateCommand = {
@@ -214,6 +216,25 @@ export type ObservationStore = {
   get(id: string): Promise<Observation | undefined>;
   // Newest startedAt first, ties by id descending, at most limit.
   recent(limit: number): Promise<readonly Observation[]>;
+};
+
+// req-016: one signal per Candidate finding, with the observation it came from.
+export type FindingSignal = {
+  readonly findingId: string;
+  readonly observationId: string;
+  readonly entryId: string;
+  readonly viewport: Viewport;
+  readonly browser: Browser;
+  readonly category: SignalCategory;
+  readonly message: string;
+  readonly url: string;
+  readonly recordedAt: string;
+};
+
+export type FindingSignalStore = {
+  // Rejects when a signal for the same findingId is already stored.
+  record(signal: FindingSignal): Promise<void>;
+  get(findingId: string): Promise<FindingSignal | undefined>;
 };
 
 export type RawJourney = RawEvidence & {

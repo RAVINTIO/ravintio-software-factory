@@ -9,6 +9,8 @@ export type {
   Dependencies,
   EvidencePutResult,
   EvidenceStore,
+  FindingSignal,
+  FindingSignalStore,
   Observation,
   ObservationEnvironment,
   ObservationStore,
