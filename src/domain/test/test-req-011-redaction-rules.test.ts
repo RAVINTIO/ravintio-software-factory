@@ -230,6 +230,17 @@ describe("req-011-redaction-rules", () => {
       }
     });
 
+    it("redacts a long run of address characters in linear time", () => {
+      const text = "x".repeat(60_000);
+      const started = performance.now();
+      expect(redactText(text)).toEqual({ value: text, redactions: 0 });
+      expect(performance.now() - started).toBeLessThan(200);
+    });
+
+    it("finds an email that follows a long run of other characters", () => {
+      expect(redactText(`${"x ".repeat(1000)}ana@example.com`).value.endsWith("[REDACTED:email]")).toBe(true);
+    });
+
     it("replaces an email address with the email marker", () => {
       const result = redactText("contact ana.b+tag@example.com today");
 

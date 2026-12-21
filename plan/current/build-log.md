@@ -143,3 +143,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Docs edit pass: 23 docs, 2 cycles, 9 fixes, prose-check exit 0 (2026-12-21T12:30:22Z)
 - Rework: REQ-023 (implementer): verification found a ghp_ token in the PR body, so redactText now removes provider keys (2026-12-21T12:30:22Z)
 - Rework: REQ-025 (implementer): repository listed domain as a dependency but imports none of it (2026-12-21T12:30:22Z)
+- Rework: REQ-023 (implementer): the clean clone timed out on a quadratic email pattern, so the pattern now anchors with a lookbehind (2026-12-21T12:31:49Z)
