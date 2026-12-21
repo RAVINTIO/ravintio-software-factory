@@ -66,6 +66,19 @@ export class PlaywrightJourneyRunner implements JourneyRunner {
             await route.continue();
           }
         });
+        // context.route does not see WebSockets. Check each one against the same host rule.
+        await context.routeWebSocket(
+          () => true,
+          (socket) => {
+            const url = socket.url();
+            if (!isHostAllowed(request.entry, toHttpsForm(url))) {
+              blockedRequests.push({ method: "GET", url });
+              void socket.close({ code: 1008, reason: "blocked host" });
+              return;
+            }
+            socket.connectToServer();
+          },
+        );
         const page = await context.newPage();
         page.on("console", (msg) => consoleMessages.push({ level: msg.type(), text: msg.text() }));
         page.on("pageerror", (error) => pageErrors.push(error.message));
@@ -94,8 +107,13 @@ export class PlaywrightJourneyRunner implements JourneyRunner {
         }
         if (crashed) outcome = "page-crashed";
         if (outcome === "completed") {
-          const png = await page.screenshot({ fullPage: true, type: "png", timeout: request.timeoutMs });
-          screenshot = new Uint8Array(png);
+          try {
+            const png = await page.screenshot({ fullPage: true, type: "png", timeout: request.timeoutMs });
+            screenshot = new Uint8Array(png);
+          } catch {
+            // A page that cannot render a screenshot still yields its other evidence.
+            screenshot = null;
+          }
         }
       } finally {
         await context.close();
@@ -117,4 +135,9 @@ export class PlaywrightJourneyRunner implements JourneyRunner {
       environment: { browserName: "chromium", browserVersion, viewport, locale },
     };
   }
+}
+
+// The host rule accepts only https URLs, so a wss URL takes the https form for the check.
+function toHttpsForm(url: string): string {
+  return url.startsWith("wss://") ? `https://${url.slice("wss://".length)}` : url;
 }

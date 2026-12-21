@@ -90,6 +90,25 @@ describe("req-013 playwright-journey-runner: AC-2 foreign hosts never load", () 
   });
 });
 
+describe("req-013 playwright-journey-runner: improvement: foreign WebSockets", () => {
+  it("req-013 lists a WebSocket to a foreign host as blocked", async () => {
+    const socketUrl = "wss://cdn.other.example/socket";
+    const html = `<!doctype html><html><body><script>
+      const ws = new WebSocket("${socketUrl}");
+      ws.onopen = () => console.log("socket opened");
+    </script></body></html>`;
+    const journey = await new PlaywrightJourneyRunner({
+      executablePath: process.env["CHROMIUM_EXECUTABLE_PATH"] || undefined,
+      launchArgs: ["--host-resolver-rules=MAP * ~NOTFOUND"],
+      fulfil: (url) => (url === FIXTURE_URL ? { status: 200, contentType: "text/html", body: html } : undefined),
+    }).run(request());
+
+    expect(journey.outcome).toBe("completed");
+    expect(journey.blockedRequests).toContainEqual({ method: "GET", url: socketUrl });
+    expect(journey.console.some((c) => c.text.includes("socket opened"))).toBe(false);
+  });
+});
+
 describe("req-013 playwright-journey-runner: failed runs", () => {
   it("req-013 an unreachable start URL ends with navigation-failed and no screenshot", async () => {
     const journey = await runner().run(request({ startUrl: `https://${HOST}/unserved` }));
