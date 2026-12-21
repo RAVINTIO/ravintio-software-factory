@@ -131,3 +131,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Improve: REQ-004: cycle 1: events shared one time stamp: added an event order test: suite pass (2026-12-21T08:38:25Z) (2026-12-21T08:38:25Z)
 - Improve: REQ-004: cycle 2: no change worth making (2026-12-21T08:38:25Z) (2026-12-21T08:38:25Z)
 - Tests run: REQ-004: test-req-004-demo-walk.test.ts, application mutation 94.17 (2026-12-21T08:38:25Z) (2026-12-21T08:38:25Z)
+- Done: REQ-004 refactor (code, primary, low, 2026-12-21T08:38:30Z)
