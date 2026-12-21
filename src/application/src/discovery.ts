@@ -10,6 +10,7 @@ const MIN_TIMEOUT_MS = 1_000;
 const MAX_TIMEOUT_MS = 120_000;
 const UNSUPPORTED_BROWSER_LOCALE = "en-GB";
 const TIMEOUT_RANGE_DETAIL = `timeoutMs must be an integer from ${MIN_TIMEOUT_MS} to ${MAX_TIMEOUT_MS}`;
+const DEFAULT_ACTOR_ID = "discovery-worker";
 
 export type RunDiscoveryCommand = {
   readonly catalogue: Catalogue;
@@ -17,8 +18,6 @@ export type RunDiscoveryCommand = {
   readonly timeoutMs?: number;
   readonly actorId?: string;
 };
-
-const DEFAULT_ACTOR_ID = "discovery-worker";
 
 export type RunDiscoveryOutcome =
   | {
@@ -56,7 +55,10 @@ export async function runDiscovery(deps: Dependencies, command: RunDiscoveryComm
   await recordBlockedRequests(deps, raw, selection, command.correlationId);
   const recorded = await recordObservation(deps, { selection, raw, correlationId: command.correlationId });
   if (recorded.kind === "invalid-command") return recorded;
-  const candidates = await recordSignals(deps, recorded.observation, command);
+  const candidates = await recordSignals(deps, recorded.observation, {
+    correlationId: command.correlationId,
+    actorId: command.actorId ?? DEFAULT_ACTOR_ID,
+  });
   return { kind: "observed", selection, observation: recorded.observation, candidates };
 }
 
@@ -65,9 +67,9 @@ export async function runDiscovery(deps: Dependencies, command: RunDiscoveryComm
 async function recordSignals(
   deps: Dependencies,
   observation: Observation,
-  command: RunDiscoveryCommand,
+  attribution: { readonly correlationId: string; readonly actorId: string },
 ): Promise<string[]> {
-  const actorId = command.actorId ?? DEFAULT_ACTOR_ID;
+  const { correlationId, actorId } = attribution;
   const { signals } = extractSignals({
     outcome: observation.outcome,
     evidence: observation.evidence,
@@ -79,7 +81,7 @@ async function recordSignals(
       idempotencyKey: `candidate:${observation.id}:${index}`,
       actorId,
       role: "discovery",
-      correlationId: command.correlationId,
+      correlationId,
       reason: `${signal.category} signal from observation ${observation.id}`,
       evidenceRefs: [`observation:${observation.id}`],
     });
