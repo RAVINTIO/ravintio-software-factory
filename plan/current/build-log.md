@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-21T09:18:59Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-21T09:21:16Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `137` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -49,3 +49,21 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (cross-session continuity): past selections live in PostgreSQL, so a restarted worker keeps the rotation [source: agent] (2026-12-21T09:19:56Z) (2026-12-21T09:19:56Z)
 - Scope Lock complete. All four scenario paths captured. (2026-12-21T09:19:56Z) (2026-12-21T09:19:56Z)
 - Baseline: clean clone of 27acb95 ran pnpm check with PostgreSQL. 581 passed, 0 failed (2026-12-21T09:20:00Z) (2026-12-21T09:20:00Z)
+- Design confirmed: agent (2026-12-21T09:21:16Z)
+- Run speed: standard (2026-12-21T09:21:16Z) (2026-12-21T09:21:16Z)
+- Complete: P0 (2026-12-21T09:21:16Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-21T09:21:16Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-north-star,ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
