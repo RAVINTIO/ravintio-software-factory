@@ -1,0 +1,13 @@
+{
+  "name": "@ravintio/model-gateway",
+  "version": "0.6.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.23.0",
+    "@ravintio/application": "workspace:*"
+  }
+}

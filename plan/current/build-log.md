@@ -98,3 +98,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-019: src/domain/test/test-req-019-request-guard.test.ts, 24 passed (2026-12-21T11:35:39Z)
 - RED: REQ-020 (2026-12-21T11:37:02Z)
 - Done: REQ-020 test-writer (code, sonnet, low, 2026-12-21T11:37:02Z)
+- Improve: REQ-018: cycle 1: domain mutation 95.17, model-output.ts 88.93 with 23 survivors (2026-12-21T11:37:40Z)
