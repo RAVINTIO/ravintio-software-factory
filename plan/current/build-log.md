@@ -51,3 +51,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (first-run path): the repository has no fix branch for the finding, so the fixer creates it [source: agent] (2026-12-21T11:57:20Z)
 - Scope Lock (cross-session continuity): a retry after a crash finds the branch and the open pull request, and opens no second one [source: agent] (2026-12-21T11:57:20Z)
 - Scope Lock complete. All four scenario paths captured (2026-12-21T11:57:20Z)
+- Scope Lock (error path): a failed reproduction, a refusal, a policy breach, or a failed proof blocks the finding with a reason [source: agent] (2026-12-21T11:57:25Z)
+- Scope Lock complete. All four scenario paths captured (2026-12-21T11:57:25Z)
