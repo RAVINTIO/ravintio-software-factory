@@ -5,6 +5,7 @@
 - PostgreSQL 16.15 from the Ubuntu packages, started as the `postgres` user on `127.0.0.1:5433` with trust auth and no password.
 - A clean clone of `HEAD` through `clean-clone-test.mjs`, running `pnpm install --frozen-lockfile && pnpm audit && pnpm check` with `DATABASE_URL` and `REQUIRE_DATABASE=1`.
 - A scratch script in `src/adapters/` that migrated a `p3verify` schema twice, then drove the application use cases on the PostgreSQL stores. The agent read the rows back with `psql`.
+- A Node call to `decideLease` with a blank holder and three invalid ttl values.
 - `vitest run src/adapters` with `REQUIRE_DATABASE=1` and no `DATABASE_URL`.
 
 The agent dropped the `p3verify` schema and deleted the script after the run.
@@ -15,7 +16,7 @@ The agent dropped the `p3verify` schema and deleted the script after the run.
 |-----------|--------|---------|----------|
 | REQ-005 AC-1 free and expired leases go to the requester | Script call through `acquireLease` | verified | Holder B gets `acquired` 61 seconds after A took a 60-second lease |
 | REQ-005 AC-2 a live lease stays with its holder | Script call | verified | Holder B gets `held` while A's lease is live |
-| REQ-005 AC-3 invalid requests fail with a named reason | Test run only | unverified (docs only) | The script sent no invalid request. Tests at `src/domain/test/test-req-005-lease-policy.test.ts:159` cover it |
+| REQ-005 AC-3 invalid requests fail with a named reason | Node call to `decideLease` | verified | A blank holder gives `missing-holder`. A ttl of 0, 3601, or 1.5 gives `invalid-ttl` |
 | REQ-006 AC-1 acquire and renew | Script call | verified | A gets `acquired`. The lease row holds A's token |
 | REQ-006 AC-2 another holder waits until expiry | Script call | verified | B gets `held`, then `acquired` after the expiry |
 | REQ-006 AC-3 release needs the token | Script call and `psql` | verified | A wrong token gives `not-holder`. The right token gives `released`, and `work_leases` holds 0 rows |
