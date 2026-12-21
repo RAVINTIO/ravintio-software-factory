@@ -135,3 +135,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U5 (docs, 2026-12-21T08:38:49Z)
 - GREEN: U5 (docs, 2026-12-21T08:40:38Z)
 - Done: U5 (docs, primary, low, 2026-12-21T08:40:38Z)
+- Deviation: baselineCommand in product.yml is now pnpm check, because P2 added a suite. (2026-12-21T08:40:44Z)
