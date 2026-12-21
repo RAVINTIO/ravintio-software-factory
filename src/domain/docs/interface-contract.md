@@ -63,3 +63,21 @@ A granted lease is frozen.
 3. A query or fragment value whose name holds a secret word becomes `[REDACTED]`.
 4. Text loses bearer values, JWTs, and emails. The URL rule applies to each URL in the text.
 5. Each removal adds 1 to `redactions`. No function changes its input.
+
+## Signal rules
+
+1. `extractSignals` reads the outcome first, then page errors, failed requests, and console errors. It keeps at most 20 signals and counts the rest in `dropped`.
+2. A status from 500 to 599 is `server-error`, 400 to 499 is `client-error`, and 0 is `request-failure`.
+3. A console error that starts with `Failed to load resource:` gives no signal.
+4. `normaliseRoute` keeps the lower-case path without a trailing slash. It replaces digit, UUID, and hex segments with `:n`, `:uuid`, and `:hex`. A URL that does not parse gives `:invalid`.
+5. `normaliseMessage` replaces URLs, UUIDs, hex runs, quoted strings, and numbers. It lower-cases the text, collapses spaces, and cuts it at 200 characters. `normaliseSignal` applies it to page errors and console errors only.
+6. `dedupBasis` returns `dedup/v1|{entryId}|{category}|{route}|{message}`.
+
+## Triage policy v1
+
+1. A missing entry gives `reject` with `unknown-entry`. An empty page or console message gives `reject` with `empty-message`.
+2. A page crash is critical. A navigation failure, page error, or server error is high. Every other category is medium.
+3. A critical or high signal with 2 or more sightings gives `promote` with `severity-threshold-met`.
+4. A medium signal with 3 or more sightings on medium or high traffic gives `promote` with `repeat-threshold-met`.
+5. Every other signal gives `defer` with `below-threshold`.
+6. Confidence is low for 1 sighting, medium for 2, and high for 3 or more. Each verdict carries `triage-policy/v1`.

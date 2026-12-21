@@ -10,5 +10,7 @@
 | `test/test-req-011-redaction-rules.test.ts` | Each header, URL, fragment, and text rule, counts, and unchanged input |
 | `test/test-req-012-evidence-bounds.test.ts` | Each limit at and past its edge, drop counts, and frozen output |
 | `test/test-req-013-viewport-sizes.test.ts` | The size of each viewport |
+| `test/test-req-014-signals-and-keys.test.ts` | Each signal category, order and cap, route and message rules, and the key basis |
+| `test/test-req-015-triage-policy.test.ts` | Each severity, confidence step, reject reason, promote threshold, and the policy version |
 
 Mutation score: 95.38 (break threshold 90). The surviving mutants in `catalogue.ts` and `selection.ts` change nothing a caller can observe.

@@ -16,6 +16,8 @@ responsibilities:
   - "Decide work leases"
   - "Parse the coverage catalogue, check hosts, and score coverage combinations"
   - "Redact secrets from evidence and cut evidence to its limits"
+  - "Extract and normalise signals and build the dedup basis"
+  - "Classify signals and decide triage by a versioned policy"
 
 exceptions:
   - "No storage, file, network, browser, model, or clock access"
