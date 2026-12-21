@@ -70,3 +70,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Deviation: the demo walk yields five events, one create and four transitions. The brief said six, so the brief now says five. (2026-12-21T08:20:38Z)
+- Version: typescript 7.1.2 latest at registry.npmjs.org (2026-12-21T08:22:55Z) (2026-12-21T08:22:55Z)
+- Version: vitest 5.1.2 latest at registry.npmjs.org (2026-12-21T08:22:55Z) (2026-12-21T08:22:55Z)
+- Version: @vitest/coverage-v8 5.1.2 latest at registry.npmjs.org (2026-12-21T08:22:56Z) (2026-12-21T08:22:56Z)
+- Version: @stryker-mutator/core 10.2.0 latest at registry.npmjs.org (2026-12-21T08:22:56Z) (2026-12-21T08:22:56Z)
+- Version: @stryker-mutator/vitest-runner 10.2.0 latest at registry.npmjs.org (2026-12-21T08:22:56Z) (2026-12-21T08:22:56Z)
+- Version: @types/node 26.6.12 latest at registry.npmjs.org (2026-12-21T08:22:57Z) (2026-12-21T08:22:57Z)
+- Version: pnpm 12.30.1 latest at registry.npmjs.org (2026-12-21T08:22:57Z) (2026-12-21T08:22:57Z)
