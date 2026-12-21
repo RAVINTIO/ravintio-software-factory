@@ -115,3 +115,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: REQ-013 implementer (code, sonnet, low, 2026-12-21T10:21:16Z)
 - In progress: REQ-013 refactor (2026-12-21T10:21:16Z)
 - Improve: REQ-013: cycle 1: the runner blocks foreign WebSockets and keeps evidence when a screenshot fails (2026-12-21T10:22:09Z)
+- RED: U4 (docs, 2026-12-21T10:22:32Z)
+- GREEN: U4 (docs, 2026-12-21T10:24:02Z)
+- Done: U4 (docs, inline, none, 2026-12-21T10:24:02Z)
