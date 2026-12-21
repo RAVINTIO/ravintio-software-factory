@@ -107,3 +107,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: REQ-006 refactor (code, haiku, low, 2026-12-21T09:03:44Z)
 - Improve: REQ-006: cycle 1: no change worth making, leases.ts mutation 100 (2026-12-21T09:03:44Z) (2026-12-21T09:03:44Z)
 - Tests run: REQ-006: test-req-006-lease-use-cases.test.ts, 55 passed, mutation 95.57 (2026-12-21T09:03:44Z) (2026-12-21T09:03:44Z)
+- In progress: REQ-007 test-writer (2026-12-21T09:04:18Z) (2026-12-21T09:04:18Z)
