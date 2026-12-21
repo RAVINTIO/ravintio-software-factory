@@ -9,6 +9,9 @@ Import from `@ravintio/domain`.
 | `TRANSITIONS` | constant | Frozen list of 11 `TransitionRule` rows |
 | `createCandidate(request)` | function | Returns `accepted` with a finding at version 1 and event sequence 1, or `rejected` |
 | `decideTransition(finding, request)` | function | Returns `accepted` with version plus 1, or `rejected`. Never changes its input |
+| `MAX_LEASE_SECONDS` | constant | 3600, the longest lease a request may ask for |
+| `decideLease(existing, request)` | function | Returns `granted`, `held`, or `rejected`. See the lease rules below |
+| `isLeaseLive(lease, now)` | function | True while `expiresAt` is later than `now` |
 
 ## Rejection order
 
@@ -24,3 +27,13 @@ Import from `@ravintio/domain`.
 ## Events
 
 Each event holds `findingId`, `sequence`, `actorId`, `role`, `occurredAt`, `correlationId`, `fromState`, `toState`, `reason`, `policyDecision`, and `evidenceRefs`. It holds `model` only when the request carries one. The event, its evidence list, its model, and the returned finding are frozen.
+
+## Lease rules
+
+1. A blank holder gives `rejected` with `missing-holder`.
+2. A ttl that is not an integer from 1 to 3600 gives `rejected` with `invalid-ttl`.
+3. A live lease of another holder gives `held` with that holder and its expiry.
+4. A live lease of the same holder renews. It keeps its token and `acquiredAt`.
+5. With no lease, or an expired one, the requester gets a new lease with the request token.
+
+A granted lease is frozen.

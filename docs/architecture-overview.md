@@ -4,7 +4,7 @@
 
 ## System Summary
 
-The north star is a system that discovers, triages, and prepares fixes for customer-visible web defects. The system holds the workflow core: a finding state machine, the use cases that apply it, and deterministic fakes. A demo walks one finding from Candidate to PrOpen.
+The north star is a system that discovers, triages, and prepares fixes for customer-visible web defects. The system holds the workflow core: a finding state machine, the use cases that apply it, and deterministic fakes. A demo walks one finding from Candidate to PrOpen. PostgreSQL adapters keep findings, events, and work leases durable.
 
 ## Components
 
@@ -12,7 +12,8 @@ The north star is a system that discovers, triages, and prepares fixes for custo
 |-----------|------|---------|--------|
 | domain | library | Decides finding transitions by state and role and builds frozen events | active |
 | application | library | Applies domain decisions through ports with concurrency and idempotency checks | active |
-| test-support | library | Deterministic fakes for every application port | active |
+| test-support | library | Deterministic fakes for every application port, and contract suites for the two store ports | active |
+| adapters | library | PostgreSQL stores for findings and work leases, and schema migrations | active |
 
 ## Communication Patterns
 
@@ -20,15 +21,18 @@ The north star is a system that discovers, triages, and prepares fixes for custo
 flowchart LR
     W[worker or demo] -->|use case call| A[application]
     A -->|decideTransition, createCandidate| D[domain]
-    A -->|FindingStore, Clock, IdGenerator, SecurityEventSink| P[port adapters]
+    A -->|decideLease| D
+    A -->|FindingStore, LeaseStore, Clock, IdGenerator, SecurityEventSink| P[port adapters]
     T[test-support] -.implements.-> P
+    G[adapters] -.implements.-> P
+    G -->|SQL| DB[(PostgreSQL)]
 ```
 
 ## Data Ownership
 
 | Data Store | Owner | Consumers |
 |------------|-------|-----------|
-| Findings, transition events, idempotency records | application | none |
+| Findings, transition events, idempotency records, work leases | application | adapters stores them through the ports |
 
 ## External Dependencies
 
@@ -36,6 +40,8 @@ flowchart LR
 |-----------|------|----------------------|
 | Node.js 26 | runtime | all |
 | TypeScript 7, Vitest 5, StrykerJS 10 | npm, dev only | all |
+| `pg` 8 | npm, runtime | adapters |
+| PostgreSQL 19 | database, CI service | adapters |
 
 ## Key Architectural Decisions
 
@@ -43,3 +49,6 @@ flowchart LR
 - [ADR-0002](adr/0002-typescript-node-toolchain.md): TypeScript 7 runs on Node 26 through type stripping, with pnpm, Vitest, and StrykerJS.
 - [ADR-0003](adr/0003-component-layout.md): brief packages live as components under `src/`.
 - [ADR-0004](adr/0004-finding-data-ownership.md): the application component owns finding state and events.
+- [ADR-0006](adr/0006-postgres-with-pg-and-sql-migrations.md): PostgreSQL through `pg` with plain SQL migrations.
+- [ADR-0007](adr/0007-adapters-component.md): a separate adapters component holds the PostgreSQL code.
+- [ADR-0008](adr/0008-work-lease-model.md): a work lease with a token and an expiry guards each finding.

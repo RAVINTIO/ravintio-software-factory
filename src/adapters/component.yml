@@ -1,0 +1,84 @@
+# RAVINTIO Component Manifest
+id: "adapters"
+name: "Adapters"
+feature: "0000002-durable-workflow-store"
+version: "0.2.0"
+status: "active"
+type: "component-pack"
+domain: "defect-workflow"
+summary: "Implements application ports against PostgreSQL."
+systemContext: "Workers pass a pg.Pool to these adapters and hand them to application use cases. They call PostgreSQL and nothing else."
+
+responsibilities:
+  - "Store findings, events, and idempotency records in PostgreSQL through FindingStore"
+  - "Store work leases in PostgreSQL through LeaseStore"
+  - "Apply schema migrations under an advisory lock"
+
+exceptions:
+  - "No workflow, lease, or deduplication rules"
+  - "Owns no data. The application component owns it (ADR-0004)"
+
+stack:
+  language: "typescript"
+  runtime: "node"
+  framework: "none"
+  frontend: "none"
+  styling: "none"
+  componentLibrary: "none"
+  database: "postgresql"
+  orm: "none"
+  testing: "vitest"
+  iac: "none"
+  cloud: "none"
+  compute: "none"
+  ci: "github-actions"
+
+contract:
+  apiSpec: ""
+  inputs: []
+  outputs: []
+  consumedBy: []
+  consumes: []
+  breakingChangePolicy: "requires-adr"
+
+data:
+  ownsData: false
+  dataContract: "src/application/docs/data-contract.md"
+  tables: []
+  schemaVersion: "0.2.0"
+  migrationPath: "src/application/docs/migrations/"
+
+scope:
+  inScope:
+    - "PostgreSQL adapters for FindingStore and LeaseStore"
+  outOfScope:
+    - "Queues, object storage, and HTTP"
+  deferred:
+    - "Connection pool tuning, roadmap row 8"
+
+risk:
+  level: "low"
+  items: []
+
+quality:
+  testCoverage:
+    unit: 0
+    integration: 0
+    e2e: 0
+  techDebt:
+    - "ESLint waits for typescript-eslint support of TypeScript 7, roadmap row 9"
+  quirks: []
+
+pipeline:
+  templateVersion: "1.0.0"
+  featureMode: "greenfield"
+  domainKnowledgePath: "plan/current"
+
+metadata:
+  createdAt: "2026-12-21T08:56:00Z"
+  updatedAt: "2026-12-21T09:10:08Z"
+  createdBy: "agent"
+  lastModifiedBy: "agent"
+  skill: "ravintio-implement"
+  tool: "claude-code"
+  model: "primary tier"

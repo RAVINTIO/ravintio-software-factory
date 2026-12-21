@@ -6,6 +6,7 @@ This repository builds a controlled system that discovers customer-visible web d
 
 - Node.js 26 LTS
 - pnpm 12
+- PostgreSQL 16 or later for the adapter tests. Set `DATABASE_URL` to a database the tests may write to. Without it, the adapter tests skip
 
 ## Commands
 
@@ -23,6 +24,7 @@ Each brief package is a component under `src/` (ADR-0003).
 |------------|-----------|
 | `packages/domain` | `src/domain/` |
 | `packages/application` | `src/application/` |
+| `packages/adapters` | `src/adapters/` |
 | `packages/test-support` | `src/test-support/` |
 
 Later roadmap rows add the other brief packages and apps. See `docs/component-registry.md` for the current list and `docs/architecture-overview.md` for how they fit together.
