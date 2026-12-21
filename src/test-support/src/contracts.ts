@@ -1,10 +1,14 @@
+import { createHash } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type {
   CommitInput,
   CoverageSelection,
   CoverageSelectionStore,
+  EvidenceStore,
   FindingStore,
   LeaseStore,
+  Observation,
+  ObservationStore,
   Outcome,
 } from "@ravintio/application";
 import type { SelectionRationale } from "@ravintio/domain";
@@ -360,6 +364,170 @@ export function coverageSelectionStoreContract(
       returned[0]!.rationale.skippedForReview.push("mutated");
 
       expect(await current.store.latest()).toEqual([selection]);
+    });
+  });
+}
+
+const sha256Hex = (bytes: Uint8Array): string => createHash("sha256").update(bytes).digest("hex");
+
+// req-012: every EvidenceStore must hold content-addressed bytes and refuse malformed digests.
+export function evidenceStoreContract(name: string, makeStore: () => Promise<Made<EvidenceStore>>): void {
+  describe(`req-012 ${name} evidence store contract`, () => {
+    let current: Made<EvidenceStore>;
+
+    beforeEach(async () => {
+      current = await makeStore();
+    });
+
+    afterEach(async () => {
+      await current.close?.();
+    });
+
+    it("req-012 put returns the lowercase hex SHA-256 digest and the byte count", async () => {
+      const bytes = Uint8Array.from([1, 2, 3, 4, 5]);
+
+      const result = await current.store.put(bytes, "image/png");
+
+      expect(result).toEqual({ sha256: sha256Hex(bytes), bytes: 5 });
+      expect(result.sha256).toMatch(/^[0-9a-f]{64}$/);
+    });
+
+    it("req-012 the same bytes put twice give the same digest, and get returns equal bytes", async () => {
+      const bytes = Uint8Array.from([9, 8, 7, 6]);
+      const first = await current.store.put(bytes, "image/png");
+
+      const second = await current.store.put(Uint8Array.from(bytes), "image/png");
+
+      expect(second.sha256).toBe(first.sha256);
+      const stored = await current.store.get(first.sha256);
+      expect(stored).toBeDefined();
+      expect(Array.from(stored ?? [])).toEqual(Array.from(bytes));
+    });
+
+    it("req-012 get of an absent valid digest gives undefined", async () => {
+      const absent = sha256Hex(Uint8Array.from([42]));
+
+      await expect(current.store.get(absent)).resolves.toBeUndefined();
+    });
+
+    const malformedDigests: Array<[string, string]> = [
+      ["a path traversal", "../etc/passwd"],
+      ["an uppercase digest", sha256Hex(Uint8Array.from([1])).toUpperCase()],
+      ["a 63-character digest", sha256Hex(Uint8Array.from([1])).slice(0, 63)],
+    ];
+
+    it.each(malformedDigests)("req-012 get rejects %s with invalid-digest", async (_label, digest) => {
+      await expect(current.store.get(digest)).rejects.toThrow("invalid-digest");
+    });
+
+    it("req-012 mutating the input array after put does not change the stored bytes", async () => {
+      const bytes = Uint8Array.from([1, 2, 3]);
+      const { sha256 } = await current.store.put(bytes, "image/png");
+
+      bytes[0] = 255;
+
+      const stored = await current.store.get(sha256);
+      expect(Array.from(stored ?? [])).toEqual([1, 2, 3]);
+    });
+  });
+}
+
+const OBSERVATION_FIRST = "2027-02-01T10:00:00.000Z";
+const OBSERVATION_SECOND = "2027-02-01T11:00:00.000Z";
+const OBSERVATION_BEFORE = "2027-01-31T09:00:00.000Z";
+
+function observationFor(id: string, startedAt: string, correlationId = "corr-1"): Observation {
+  return {
+    id,
+    selectionId: `sel-${id}`,
+    entryId: "checkout-guest",
+    viewport: "desktop",
+    browser: "chromium",
+    catalogueVersion: 1,
+    startUrl: "https://shop.example.com/checkout",
+    outcome: "completed",
+    startedAt,
+    finishedAt: new Date(Date.parse(startedAt) + 4321).toISOString(),
+    environment: {
+      browserName: "chromium",
+      browserVersion: "126.0.6478.61",
+      viewport: { width: 1440, height: 900 },
+      locale: "en-US",
+    },
+    evidence: {
+      console: [{ level: "error", text: "Failed to load resource", truncated: false }],
+      pageErrors: [{ message: "TypeError: cart is undefined", truncated: true }],
+      failedRequests: [{ method: "GET", url: "https://shop.example.com/cart", status: 500, truncated: false }],
+      blockedRequests: [{ method: "GET", url: "https://ads.example.net/pixel", truncated: false }],
+    },
+    artefacts: [{ kind: "screenshot", sha256: "a".repeat(64), bytes: 10, mediaType: "image/png" }],
+    redactions: 2,
+    dropped: { console: 1, pageErrors: 0, failedRequests: 0, blockedRequests: 0, screenshots: 0 },
+    correlationId,
+  };
+}
+
+// req-012: every ObservationStore must round-trip observations and list the newest first.
+export function observationStoreContract(name: string, makeStore: () => Promise<Made<ObservationStore>>): void {
+  describe(`req-012 ${name} observation store contract`, () => {
+    let current: Made<ObservationStore>;
+
+    beforeEach(async () => {
+      current = await makeStore();
+    });
+
+    afterEach(async () => {
+      await current.close?.();
+    });
+
+    it("req-012 record then get returns a deep-equal observation", async () => {
+      const observation = observationFor("obs-1", OBSERVATION_FIRST);
+
+      await current.store.record(observation);
+
+      await expect(current.store.get("obs-1")).resolves.toEqual(observation);
+    });
+
+    it("req-012 an observation with empty evidence lists and no artefacts round-trips", async () => {
+      const bare: Observation = {
+        ...observationFor("obs-bare", OBSERVATION_FIRST),
+        evidence: { console: [], pageErrors: [], failedRequests: [], blockedRequests: [] },
+        artefacts: [],
+        redactions: 0,
+        dropped: { console: 50, pageErrors: 3, failedRequests: 0, blockedRequests: 0, screenshots: 1 },
+      };
+
+      await current.store.record(bare);
+
+      await expect(current.store.get("obs-bare")).resolves.toEqual(bare);
+    });
+
+    it("req-012 get of an unknown id gives undefined", async () => {
+      await expect(current.store.get("obs-missing")).resolves.toBeUndefined();
+    });
+
+    it("req-012 recording a duplicate id rejects", async () => {
+      await current.store.record(observationFor("obs-1", OBSERVATION_FIRST));
+
+      await expect(current.store.record(observationFor("obs-1", OBSERVATION_SECOND))).rejects.toThrow();
+    });
+
+    it("req-012 recent lists newest startedAt first, ties by id descending, and respects the limit", async () => {
+      await current.store.record(observationFor("obs-d", OBSERVATION_BEFORE));
+      await current.store.record(observationFor("obs-b", OBSERVATION_SECOND));
+      await current.store.record(observationFor("obs-a", OBSERVATION_FIRST));
+      await current.store.record(observationFor("obs-c", OBSERVATION_SECOND));
+
+      const all = await current.store.recent(10);
+      expect(all.map((observation) => observation.id)).toEqual(["obs-c", "obs-b", "obs-a", "obs-d"]);
+      const two = await current.store.recent(2);
+      expect(two.map((observation) => observation.id)).toEqual(["obs-c", "obs-b"]);
+    });
+
+    it("req-012 recent(0) gives an empty list", async () => {
+      await current.store.record(observationFor("obs-1", OBSERVATION_FIRST));
+
+      await expect(current.store.recent(0)).resolves.toEqual([]);
     });
   });
 }
