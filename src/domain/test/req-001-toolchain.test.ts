@@ -38,5 +38,7 @@ describe("req-001-workspace-and-ci: toolchain guard", () => {
     expect(workflow).toContain("pnpm install --frozen-lockfile");
     expect(workflow).toContain("pnpm check");
     expect(workflow).toMatch(/node-version: "?26/);
+    expect(workflow).toMatch(/image: postgres:19@sha256:[0-9a-f]{64}/);
+    expect(workflow).toContain("REQUIRE_DATABASE: \"1\"");
   });
 });
