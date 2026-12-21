@@ -177,3 +177,49 @@ describe("req-013 run-discovery: rejected commands", () => {
     expect(deps.journeys.requests).toHaveLength(0);
   });
 });
+
+describe("req-013 run-discovery: rejected inputs and evidence", () => {
+  it("req-013 names the timeout range in the invalid-command detail", async () => {
+    const deps = fakeDependencies();
+    const outcome = await runDiscovery(deps, { catalogue: exampleCatalogue(), correlationId: "corr-1", timeoutMs: 999 });
+    expect(outcome).toEqual({ kind: "invalid-command", detail: "timeoutMs must be an integer from 1000 to 120000" });
+  });
+
+  it("req-013 an entry with no allowed host gives invalid-command and runs nothing", async () => {
+    const deps = fakeDependencies();
+    const base = exampleCatalogue();
+    const catalogue = { ...base, entries: base.entries.map((entry) => ({ ...entry, allowedHosts: [] })) };
+    const outcome = await runDiscovery(deps, { catalogue, correlationId: "corr-1" });
+    expect(outcome.kind).toBe("invalid-command");
+    if (outcome.kind !== "invalid-command") throw new Error("expected invalid-command");
+    expect(outcome.detail).toMatch(/^catalogue entry \S+ has no allowed host$/);
+    expect(deps.journeys.requests).toHaveLength(0);
+    await expect(deps.observations.recent(10)).resolves.toEqual([]);
+  });
+
+  it("req-013 a run whose finishedAt is before startedAt gives invalid-command and stores no observation", async () => {
+    const deps = {
+      ...fakeDependencies(),
+      journeys: new FakeJourneyRunner((request) => ({
+        ...quietJourney(request),
+        startedAt: "2027-01-01T00:00:01.000Z",
+        finishedAt: "2027-01-01T00:00:00.000Z",
+      })),
+    };
+    const outcome = await runDiscovery(deps, { catalogue: exampleCatalogue(), correlationId: "corr-1" });
+    expect(outcome).toEqual({ kind: "invalid-command", detail: "finishedAt must not be before startedAt" });
+    await expect(deps.observations.recent(10)).resolves.toEqual([]);
+  });
+
+  it("req-013 an unsupported browser keeps no console, page error, failed request or blocked request evidence", async () => {
+    const deps = fakeDependencies();
+    const outcome = await runDiscovery(deps, { catalogue: firefoxOnlyCatalogue(), correlationId: "corr-1" });
+    if (outcome.kind !== "observed") throw new Error("expected observed");
+    expect(outcome.observation.evidence).toEqual({
+      console: [],
+      pageErrors: [],
+      failedRequests: [],
+      blockedRequests: [],
+    });
+  });
+});
