@@ -45,6 +45,8 @@
 | Header named `authorization`, `proxy-authorization`, `cookie`, `set-cookie`, `x-api-key`, `x-auth-token`, or `x-csrf-token` | any case | `[REDACTED]` |
 | URL user name or password | always | removed |
 | URL query value whose name holds `token`, `key`, `secret`, `password`, `session`, `auth`, `code`, or `signature` | any case | `[REDACTED]` |
+| URL fragment pair whose name holds one of the same words | any case | `[REDACTED]` |
+| URL path JWT, bearer value, or email | always | the text rules below |
 | Text `Bearer {value}` | any case | `Bearer [REDACTED]` |
 | Text JWT, three base64url parts that start with `eyJ` | always | `[REDACTED:jwt]` |
 | Text email address | always | `[REDACTED:email]` |

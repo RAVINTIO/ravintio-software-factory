@@ -94,3 +94,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Improve: REQ-011: cycle 1: the URL rule now redacts fragment pairs and path tokens (2026-12-21T10:09:10Z)
 - Improve: REQ-011: cycle 2: no change worth making (2026-12-21T10:09:10Z)
 - Tests run: REQ-011: test-req-011-redaction-rules.test.ts, domain project 663 passed, domain mutation 95.15 (2026-12-21T10:09:10Z)
+- Deviation: REQ-011 also redacts URL fragment pairs and path tokens. The design redaction table now lists both (2026-12-21T10:09:16Z)
