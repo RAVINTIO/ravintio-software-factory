@@ -97,3 +97,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Rework: REQ-034 (U1): the AC-1 prune case needed a second old checkpoint, because retention keeps a replayed one (2026-12-25T11:56:37Z)
 - Done: REQ-034 (code, sonnet, low, 2026-12-25T11:56:37Z)
 - Tests run: REQ-035: domain req-035, 40 passed. operator-directory.ts mutation score 98.88, one equivalent survivor (2026-12-25T11:56:37Z)
+- Deviation: U2 and U3 run in parallel. U3 needs no adapters index change, so the two units share no file (2026-12-25T11:56:59Z)
