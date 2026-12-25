@@ -86,3 +86,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: REQ-039 (2026-12-25T12:26:46Z)

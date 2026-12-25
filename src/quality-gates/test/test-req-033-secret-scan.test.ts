@@ -129,10 +129,10 @@ describe("req-033-secret-scan: check and CI", () => {
     const ci = read(".github/workflows/ci.yml");
 
     expect(ci).toContain("fetch-depth: 0");
-    expect(ci).toContain("go install github.com/zricethezav/gitleaks/v8@v8.30.1");
+    expect(ci).toContain('GITLEAKS_VERSION: "8.30.1"');
     expect(ci).toContain("GITHUB_PATH");
     expect(ci).toContain('REQUIRE_GITLEAKS: "1"');
-    expect(ci.indexOf("gitleaks/v8@v8.30.1")).toBeLessThan(
+    expect(ci.indexOf("gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz")).toBeLessThan(
       ci.indexOf("pnpm install"),
     );
   });
