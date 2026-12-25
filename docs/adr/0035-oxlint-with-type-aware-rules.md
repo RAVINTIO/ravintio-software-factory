@@ -1,7 +1,7 @@
 ---
 title: "ADR 0035: oxlint with type-aware rules runs in the check"
 summary: "pnpm check runs oxlint with oxlint-tsgolint over src, because typescript-eslint declares no TypeScript 7 support."
-status: "proposed"
+status: "accepted"
 component: "quality-gates"
 version: "0.12.0"
 ---

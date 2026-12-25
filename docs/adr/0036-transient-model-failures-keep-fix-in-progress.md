@@ -1,7 +1,7 @@
 ---
 title: "ADR 0036: A transient model failure keeps a fix in progress"
 summary: "fixFinding returns model-unavailable for a timeout, rate limit, provider error, or network error, and the finding stays InProgress."
-status: "proposed"
+status: "accepted"
 component: "application"
 version: "0.12.0"
 ---

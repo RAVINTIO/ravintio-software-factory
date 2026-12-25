@@ -1,7 +1,7 @@
 ---
 title: "ADR 0037: Shared fault and hostile-input fixtures test each worker"
 summary: "test-support exports faultyDependencies and HOSTILE_INPUTS, and one resilience suite and one security suite cover the discovery, triage, and fix workers."
-status: "proposed"
+status: "accepted"
 component: "test-support"
 version: "0.12.0"
 ---

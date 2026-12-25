@@ -1,7 +1,7 @@
 ---
 title: "ADR 0038: Triage resumes its own interrupted claim"
 summary: "triageFinding runs again on a Triaging finding that holds its own claim outcome and no decision, so a crash after the claim loses no work."
-status: "proposed"
+status: "accepted"
 component: "application"
 version: "0.12.0"
 ---

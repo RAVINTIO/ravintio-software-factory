@@ -2,7 +2,7 @@
 id: "quality-gates"
 name: "Quality gates"
 feature: "0000009-hardening-and-runbooks"
-version: "0.11.0"
+version: "0.12.0"
 status: "active"
 type: "component-pack"
 domain: "repository-quality"
