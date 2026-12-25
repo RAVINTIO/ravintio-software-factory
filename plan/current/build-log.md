@@ -109,3 +109,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: REQ-032 (code, sonnet, low, 2026-12-25T11:25:15Z)
 - Improve: REQ-030: cycle 1: redaction.ts mutation score 97.85. The two survivors need no change (2026-12-25T11:25:15Z)
 - In progress: U5 living docs and an application mutation run on workers.ts and telemetry.ts. U5 writes docs only, so no file overlaps (2026-12-25T11:25:35Z)
+- Improve: REQ-031 and REQ-032: cycle 1: workers.ts mutation score 96.41, telemetry.ts 100, application run 97.08. No change worth making (2026-12-25T11:27:02Z)
+- Done: REQ-031 refactor (code, primary, low, 2026-12-25T11:27:03Z)
+- RED: U5 (2026-12-25T11:27:03Z)

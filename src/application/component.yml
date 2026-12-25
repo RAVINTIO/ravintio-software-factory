@@ -25,6 +25,9 @@ responsibilities:
   - "Run one fix from a Ready finding to an open pull request"
   - "Control workers, gate and checkpoint each step, and replay a checkpoint through the WorkerStore port"
   - "Emit spans and metrics with allowlisted attributes through the Telemetry port"
+  - "Refuse a step whose command holds a credential"
+  - "Prune old finished and failed checkpoints for a human"
+  - "Redact a blocked request URL and define the SecurityEventStore port"
 
 exceptions:
   - "No direct storage, network, or browser access. Only the two command scripts read files or write output"
@@ -56,7 +59,7 @@ contract:
 data:
   ownsData: true
   dataContract: "src/application/docs/data-contract.md"
-  tables: ["findings", "transition_events", "idempotency_records", "work_leases", "coverage_selections", "worker_controls", "worker_control_events", "worker_checkpoints"]
+  tables: ["findings", "transition_events", "idempotency_records", "work_leases", "coverage_selections", "worker_controls", "worker_control_events", "worker_checkpoints", "security_events"]
   schemaVersion: "0.8.0"
   migrationPath: "src/application/docs/migrations/"
 
@@ -89,7 +92,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-12-21T08:22:14Z"
-  updatedAt: "2026-12-25T10:53:38Z"
+  updatedAt: "2026-12-25T11:26:18Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-implement"

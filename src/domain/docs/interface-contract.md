@@ -18,6 +18,7 @@ Import from `@ravintio/domain`.
 | `MAX_STALENESS_HOURS` | constant | 168, the cap on staleness |
 | `VIEWPORT_SIZES` | constant | Frozen pixel size of each viewport |
 | `redactText(text)`, `redactUrl(url)`, `redactHeaders(headers)` | function | Return `{ value, redactions }`. See the redaction rules below |
+| `hasCredential(text)` | function | True when the text holds a credential. See the credential rule below |
 | `boundEvidence(raw, limits)` | function | Cuts lists and texts to the limits and drops an oversized screenshot. The result lists what it dropped |
 | `DEFAULT_EVIDENCE_LIMITS` | constant | 50 items per list, 2,048 characters per text, 2,000,000 screenshot bytes |
 | `JOURNEY_OUTCOMES` | constant | `completed`, `timeout`, `navigation-failed`, `page-crashed`, and `unsupported-browser` |
@@ -63,6 +64,17 @@ A granted lease is frozen.
 3. A query or fragment value whose name holds a secret word becomes `[REDACTED]`.
 4. Text loses bearer values, JWTs, known provider keys, and emails. A provider key is a GitHub, Anthropic, OpenAI, AWS, or Slack token format. The URL rule applies to each URL in the text.
 5. Each removal adds 1 to `redactions`. No function changes its input.
+
+## Credential rule
+
+`hasCredential(text)` is pure and returns true when the text holds any of these:
+
+- A JWT, a bearer value, or a provider key, by the redaction patterns.
+- An `http` or `https` URL with a user name or a password.
+- Such a URL with a secret word in a query parameter name.
+- A route with such a name in its query. The route starts the text or follows a double quote.
+
+It returns false for an email address and for text with none of these.
 
 ## Signal rules
 

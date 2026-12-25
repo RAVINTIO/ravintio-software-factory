@@ -7,3 +7,5 @@ The database suites run when the environment holds `DATABASE_URL`. Each run crea
 This component has no mutation run (ADR-0007). The contract suites and race tests check its behaviour.
 
 `test/test-req-027-worker-store-postgres.test.ts` runs the worker store contract on PostgreSQL.
+
+`test/test-req-032-security-event-store-postgres.test.ts` runs the security event store contract and checks migration 0008. The worker store contract also covers checkpoint pruning.

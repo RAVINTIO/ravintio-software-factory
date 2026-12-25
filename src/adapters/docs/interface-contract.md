@@ -13,6 +13,7 @@ Import from `@ravintio/adapters`. Each PostgreSQL export takes a `pg.Pool`.
 | `PostgresTriageStore` | Implements `TriageStore` from `@ravintio/application` |
 | `PostgresModelCallStore` | Implements `ModelCallStore` from `@ravintio/application` |
 | `PostgresWorkerStore` | Implements `WorkerStore` from `@ravintio/application` |
+| `PostgresSecurityEventStore` | Implements `SecurityEventStore` from `@ravintio/application` |
 | `FileEvidenceStore(rootDir)` | Implements `EvidenceStore` with one file per digest in `rootDir` |
 
 The contract suites in `@ravintio/test-support` define the port behaviour. Both the fakes and these adapters pass them.

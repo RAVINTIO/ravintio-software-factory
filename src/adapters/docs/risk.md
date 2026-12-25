@@ -7,3 +7,4 @@
 | A crafted digest reads a file outside the evidence folder | `get` accepts only 64 lowercase hex characters before it joins a path |
 | Two workers migrate at once | `migrate` takes a transaction advisory lock first |
 | Two registers of one key count sightings out of order | `register` takes a transaction advisory lock on the key. A test runs 10 registers at once and sees one primary |
+| Pruning deletes a checkpoint that a replay names | One statement computes the kept chain and deletes the rest. The worker store contract checks chains |

@@ -16,6 +16,7 @@ responsibilities:
   - "Decide work leases"
   - "Parse the coverage catalogue, check hosts, and score coverage combinations"
   - "Redact secrets from evidence and cut evidence to its limits"
+  - "Detect a credential in text"
   - "Extract and normalise signals and build the dedup basis"
   - "Classify signals and decide triage by a versioned policy"
   - "Check model output against a prompt contract and guard each model request"
@@ -84,7 +85,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-12-21T08:22:14Z"
-  updatedAt: "2026-12-25T10:53:38Z"
+  updatedAt: "2026-12-25T11:26:18Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-implement"

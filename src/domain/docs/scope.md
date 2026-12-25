@@ -3,7 +3,7 @@
 - In:
   - States, roles, the transition table, request checks, and frozen events.
   - The lease rule, the catalogue parser, and the selection rule.
-  - Redaction and evidence bounds.
+  - Redaction, credential detection, and evidence bounds.
   - Signal extraction, the dedup basis, and the triage policy.
   - The model output contract, the model request guard, and the cost estimate.
   - The worker control rule.

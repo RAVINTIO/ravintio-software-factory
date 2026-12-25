@@ -1,13 +1,13 @@
 ---
 title: "Data Contract: Application"
-summary: "Defines the shape of the findings, events, idempotency records, leases, coverage selections, and worker records that application owns."
+summary: "Defines the shape of the findings, events, idempotency records, leases, coverage selections, worker records, and security events that application owns."
 status: "active"
 version: "0.8.0"
 ---
 # Data Contract - Application
 
 **Component:** application
-**Feature:** 0000008-operations-and-observability
+**Feature:** 0000009-hardening-and-runbooks
 **Owner:** application
 **Schema Version:** 0.8.0
 
@@ -178,6 +178,16 @@ Each artefact lives under its SHA-256 digest in the evidence store. The digest i
 | status | string | no | none | started, finished, or failed |
 | outcomeKind, errorType | string | yes | null | the outcome kind, or the error class name |
 
+### security_events
+
+| Column | Type | Nullable | Default | Constraints |
+|--------|------|----------|---------|------------|
+| seq | integer | no | next in sequence | PK, gives record order. PostgreSQL only |
+| kind | string | no | none | one of the five security event kinds |
+| occurredAt | ISO-8601 string | no | none | indexed |
+| correlationId | string | no | none | none |
+| event | JSON | no | none | the whole event |
+
 **Relationships:**
 - one to many from findings to transition_events via findingId
 - one to zero or one from findings to work_leases via findingId
@@ -194,6 +204,9 @@ Each artefact lives under its SHA-256 digest in the evidence store. The digest i
 - A model call record keeps a digest of the sent text, never the text.
 - A control write succeeds only when the stored version equals the version the writer read. The state and its event commit together.
 - Control events are append-only. A checkpoint changes once, when its step ends.
+- The gate stores no checkpoint for a command in which it detects a credential.
+- Pruning removes only `finished` and `failed` checkpoints that finished before the cutoff. It keeps each one that a kept checkpoint names in `replayOf`.
+- Security events are append-only. Application redacts a `blocked-request` URL before storage.
 - A lease write succeeds only when the stored token equals the token the writer read, or no lease row exists.
 
 ## Migration History
@@ -208,3 +221,4 @@ Each artefact lives under its SHA-256 digest in the evidence store. The digest i
 | M-006 | 0.5.0 | Dedup keys, sightings, and triage decisions (`src/adapters/migrations/0005-triage.sql`) | applied | no |
 | M-007 | 0.6.0 | Model calls (`src/adapters/migrations/0006-model-calls.sql`) | applied | no |
 | M-008 | 0.8.0 | Worker controls, control events, and checkpoints (`src/adapters/migrations/0007-workers.sql`) | applied | no |
+| M-009 | 0.9.0 | Security events (`src/adapters/migrations/0008-security-events.sql`) | applied | no |
