@@ -1,6 +1,6 @@
 ---
 title: "ADR 0031: Deny model calls once spend in a window reaches a limit"
-summary: "ModelGatewayConfig requires a spend limit over a window of hours. callModel sums the stored cost estimates and records a denied call at the limit, before any provider request."
+summary: "ModelGatewayConfig requires a spend limit over a window of hours. At the limit, callModel records a denied call before any provider request."
 status: "proposed"
 component: "application"
 version: "0.10.0"
@@ -14,12 +14,12 @@ version: "0.10.0"
 
 ## Context
 
-ADR-0019 has the gateway store one `ModelCall` for each call, with an estimated cost. Brief 5 asks for cost controls, and brief 13 asks for alerts on cost thresholds. Nothing stops a call today when spend climbs.
+ADR-0020 has the gateway store one `ModelCall` for each call, with an estimated cost. Brief section 14 puts cost controls in delivery stage 5. Section 13 asks for alerts on cost thresholds. Nothing stops a call today when spend climbs.
 
 ## Decision
 
 - `ModelGatewayConfig` requires `spendLimit: { limitUsd, windowHours }`. A limit above 0 and at most 100000, and a window of 1 to 744 whole hours, are valid.
-- After the prompt guard, `callModel` sums `ModelCallStore.spentSince(now minus the window)`. `decideSpend` denies at or above the limit.
+- After the prompt guard, `callModel` reads the window's spend from `ModelCallStore.spentSince(now minus the window)`. The store sums the cost estimates. `decideSpend` denies at or above the limit.
 - A denied call stores a `ModelCall` with outcome `denied` and reason `spend limit reached`. It never reaches the provider. The `model_calls` check constraint stays as it is.
 - A spend denial is not a security event. It counts on `ravintio.model.spend_denials`.
 - One window covers all model calls.
