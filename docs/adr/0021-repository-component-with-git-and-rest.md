@@ -1,7 +1,7 @@
 ---
 title: "ADR 0021: A repository component reaches git through its command line and the host through REST"
 summary: "GitFixWorkspaceFactory runs git with argument lists in a temporary clone. GitHubPullRequestHost calls two REST endpoints through the built-in fetch."
-status: "proposed"
+status: "accepted"
 component: "repository"
 version: "0.7.0"
 ---

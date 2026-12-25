@@ -1,7 +1,7 @@
 ---
 title: "ADR 0023: One fix branch and one pull request per finding, checked before any new work"
 summary: "The branch name derives from the finding id. A run asks the host for an open pull request on that branch first, and records it rather than opening another."
-status: "proposed"
+status: "accepted"
 component: "application"
 version: "0.7.0"
 ---

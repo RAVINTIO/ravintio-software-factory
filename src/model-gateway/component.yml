@@ -2,7 +2,7 @@
 id: "model-gateway"
 name: "Model gateway"
 feature: "0000006-model-gateway"
-version: "0.6.0"
+version: "0.7.0"
 status: "active"
 type: "component-pack"
 domain: "defect-workflow"
