@@ -29,8 +29,8 @@ const KEY_PATTERN =
   /\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{22,}|sk-(?:ant-)?[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|xox[abprs]-[A-Za-z0-9-]{10,})/g;
 const EMAIL_PATTERN = /(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
 
-// A route with a query, at the start of the text or after a double quote, as inside JSON. Captures the query.
-const ROUTE_QUERY_PATTERN = /(?<=^|")\/[^\s"'<>?#]*(\?[^\s"'<>#]*)/g;
+// A route with a query, at the start of the text, after white space, or after a double quote. Captures the query.
+const ROUTE_QUERY_PATTERN = /(?<=^|[\s"])\/[^\s"'<>?#]*(\?[^\s"'<>#]*)/g;
 
 const HTTP_PROTOCOLS: ReadonlySet<string> = new Set(["http:", "https:"]);
 
@@ -143,8 +143,23 @@ export function redactText(input: string): Redacted<string> {
     urlRedactions += result.redactions;
     return result.value;
   });
-  const rest = redactSecretTokens(withUrlsRedacted);
-  return { value: rest.value, redactions: urlRedactions + rest.redactions };
+  const routes = redactRouteQueries(withUrlsRedacted);
+  const rest = redactSecretTokens(routes.value);
+  return { value: rest.value, redactions: urlRedactions + routes.redactions + rest.redactions };
+}
+
+// Replaces the value of each secret query pair in a route that has no scheme or host.
+function redactRouteQueries(input: string): Redacted<string> {
+  let redactions = 0;
+  const value = input.replace(ROUTE_QUERY_PATTERN, (match: string, search: string) => {
+    const pairs = splitQueryPairs(search).map((pair) => {
+      const result = redactQueryPair(pair);
+      if (result.redacted) redactions += 1;
+      return result.pair;
+    });
+    return `${match.slice(0, match.length - search.length)}?${pairs.join("&")}`;
+  });
+  return { value, redactions };
 }
 
 function hasSecretQueryName(search: string): boolean {

@@ -24,6 +24,8 @@ As a security reviewer, I rely on hostile-input tests for each worker, so an inj
 
 The object and each list are frozen. The test-support index exports it.
 
+One credential is a route with a secret query after a space. `redactText` redacts its value, and `hasCredential` flags it. Before this run, both missed a route that follows white space.
+
 `src/application/test/test-req-043-worker-security.test.ts` covers each worker:
 
 - Discovery: each injection text in page content lands only as data in the observation, and each credential in a console message or URL lands redacted.
