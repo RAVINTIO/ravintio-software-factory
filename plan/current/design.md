@@ -75,7 +75,7 @@
 1. A blank field gives `invalid-command`.
 2. A role other than human gives `denied` and records a `denied-worker-control` security event.
 3. `decideWorkerControl` on the stored state gives `refused` with its reason, or the next state.
-4. The store writes the next state and one audit event together, guarded by the state it read. A lost race gives `conflict`.
+4. The store writes the next state and one audit event together, guarded by the version it read. A lost race gives `conflict`.
 
 ### Telemetry
 
@@ -88,7 +88,7 @@
 
 ### Ports
 
-- `WorkerStore`: `getControl(workerId)`, `applyControl(event, expectedState)`, `controlEvents(workerId)`, `startCheckpoint(record)`, `finishCheckpoint(id, result)`, `getCheckpoint(id)`, and `checkpoints(workerId, limit)`.
+- `WorkerStore`: `getControl(workerId)`, `applyControl(event, expectedVersion)`, `controlEvents(workerId)`, `startCheckpoint(record)`, `finishCheckpoint(id, result)`, `getCheckpoint(id)`, and `checkpoints(workerId, limit)`.
 - `Telemetry`: as above.
 
 ## Component Paths

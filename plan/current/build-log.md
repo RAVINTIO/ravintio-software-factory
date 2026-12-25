@@ -72,3 +72,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Deviation: design guards applyControl by the stored version, not the state, so a pause, resume, and pause race cannot pass. ADR-0024 records it (2026-12-25T10:39:28Z)
