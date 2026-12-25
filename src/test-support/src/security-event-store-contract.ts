@@ -21,7 +21,7 @@ const EVENTS: readonly SecurityEvent[] = [
     findingId: "finding-1",
     requestedState: "Resolved",
     correlationId: "corr-2",
-    reason: "role-not-allowed",
+    reason: "role-not-authorised",
   },
   {
     kind: "blocked-request",

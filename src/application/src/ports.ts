@@ -48,6 +48,10 @@ export type Outcome =
   | { readonly kind: "not-found"; readonly findingId: string }
   | { readonly kind: "invalid-command"; readonly detail: string };
 
+export const SECURITY_EVENT_KINDS = [
+  "denied-worker-control", "denied-transition", "blocked-request", "denied-model-call", "denied-checkpoint-prune",
+] as const;
+
 export type SecurityEvent =
   | {
       readonly kind: "denied-worker-control";
@@ -122,6 +126,11 @@ export type IdGenerator = {
 
 export type SecurityEventSink = {
   record(event: SecurityEvent): Promise<void>;
+};
+
+export type SecurityEventStore = SecurityEventSink & {
+  // Newest first by insertion order, at most limit.
+  recent(limit: number): Promise<readonly SecurityEvent[]>;
 };
 
 export type LeasePutResult = { readonly kind: "ok" } | { readonly kind: "conflict" };

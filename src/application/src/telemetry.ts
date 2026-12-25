@@ -1,3 +1,4 @@
+import { redactUrl } from "@ravintio/domain";
 import type { Dependencies, JourneyRequest, RawJourney, SecurityEvent, TelemetryAttributes, TelemetryValue } from "./ports.ts";
 
 export const SPAN_NAMES = Object.freeze([
@@ -49,7 +50,8 @@ export function telemetryAttributes(input: Readonly<Record<string, unknown>>): T
 }
 
 export async function recordSecurityEvent(deps: Dependencies, event: SecurityEvent): Promise<void> {
-  await deps.security.record(event);
+  const safe = event.kind === "blocked-request" ? { ...event, url: redactUrl(event.url).value } : event;
+  await deps.security.record(safe);
   deps.telemetry.count("ravintio.security.events", 1, telemetryAttributes({ "security.kind": event.kind }));
 }
 
