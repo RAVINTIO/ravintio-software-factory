@@ -68,3 +68,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Baseline: clean clone of ce58bd4 ran 1493 tests, 0 failed, 1 skipped guard. Mutation: domain 96.59, application 94.85. Baseline failures: none (2026-12-25T11:50:09Z)
