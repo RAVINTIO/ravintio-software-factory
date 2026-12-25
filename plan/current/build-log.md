@@ -60,11 +60,29 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-25T13:40:43Z` |
+| End | `2026-12-25T13:43:20Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `157` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Dependencies: none new. util-linux 2.39.3 on this host provides unshare, setpriv, and prlimit (2026-12-25T13:43:20Z)
+- Consistency check: clean (2026-12-25T13:43:20Z)
+- Complete: P1 (2026-12-25T13:43:20Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-25T13:43:20Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
 | Model tier | primary |
-| Skills loaded | ravintio-plan |
+| Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
