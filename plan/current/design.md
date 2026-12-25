@@ -44,7 +44,12 @@
   - `fileSizeBytes`: 104,857,600.
   - `openFiles`: 1,024.
   - `addressSpaceBytes`: no default.
-- `sandboxCommand(command, args, context)` is pure. It returns the argument list `setpriv` (for a root worker), then `unshare --user --map-current-user --net --pid --fork --kill-child --ipc --uts`, then `prlimit` with the limits, then the check.
+- `sandboxCommand(command, args, context)` is pure. It returns an argument list in this order:
+  1. `setpriv`, for a root worker.
+  2. `unshare --user --map-root-user --mount --mount-proc --net --pid --fork --kill-child --ipc --uts`.
+  3. A `sh` step that covers `.git` with an empty tmpfs.
+  4. `setpriv` with no capabilities.
+  5. `prlimit` with the limits, then the check.
 - A root worker with no `runAs` throws `check sandbox refuses to run as root without runAs`.
 - `probeCheckSandbox(options)` runs `true` in a scratch folder and returns `{ kind: "ready" }` or `{ kind: "unavailable", reason }`.
 

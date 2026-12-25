@@ -18,7 +18,9 @@ The fix check runs test code from the target repository. Brief section 10 asks f
 
 ## Decision
 
-- `runCheck` wraps the check in `unshare --user --map-current-user --net --pid --fork --kill-child --ipc --uts`.
+- `runCheck` wraps the check in `unshare --user --map-root-user --mount --mount-proc --net --pid --fork --kill-child --ipc --uts`.
+- Inside the namespaces, an empty tmpfs with mode 000 covers `.git`. Then `setpriv --inh-caps=-all --bounding-set=-all --no-new-privs` drops every capability, so the check cannot read `.git`, write a hook, or unmount the cover.
+- `commitAndPush` writes each recorded file again before the commit, so a check cannot change what the branch holds.
 - `prlimit` inside it sets CPU seconds, processes, file size, and open files. An address space limit is an option with no default.
 - The network namespace has no interface up, so the check reaches no address.
 - The PID namespace ends every child when the timeout stops the check.
