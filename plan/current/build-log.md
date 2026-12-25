@@ -35,3 +35,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Baseline: clean clone of eebe4d2 started, output at the scratchpad baseline-9.log (2026-12-25T11:09:23Z)
+- Baseline: clean clone of eebe4d2 ran 1424 tests, 0 failed. Mutation: domain 96.62, application 95.09. Baseline failures: none (2026-12-25T11:15:22Z)
+- Adoption mode: standard-iterative (signal: plan/_archive/0000008-operations-and-observability-2026-12-25 exists). Version 0.9.0 (2026-12-25T11:15:22Z)
+- Backlog pickup: 0 entries (2026-12-25T11:15:23Z)
+- Roadmap: row 9 split into rows 9 to 11, then rows 12 and 13 added. Row 9 now holds 7 points (2026-12-25T11:15:23Z)
+- P0 exchange (problem): Q: what does this row deliver? / A: a secret scan, a checkpoint credential check, checkpoint retention, and durable security events (source: roadmap row 9) (2026-12-25T11:15:23Z)
+- P0 exchange (scanner): Q: which secret scanner? / A: gitleaks v8.30.1 with its default rules, installed through the Go module proxy (source: the human, memory) (2026-12-25T11:15:23Z)
+- P0 exchange (fixtures): Q: allowlist test fixtures by path? / A: no. A path allowlist would hide a real secret in a test. Fixtures use test- values (2026-12-25T11:15:23Z)
+- P0 exchange (credential check): Q: redact or refuse a step with a credential? / A: refuse. A redacted command would replay a different step (ADR-0024) (2026-12-25T11:15:23Z)
+- P0 exchange (retention): Q: what does retention remove? / A: finished and failed checkpoints older than a cutoff. Control events stay as the audit trail (2026-12-25T11:15:23Z)
+- P0 exchange (security events): Q: where do denied actions go? / A: a PostgreSQL table owned by application, with blocked request URLs redacted (2026-12-25T11:15:23Z)
+- P0 exchange (nfr): Q: measurable targets? / A: domain mutation 90, application mutation 80, and no credential in any stored checkpoint or security event (2026-12-25T11:15:23Z)
+- Scope Lock (happy path): pnpm check runs the secret scan. A clean step stores its checkpoint, and a denied action lands in PostgreSQL [source: agent] (2026-12-25T11:15:40Z)
+- Scope Lock (first-run path): an empty checkpoint table prunes zero rows [source: agent] (2026-12-25T11:15:40Z)
+- Scope Lock (cross-session continuity): security events and kept checkpoints survive a restart. Retention keeps a checkpoint that a newer replay names [source: agent] (2026-12-25T11:15:40Z)
+- Scope Lock (error path): a planted key fails the scan. A step with a credential gets invalid-command, and a non-human prune gets denied [source: agent] (2026-12-25T11:15:40Z)
+- Scope Lock complete. All four scenario paths captured (2026-12-25T11:15:40Z)
