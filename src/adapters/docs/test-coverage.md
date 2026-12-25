@@ -9,3 +9,7 @@ This component has no mutation run (ADR-0007). The contract suites and race test
 `test/test-req-027-worker-store-postgres.test.ts` runs the worker store contract on PostgreSQL.
 
 `test/test-req-032-security-event-store-postgres.test.ts` runs the security event store contract and checks migration 0008. The worker store contract also covers checkpoint pruning.
+
+`test/test-req-035-operator-directory-file.test.ts` loads valid, invalid, and missing directory files, and checks that the file stays unchanged.
+
+`test/test-req-036-model-call-spend-postgres.test.ts` runs the spend contract on PostgreSQL and checks migration 0009.

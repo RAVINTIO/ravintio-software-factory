@@ -160,3 +160,22 @@ It returns false for an email address and for text with none of these.
 | paused | refused `already-paused` | running | draining | revoked |
 | draining | refused `draining` | running | refused `already-draining` | revoked |
 | revoked | refused `revoked` | refused `revoked` | refused `revoked` | refused `revoked` |
+
+## Operator directory
+
+`parseOperatorDirectory(text)` returns `ok` with the ids in file order, or `invalid` with a list of problems. The text has the form `{ "version": 1, "operators": ["operator-1"] }`.
+
+1. Text that is not a JSON object gives one `bad-json` problem and nothing else.
+2. A `version` other than the number 1 gives `bad-version`.
+3. A missing, empty, or non-array `operators` gives `no-operators`.
+4. More than `MAX_OPERATORS` entries, 1000, gives `too-many`.
+5. An entry that does not match `OPERATOR_ID_PATTERN` gives `bad-id` with its index.
+6. A later use of an id gives `repeated-id` with its index.
+
+## Spend limit
+
+| Export | Contract |
+|--------|----------|
+| `SPEND_LIMIT_RANGES` | `limitUsd` above 0 and at most 100000. `windowHours` from 1 to 744 |
+| `checkSpendLimit(limit)` | Returns one line for each bad field, or none. `windowHours` must be a whole number |
+| `decideSpend(spentUsd, limit)` | Returns `over-limit` at or above `limitUsd`, or for a spend that is not finite. Otherwise `allowed` |

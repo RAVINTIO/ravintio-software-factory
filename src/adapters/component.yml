@@ -20,6 +20,8 @@ responsibilities:
   - "Store security events in PostgreSQL through SecurityEventStore"
   - "Store evidence files by SHA-256 digest through EvidenceStore"
   - "Apply schema migrations under an advisory lock"
+  - "Sum model call spend from a start time in PostgreSQL"
+  - "Load the operator directory from a JSON file that it only reads"
 
 exceptions:
   - "No workflow, lease, or deduplication rules"
@@ -83,7 +85,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-12-21T08:56:00Z"
-  updatedAt: "2026-12-25T11:26:18Z"
+  updatedAt: "2026-12-25T11:59:38Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-implement"

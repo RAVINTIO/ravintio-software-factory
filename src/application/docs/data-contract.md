@@ -137,7 +137,7 @@ Each artefact lives under its SHA-256 digest in the evidence store. The digest i
 | id | string | no | none | PK |
 | promptId, promptVersion, provider, modelId | string | no | none | not empty |
 | actorId, role, correlationId | string | no | none | not empty |
-| startedAt | ISO-8601 string | no | none | none |
+| startedAt | ISO-8601 string | no | none | indexed |
 | latencyMs, redactions, inputTokens, outputTokens | integer | no | none | at least 0 |
 | inputDigest | string | no | none | 64 hex characters, or empty for a call that never reached the provider |
 | estimatedCostUsd | decimal | no | none | 6 decimal places |
@@ -202,6 +202,8 @@ Each artefact lives under its SHA-256 digest in the evidence store. The digest i
 - Only the discovery role creates a Candidate, and only the triage role decides it.
 - An artefact digest equals the SHA-256 of its stored bytes.
 - A model call record keeps a digest of the sent text, never the text.
+- The spend in a window is the sum of `estimatedCostUsd` over calls that started in it.
+- The operator directory file is not application data. A human owns it, and no component writes it.
 - A control write succeeds only when the stored version equals the version the writer read. The state and its event commit together.
 - Control events are append-only. A checkpoint changes once, when its step ends.
 - The gate stores no checkpoint for a command in which it detects a credential.
@@ -222,3 +224,4 @@ Each artefact lives under its SHA-256 digest in the evidence store. The digest i
 | M-007 | 0.6.0 | Model calls (`src/adapters/migrations/0006-model-calls.sql`) | applied | no |
 | M-008 | 0.8.0 | Worker controls, control events, and checkpoints (`src/adapters/migrations/0007-workers.sql`) | applied | no |
 | M-009 | 0.9.0 | Security events (`src/adapters/migrations/0008-security-events.sql`) | applied | no |
+| M-010 | 0.10.0 | Index on model call start times (`src/adapters/migrations/0009-model-calls-started-at.sql`) | applied | no |

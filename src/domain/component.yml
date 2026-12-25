@@ -22,6 +22,7 @@ responsibilities:
   - "Check model output against a prompt contract and guard each model request"
   - "Check a proposed fix by the change policy, decide the regression proof, and render the pull request text"
   - "Decide worker control commands and whether a worker may start a step"
+  - "Parse the operator directory and decide the spend limit"
 
 exceptions:
   - "No storage, file, network, browser, model, or clock access"
@@ -85,7 +86,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-12-21T08:22:14Z"
-  updatedAt: "2026-12-25T11:26:18Z"
+  updatedAt: "2026-12-25T11:59:38Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-implement"

@@ -15,5 +15,7 @@
 | `test/test-req-030-step-credential-check.test.ts` | Refusal before any store call, the remote URL detail, and a clean step |
 | `test/test-req-031-checkpoint-retention.test.ts` | Pruning, kept control events, the span and counter, refusals, day limits, and check order |
 | `test/test-req-032-security-events.test.ts` | The redacted blocked-request URL and the list of event kinds |
+| `test/test-req-034-operator-directory-check.test.ts` | Listed and unlisted operators in the three human-only actions, the denial reasons, and check order |
+| `test/test-req-036-spend-limit.test.ts` | Spend under and at the limit, the denied record and counter, and invalid limits |
 
 Mutation score: 94.85 (break threshold 80). The survivors sit in demo fixture literals, `catalogue-check.ts`, equivalent guards in `discovery.ts`, unreachable guards in `triage.ts`, detail text in `model-call.ts`, and unreachable fallbacks in `fix-finding.ts`.

@@ -28,6 +28,8 @@ responsibilities:
   - "Refuse a step whose command holds a credential"
   - "Prune old finished and failed checkpoints for a human"
   - "Redact a blocked request URL and define the SecurityEventStore port"
+  - "Deny a human actor that the OperatorDirectory port does not list"
+  - "Deny a model call once spend in the window reaches the limit"
 
 exceptions:
   - "No direct storage, network, or browser access. Only the two command scripts read files or write output"
@@ -92,7 +94,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-12-21T08:22:14Z"
-  updatedAt: "2026-12-25T11:26:18Z"
+  updatedAt: "2026-12-25T11:59:38Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-implement"

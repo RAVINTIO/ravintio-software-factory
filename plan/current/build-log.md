@@ -114,3 +114,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: REQ-036 (2026-12-25T12:00:43Z)
 - Tests run: REQ-036: application project, all files pass after the spend-limited outcome (2026-12-25T12:00:43Z)
 - Done: REQ-036 (code, primary, low, 2026-12-25T12:00:43Z)
+- RED: U4 (2026-12-25T12:00:50Z)
