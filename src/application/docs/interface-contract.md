@@ -18,6 +18,7 @@ Import from `@ravintio/application`.
 | `runWorkerStep(deps, command)` | blank field, credential in a fix remote URL, credential in the step command, `mayStartStep`, started checkpoint, the step, finished checkpoint |
 | `replayCheckpoint(deps, command)` | blank field, human role, listed operator, known checkpoint, then `runWorkerStep` with the stored step |
 | `pruneCheckpoints(deps, command)` | blank field, days from 1 to 3650, human role, listed operator, `pruneCheckpoints` on the store |
+| `pruneSecurityEvents(deps, command)` | blank actor or correlation id, days from 90 to 3650, human role, listed operator, `pruneBefore` on the store |
 
 ## Outcomes
 
@@ -55,8 +56,8 @@ A seen key returns the stored outcome and writes nothing. The store keeps only c
 | `Telemetry` | `span(name, attributes, run)`, `count(name, value, attributes)`, and `record(name, value, attributes)` |
 | `Clock` | `now()` returns an ISO-8601 time |
 | `IdGenerator` | `next()` returns a new finding id or lease token |
-| `SecurityEventSink` | `record(event)` stores one `denied-transition`, `blocked-request`, `denied-model-call`, `denied-worker-control`, or `denied-checkpoint-prune` event. The worker control and prune events carry a `reason` from `DENIAL_REASONS`: `role` or `unregistered-operator` |
-| `SecurityEventStore` | A `SecurityEventSink` with `recent(limit)`, newest first by insertion order. `SECURITY_EVENT_KINDS` lists the five kinds |
+| `SecurityEventSink` | `record(event, subject)` stores one event. `countSince(subject, since)` counts the subject's events at or after `since`. `pruneBefore(before)` removes events before `before` and returns the count |
+| `SecurityEventStore` | A `SecurityEventSink` with `recent(limit)`, newest first by insertion order. `SECURITY_EVENT_KINDS` lists the six kinds |
 
 ## Demo
 
@@ -144,7 +145,29 @@ A control takes effect at the next step. A step that is running finishes.
 
 ## Security events
 
+The kinds are:
+
+- `denied-transition`
+- `blocked-request`
+- `denied-model-call`
+- `denied-worker-control`
+- `denied-checkpoint-prune`
+- `denied-security-prune`
+
+The worker control and both prune events carry a `reason` from `DENIAL_REASONS`: `role` or `unregistered-operator`.
+
 Application redacts the URL of a `blocked-request` event before the sink records it. Other kinds pass unchanged.
+
+`securityEventSubject(event)` gives `entry:{entryId}` for a `blocked-request`, and `actor:{actorId}` for every other kind. `SECURITY_EVENT_LIMIT` is `{ maxPerSubject: 100, windowMinutes: 60 }`. Before each write, application counts the subject's events of the last 60 minutes. At 100 or more, it stores nothing and counts `ravintio.security.suppressed_events` with the kind. The use case that raised the event continues.
+
+## Security event retention
+
+`pruneSecurityEvents(deps, { olderThanDays, actorId, role, reason, correlationId })` removes old security events. The command carries `reason`, but the use case does not check or store it.
+
+1. A blank actor or correlation id gives `invalid-command`. So does `olderThanDays` that is not a whole number from 90 to 3650. `SECURITY_EVENT_RETENTION_DAYS` holds both limits.
+2. A role other than `human` gives `denied` with `role`. An unlisted actor id gives `denied` with `unregistered-operator`. Each records a `denied-security-prune` event, subject to the event limit.
+3. The store removes events that occurred before the clock time minus the days.
+4. The result is `pruned` with `removed` and `before`.
 
 ## Telemetry
 
@@ -158,4 +181,6 @@ Application redacts the URL of a `blocked-request` event before the sink records
 | Each finding transition | span `finding.transition`, and counter `ravintio.finding.transitions` when it commits |
 | `callModel` | span `model.call`, counters `ravintio.model.calls`, `ravintio.model.tokens`, and `ravintio.model.spend_denials`, histogram `ravintio.model.cost` in USD |
 | Each journey run | span `browser.session`, counters `ravintio.browser.sessions` and `ravintio.browser.blocked_requests` |
-| Each security event | counter `ravintio.security.events` |
+| Each stored security event | counter `ravintio.security.events` |
+| Each security event over the limit | counter `ravintio.security.suppressed_events` |
+| `pruneSecurityEvents` | span `security.prune`, counter `ravintio.security.events_pruned` |

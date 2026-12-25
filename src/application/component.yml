@@ -2,7 +2,7 @@
 id: "application"
 name: "Application"
 feature: "0000001-walking-skeleton"
-version: "0.10.0"
+version: "0.11.0"
 status: "active"
 type: "component-pack"
 domain: "defect-workflow"
@@ -30,6 +30,8 @@ responsibilities:
   - "Redact a blocked request URL and define the SecurityEventStore port"
   - "Deny a human actor that the OperatorDirectory port does not list"
   - "Deny a model call once spend in the window reaches the limit"
+  - "Store at most 100 security events for each subject in 60 minutes, and count the rest"
+  - "Let a listed human operator prune security events older than a set age of 90 to 3650 days"
 
 exceptions:
   - "No direct storage, network, or browser access. Only the two command scripts read files or write output"
@@ -94,7 +96,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-12-21T08:22:14Z"
-  updatedAt: "2026-12-25T11:59:38Z"
+  updatedAt: "2026-12-25T12:32:15Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-implement"

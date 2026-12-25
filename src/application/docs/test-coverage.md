@@ -17,5 +17,7 @@
 | `test/test-req-032-security-events.test.ts` | The redacted blocked-request URL and the list of event kinds |
 | `test/test-req-034-operator-directory-check.test.ts` | Listed and unlisted operators in the three human-only actions, the denial reasons, and check order |
 | `test/test-req-036-spend-limit.test.ts` | Spend under and at the limit, the denied record and counter, and invalid limits |
+| `test/test-req-037-security-event-limit.test.ts` | Events under and at the limit, the suppressed counter, and the subject of each kind |
+| `test/test-req-038-security-event-retention.test.ts` | Pruning, the age limits, denials and their events, and the counter |
 
-Mutation score: 94.67 (break threshold 80). The survivors sit in demo fixture literals, `catalogue-check.ts`, equivalent guards in `discovery.ts`, unreachable guards in `triage.ts`, detail text in `model-call.ts`, and unreachable fallbacks in `fix-finding.ts`.
+Mutation score: 94.97 (break threshold 80). The survivors sit in demo fixture literals, `catalogue-check.ts`, equivalent guards in `discovery.ts`, unreachable guards in `triage.ts`, detail text in `model-call.ts`, and unreachable fallbacks in `fix-finding.ts`.

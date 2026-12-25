@@ -183,10 +183,15 @@ Each artefact lives under its SHA-256 digest in the evidence store. The digest i
 | Column | Type | Nullable | Default | Constraints |
 |--------|------|----------|---------|------------|
 | seq | integer | no | next in sequence | PK, gives record order. PostgreSQL only |
-| kind | string | no | none | one of the five security event kinds |
+| kind | string | no | none | one of the six security event kinds, checked in PostgreSQL |
 | occurredAt | ISO-8601 string | no | none | indexed |
 | correlationId | string | no | none | none |
+| subject | string | yes | null | `actor:{actorId}`, or `entry:{entryId}` for a `blocked-request`. Null only on rows from before M-011 |
 | event | JSON | no | none | the whole event |
+
+The index `security_events_subject_occurred_at` on `(subject, occurred_at)` serves the count of a subject's recent events.
+
+**Retention:** nothing removes events on its own. `pruneSecurityEvents` removes events older than the age that a listed human operator gives, from 90 to 3650 days (ADR-0033).
 
 **Relationships:**
 - one to many from findings to transition_events via findingId
@@ -208,7 +213,8 @@ Each artefact lives under its SHA-256 digest in the evidence store. The digest i
 - Control events are append-only. A checkpoint changes once, when its step ends.
 - The gate stores no checkpoint for a command in which it detects a credential.
 - Pruning removes only `finished` and `failed` checkpoints that finished before the cutoff. It keeps each one that a kept checkpoint names in `replayOf`.
-- Security events are append-only. Application redacts a `blocked-request` URL before storage.
+- A security event never changes. Only the security prune removes one. Application redacts a `blocked-request` URL before storage.
+- Application stores no event for a subject that has 100 or more in the last 60 minutes (ADR-0032). Concurrent writes can each pass the count.
 - A lease write succeeds only when the stored token equals the token the writer read, or no lease row exists.
 
 ## Migration History
@@ -225,3 +231,4 @@ Each artefact lives under its SHA-256 digest in the evidence store. The digest i
 | M-008 | 0.8.0 | Worker controls, control events, and checkpoints (`src/adapters/migrations/0007-workers.sql`) | applied | no |
 | M-009 | 0.9.0 | Security events (`src/adapters/migrations/0008-security-events.sql`) | applied | no |
 | M-010 | 0.10.0 | Index on model call start times (`src/adapters/migrations/0009-model-calls-started-at.sql`) | applied | no |
+| M-011 | 0.11.0 | Security event subject, its index, and a kind check that allows `denied-security-prune` (`src/adapters/migrations/0010-security-event-limits.sql`) | applied | no |

@@ -26,13 +26,14 @@ describe("req-032 security events", () => {
     expect(stored.url).not.toContain("test-token");
   });
 
-  it("req-032 SECURITY_EVENT_KINDS lists the five event kinds in order", () => {
+  it("req-032 SECURITY_EVENT_KINDS lists the six event kinds in order", () => {
     expect(SECURITY_EVENT_KINDS).toEqual([
       "denied-worker-control",
       "denied-transition",
       "blocked-request",
       "denied-model-call",
       "denied-checkpoint-prune",
+      "denied-security-prune",
     ]);
   });
 });

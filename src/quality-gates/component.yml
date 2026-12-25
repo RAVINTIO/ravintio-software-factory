@@ -2,16 +2,18 @@
 id: "quality-gates"
 name: "Quality gates"
 feature: "0000009-hardening-and-runbooks"
-version: "0.9.0"
+version: "0.11.0"
 status: "active"
 type: "component-pack"
 domain: "repository-quality"
-summary: "Proves that the repository secret scan configuration catches a planted key and passes test fixtures."
-systemContext: "pnpm check and CI run gitleaks with .gitleaks.toml at the repository root. This component holds the test that runs the real binary against scratch repositories."
+summary: "Tests the repository secret scan configuration and the pins of the CI workflows."
+systemContext: "pnpm check and CI run gitleaks with .gitleaks.toml at the repository root. This component holds the test that runs the real binary against scratch repositories, and the test that reads ci.yml and mutation.yml."
 
 responsibilities:
   - "Run gitleaks with the repository configuration against scratch repositories"
   - "Check that pnpm check and CI run the scan"
+  - "Check that CI verifies the pinned gitleaks archive and that each action pins a commit"
+  - "Check that the mutation workflow runs pnpm mutate weekly and on demand"
 
 exceptions:
   - "No production code"
@@ -51,10 +53,10 @@ data:
 scope:
   inScope:
     - "The secret scan test"
+    - "The CI workflow pin and weekly mutation tests"
   outOfScope:
     - "A pre-commit hook, which the pack owns"
-  deferred:
-    - "A weekly mutation campaign, roadmap row 11"
+  deferred: []
 
 risk:
   level: "low"
@@ -75,7 +77,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-12-25T11:21:43Z"
-  updatedAt: "2026-12-25T11:21:43Z"
+  updatedAt: "2026-12-25T12:32:15Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-implement"

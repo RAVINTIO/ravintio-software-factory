@@ -19,5 +19,5 @@ The test-support component provides deterministic fakes for every application po
 - `RecordingTelemetry`: keeps each span with its attributes and error class, and each counter and histogram call.
 - `FakeJourneyRunner`: returns a scripted raw journey with one blocked request by default.
 - `exampleCatalogueText()` and `EXAMPLE_CATALOGUE_PATH`: the example catalogue in `fixtures/`.
-- `RecordingSecuritySink`: keeps each security event in `events`. `recent(limit)` returns copies, newest first.
+- `RecordingSecuritySink`: keeps each security event in `events` with its subject. `recent(limit)` returns copies, newest first. `countSince` counts by subject, and `pruneBefore` removes older events.
 - `fakeDependencies()`: a fake for every port, with the clock starting at `FIXED_TIME`, `2026-01-01T00:00:00.000Z`. Its directory lists `operator-1`, and an `operators` override replaces it.

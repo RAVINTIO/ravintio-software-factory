@@ -1,6 +1,7 @@
 // req-032: shared cases for every SecurityEventStore.
 import { beforeEach, describe, expect, it } from "vitest";
 import type { SecurityEvent, SecurityEventStore } from "@ravintio/application";
+import { securityEventSubject } from "@ravintio/application";
 
 // The last event is older than the others, so the order can only come from insertion.
 const EVENTS: readonly SecurityEvent[] = [
@@ -60,7 +61,7 @@ export function securityEventStoreContract(name: string, makeStore: () => Promis
     });
 
     const recordAll = async (events: readonly SecurityEvent[]): Promise<void> => {
-      for (const event of events) await store.record(event);
+      for (const event of events) await store.record(event, securityEventSubject(event));
     };
 
     it("req-032 AC-1 each of the five kinds round-trips newest first", async () => {
