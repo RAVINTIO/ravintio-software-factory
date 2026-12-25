@@ -141,3 +141,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Rework: REQ-044 (U1): the check reached the local PostgreSQL socket, so the sandbox covers the socket folders (2026-12-25T14:04:30Z) (2026-12-25T14:04:30Z)
 - GREEN: U1 (2026-12-25T14:04:30Z)
 - Done: U1 (code, primary, low, 2026-12-25T14:04:30Z)
+- Tests run: full suite: clean clone of 0ae48b6, 1769 passed, 0 failed, 1 skipped guard (2026-12-25T14:12:09Z) (2026-12-25T14:12:09Z)
+- Docs edit pass: 2 cycles, 5 fixes, prose-check exit 0 (2026-12-25T14:12:09Z) (2026-12-25T14:12:09Z)
