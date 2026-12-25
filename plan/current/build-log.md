@@ -77,14 +77,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-25T12:25:46Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-25T12:37:29Z` |
+| Wall clock | `11` |
+| Wall clock (s) | `703` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `0` |
+| Agents spawned | `5` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `2` |
 | Notes | `none` |
 - RED: REQ-039 (2026-12-25T12:26:46Z)
 - GREEN: REQ-039 (2026-12-25T12:27:17Z)
@@ -107,3 +107,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U4 (docs, sonnet, low, 2026-12-25T12:33:43Z)
 - In progress: full suite run (2026-12-25T12:33:43Z)
 - Tests run: full suite: 1674 passed, 0 failed, 1 skipped guard. Secret scan: no leaks. Mutation: domain 96.62, application 94.97 (2026-12-25T12:37:28Z)
+- Complete: P2 (2026-12-25T12:37:29Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-25T12:37:29Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
