@@ -53,7 +53,7 @@
 ### Retention
 
 - `pruneSecurityEvents(deps, { olderThanDays, actorId, role, reason, correlationId })`.
-- A blank field, or an age that is not a whole number from 90 to 3650, gives `invalid-command`.
+- A blank `actorId` or `correlationId`, or an age that is not a whole number from 90 to 3650, gives `invalid-command`.
 - A role other than `human` gets `denied` with reason `role`. An unlisted id gets `denied` with reason `unregistered-operator`. Each denial stores a `denied-security-prune` event through `recordSecurityEvent`.
 - Success removes events whose `occurredAt` is before clock now minus the age. It gives `{ kind: "pruned", removed, before }`.
 
