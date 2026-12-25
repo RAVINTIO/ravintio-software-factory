@@ -26,7 +26,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 12 | 0000016-lint-and-resilience-tests | Lint and resilience tests | ESLint joins the check, and resilience and security tests cover each worker | active | - |
 | 13 | 0000011-fix-check-sandbox | Fix check sandbox | The fix check runs in an ephemeral sandbox with no network and resource limits, and the runbooks cover it | planned | - |
 | 14 | 0000012-worker-runtime-and-operator-cli | Worker runtime and operator CLI | A worker process wires the real adapters and runs steps through the gate, and an operator CLI sends controls, replays, prunes, and shows status | planned | - |
-| 15 | 0000013-runbooks | Runbooks | Runbooks cover pause, recovery, replay, credential revocation, retention, false positives, and the operator directory file, alert rules name the signals to watch, suppressed security events included, and a final check walks the definition of done | planned | - |
+| 15 | 0000013-runbooks | Runbooks | Runbooks cover pause, recovery, replay, credential revocation, retention, false positives, and the operator directory file, alert rules name the signals to watch, suppressed security events and transient model failures included, and a final check walks the definition of done | planned | - |
 | 16 | 0000014-recovery-and-defect-classes | Recovery and defect classes | A human moves a finding out of Blocked, triage reruns on a policy change, and discovery adds accessibility and layout checks | planned | - |
 
 ## Change log
@@ -69,3 +69,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-25T12:38:40Z: row 15 alert rules cover `ravintio.security.suppressed_events` (feature 11 security report S-001).
 - 2026-12-25T12:54:02Z: 0000015-denial-limits-and-ci-pins set to shipped (PR 11 squashed into main).
 - 2026-12-25T12:54:30Z: 0000016-lint-and-resilience-tests set to active (first planned row).
+- 2026-12-25T13:26:32Z: row 15 alert rules also cover repeated transient model failures (feature 12 ADR-0036, risk R-056).

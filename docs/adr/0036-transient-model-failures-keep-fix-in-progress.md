@@ -39,4 +39,4 @@ version: "0.12.0"
 - Each attempt still stores a `ModelCall` with its category, so an operator sees the outage.
 
 **Negative:**
-- A long outage keeps a finding InProgress for each run. Row 15 adds an alert on failure counts.
+- A long outage keeps a finding InProgress for each run. The roadmap row 15 alert rules name the signals to watch.

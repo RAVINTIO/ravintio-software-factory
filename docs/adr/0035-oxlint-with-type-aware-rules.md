@@ -14,7 +14,7 @@ version: "0.12.0"
 
 ## Context
 
-ADR-0002 put ESLint off until its TypeScript plugin supports TypeScript 7. typescript-eslint 8.77.0, the latest release on 21 Dec 2026, still declares `typescript >=4.8.4 <6.1.0`. The repository runs TypeScript 7.1.2. Brief section 12 asks for static checks, and the north star asks for current, stable, locked tools.
+ADR-0002 put ESLint off until its TypeScript plugin supports TypeScript 7. typescript-eslint 8.77.0, the latest release on December 21, 2026, still declares `typescript >=4.8.4 <6.1.0`. The repository runs TypeScript 7.1.2. Brief section 12 asks for static checks, and the north star asks for current, stable, locked tools.
 
 ## Decision
 

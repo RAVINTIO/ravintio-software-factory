@@ -19,7 +19,7 @@ Brief section 12 asks for resilience tests for retries, timeouts, throttling, du
 ## Decision
 
 - `faultyDependencies(base, faults)` wraps a `Dependencies` value. A fault throws or returns a set value on the nth call of one port method. Every other call reaches the base port.
-- The helper counts calls for each method, and it throws at build for an unknown target.
+- The helper counts calls for each method, and it throws for an unknown target when it builds the wrapper.
 - `HOSTILE_INPUTS` holds prompt-injection texts, credential-shaped `test-` strings, and forged role names. Each list is frozen.
 - One resilience suite and one security suite in application cover the discovery, triage, and fix workers.
 
@@ -38,4 +38,4 @@ Brief section 12 asks for resilience tests for retries, timeouts, throttling, du
 - A reviewer reads two files to see resilience and security coverage for each worker.
 
 **Negative:**
-- The wrapper reaches methods by name, so a renamed method fails at build, not at type check.
+- The wrapper reaches methods by name, so a renamed method fails when a test builds the wrapper, not at type check.
