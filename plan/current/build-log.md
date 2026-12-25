@@ -114,12 +114,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-25T12:37:29Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-25T12:41:54Z` |
+| Wall clock | `4` |
+| Wall clock (s) | `265` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `2` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
@@ -127,3 +127,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Clean clone: 68 files, 1674 passed, 1 skipped guard, 0 failed. Secret scan: no leaks. Mutation: domain 96.62, application 94.97. Baseline check: no new failures (2026-12-25T12:41:54Z)
 - Audit: pnpm audit, 0 vulnerabilities. Archetype gates: none installed (2026-12-25T12:41:54Z)
 - Accepted: four checks verified, the weekly workflow not-verifiable before the merge, no critical or high finding (2026-12-25T12:41:54Z)
+- Complete: P3 (2026-12-25T12:41:54Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-25T12:41:54Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
