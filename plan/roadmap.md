@@ -26,7 +26,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 12 | 0000016-lint-and-resilience-tests | Lint and resilience tests | ESLint joins the check, and resilience and security tests cover each worker | planned | - |
 | 13 | 0000011-fix-check-sandbox | Fix check sandbox | The fix check runs in an ephemeral sandbox with no network and resource limits, and the runbooks cover it | planned | - |
 | 14 | 0000012-worker-runtime-and-operator-cli | Worker runtime and operator CLI | A worker process wires the real adapters and runs steps through the gate, and an operator CLI sends controls, replays, prunes, and shows status | planned | - |
-| 15 | 0000013-runbooks | Runbooks | Runbooks cover pause, recovery, replay, credential revocation, retention, and false positives, alert rules name the signals to watch, and a final check walks the definition of done | planned | - |
+| 15 | 0000013-runbooks | Runbooks | Runbooks cover pause, recovery, replay, credential revocation, retention, false positives, and the operator directory file, alert rules name the signals to watch, and a final check walks the definition of done | planned | - |
 | 16 | 0000014-recovery-and-defect-classes | Recovery and defect classes | A human moves a finding out of Blocked, triage reruns on a policy change, and discovery adds accessibility and layout checks | planned | - |
 
 ## Change log
@@ -63,3 +63,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-25T11:45:41Z: 0000010-operator-identity-and-cost-limits set to active (first planned row).
 - 2026-12-25T11:47:45Z: row 10 keeps the operator directory and the cost limit, which fill its 8 points. The new row 11 takes the denial rate limit, event retention, the Go pin, and the mutation campaign.
 - 2026-12-25T11:47:45Z: the new row 12 takes ESLint and the resilience tests. Rows 11 to 14 become rows 13 to 16.
+- 2026-12-25T12:06:32Z: row 15 runbooks gain the owner and mode of the operator directory file (feature 10 security report S-002).
