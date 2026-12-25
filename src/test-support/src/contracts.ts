@@ -819,6 +819,31 @@ const checkpointFor = (id: string, overrides: Partial<Checkpoint> = {}): Checkpo
   ...overrides,
 });
 
+const CUTOFF = "2026-03-01T00:00:00.000Z";
+const BEFORE_CUTOFF = "2026-02-28T23:59:59.999Z";
+const AFTER_CUTOFF = "2026-03-01T00:00:00.001Z";
+
+// Starts a checkpoint and, unless finishedAt is null, finishes it with the given status.
+async function addCheckpoint(
+  store: WorkerStore,
+  id: string,
+  finishedAt: string | null,
+  { status = "finished", replayOf = null }: { status?: "finished" | "failed"; replayOf?: string | null } = {},
+): Promise<void> {
+  await store.startCheckpoint(checkpointFor(id, { replayOf }));
+  if (finishedAt === null) return;
+  const failed = status === "failed";
+  await store.finishCheckpoint(id, {
+    status,
+    finishedAt,
+    outcomeKind: failed ? null : "triaged",
+    errorType: failed ? "TypeError" : null,
+  });
+}
+
+const remaining = async (store: WorkerStore): Promise<string[]> =>
+  (await store.checkpoints("worker-1", 100)).map((checkpoint) => checkpoint.id).sort();
+
 export function workerStoreContract(name: string, makeStore: () => Promise<WorkerStore>): void {
   describe(`req-027 ${name} worker store contract`, () => {
     let store: WorkerStore;
@@ -907,6 +932,56 @@ export function workerStoreContract(name: string, makeStore: () => Promise<Worke
       await expect(store.checkpoints("worker-1", 10)).resolves.toEqual([third, second, first]);
       await expect(store.checkpoints("worker-1", 2)).resolves.toEqual([third, second]);
       await expect(store.checkpoints("worker-none", 10)).resolves.toEqual([]);
+    });
+
+    it("req-031 pruneCheckpoints removes old finished and failed rows only and returns the count", async () => {
+      await addCheckpoint(store, "old-finished", BEFORE_CUTOFF);
+      await addCheckpoint(store, "old-failed", BEFORE_CUTOFF, { status: "failed" });
+      await addCheckpoint(store, "new-finished", AFTER_CUTOFF);
+      await addCheckpoint(store, "new-failed", AFTER_CUTOFF, { status: "failed" });
+      await addCheckpoint(store, "started", null);
+
+      await expect(store.pruneCheckpoints(CUTOFF)).resolves.toBe(2);
+      await expect(remaining(store)).resolves.toEqual(["new-failed", "new-finished", "started"]);
+    });
+
+    it("req-031 pruneCheckpoints keeps every control event", async () => {
+      const first = controlEventFor("event-1");
+      const second = controlEventFor("event-2", { command: "resume", from: "paused", to: "running" });
+      await store.applyControl(first, 0);
+      await store.applyControl(second, 1);
+      await addCheckpoint(store, "old-finished", BEFORE_CUTOFF);
+
+      await expect(store.pruneCheckpoints(CUTOFF)).resolves.toBe(1);
+      await expect(store.controlEvents("worker-1")).resolves.toEqual([first, second]);
+    });
+
+    it("req-031 pruneCheckpoints keeps the whole replay chain that a new checkpoint names", async () => {
+      await addCheckpoint(store, "a", BEFORE_CUTOFF);
+      await addCheckpoint(store, "b", BEFORE_CUTOFF, { replayOf: "a" });
+      await addCheckpoint(store, "c", AFTER_CUTOFF, { replayOf: "b" });
+
+      await expect(store.pruneCheckpoints(CUTOFF)).resolves.toBe(0);
+      await expect(remaining(store)).resolves.toEqual(["a", "b", "c"]);
+    });
+
+    it("req-031 pruneCheckpoints removes a whole replay chain that no kept checkpoint names", async () => {
+      await addCheckpoint(store, "a", BEFORE_CUTOFF);
+      await addCheckpoint(store, "b", BEFORE_CUTOFF, { replayOf: "a" });
+
+      await expect(store.pruneCheckpoints(CUTOFF)).resolves.toBe(2);
+      await expect(remaining(store)).resolves.toEqual([]);
+    });
+
+    it("req-031 pruneCheckpoints keeps a checkpoint that finished exactly at the cutoff", async () => {
+      await addCheckpoint(store, "at-cutoff", CUTOFF);
+
+      await expect(store.pruneCheckpoints(CUTOFF)).resolves.toBe(0);
+      await expect(remaining(store)).resolves.toEqual(["at-cutoff"]);
+    });
+
+    it("req-031 pruneCheckpoints of an empty store returns 0", async () => {
+      await expect(store.pruneCheckpoints(CUTOFF)).resolves.toBe(0);
     });
   });
 }
