@@ -2,7 +2,7 @@
 id: "adapters"
 name: "Adapters"
 feature: "0000002-durable-workflow-store"
-version: "0.10.0"
+version: "0.11.0"
 status: "active"
 type: "component-pack"
 domain: "defect-workflow"
