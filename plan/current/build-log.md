@@ -128,3 +128,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Docs edit pass: 3 cycles, 8 fixes, prose-check exit 0 (2026-12-25T13:26:32Z)
+- Acceptance: all criteria verified, no open critical or high finding (2026-12-25T13:26:59Z)
