@@ -35,3 +35,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Baseline: started clean-clone pnpm check on f45ad7f, output /tmp/claude-0/s/494010184708/scratchpad/base-11.log (2026-12-25T13:36:27Z) (2026-12-25T13:36:27Z)
+- Backlog: 0000017 pulled in, the run edits the same component docs (2026-12-25T13:38:43Z) (2026-12-25T13:38:43Z)
+- Backlog: 0000018 left for row 16, which reruns triage (2026-12-25T13:38:43Z) (2026-12-25T13:38:43Z)
+- Adoption mode: standard-iterative, signal plan/_archive/0000016-lint-and-resilience-tests-2026-12-25/ (2026-12-25T13:38:43Z) (2026-12-25T13:38:43Z)
