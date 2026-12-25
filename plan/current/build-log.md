@@ -117,14 +117,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-25T13:55:15Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-25T14:12:09Z` |
+| Wall clock | `16` |
+| Wall clock (s) | `1014` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `1` |
 | Notes | `none` |
 - Rework: REQ-044 (U1): the check could plant .git hooks that the worker runs, so the sandbox hides .git (2026-12-25T13:59:18Z) (2026-12-25T13:59:18Z)
 - Rework: REQ-045 (U2): the check could rewrite a file after the policy check, so the push restores it (2026-12-25T13:59:18Z) (2026-12-25T13:59:18Z)
@@ -143,3 +143,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U1 (code, primary, low, 2026-12-25T14:04:30Z)
 - Tests run: full suite: clean clone of 0ae48b6, 1769 passed, 0 failed, 1 skipped guard (2026-12-25T14:12:09Z) (2026-12-25T14:12:09Z)
 - Docs edit pass: 2 cycles, 5 fixes, prose-check exit 0 (2026-12-25T14:12:09Z) (2026-12-25T14:12:09Z)
+- Complete: P3 (2026-12-25T14:12:09Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-25T14:12:09Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
