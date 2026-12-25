@@ -16,7 +16,7 @@ As an operator, I prune security events older than a set age, so that the store 
 
 ## Functional Requirements
 
-`src/application/src/security-events.ts` exports, through the application index:
+`src/application/src/security-retention.ts` exports, through the application index:
 
 ```ts
 export const SECURITY_EVENT_RETENTION_DAYS = Object.freeze({ min: 90, max: 3650 });

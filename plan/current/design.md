@@ -33,7 +33,7 @@
 ## Engineering Layer
 - Stack: TypeScript 7 strict on Node.js 26 LTS, pnpm 12, Vitest 5, StrykerJS 10, `pg` 8, and GitHub Actions. Build target: local.
 - Components:
-  - `application`: adds `SECURITY_EVENT_LIMIT`, `securityEventSubject(event)`, the limit in `recordSecurityEvent`, and `pruneSecurityEvents`.
+  - `application`: adds `SECURITY_EVENT_LIMIT`, `securityEventSubject(event)`, and the limit in `recordSecurityEvent`. `security-retention.ts` holds `pruneSecurityEvents`.
   - `application`: the `SecurityEventSink` port gains `countSince(subject, since)` and `pruneBefore(before)`. `record` takes the subject as its second argument.
   - `application`: a new event kind `denied-security-prune`.
   - `test-support`: the in-memory store gains both methods, and the contract suite gains cases.

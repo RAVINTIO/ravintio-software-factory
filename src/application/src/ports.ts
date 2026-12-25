@@ -50,6 +50,7 @@ export type Outcome =
 
 export const SECURITY_EVENT_KINDS = [
   "denied-worker-control", "denied-transition", "blocked-request", "denied-model-call", "denied-checkpoint-prune",
+  "denied-security-prune",
 ] as const;
 
 export const DENIAL_REASONS = ["role", "unregistered-operator"] as const;
@@ -99,7 +100,7 @@ export type SecurityEvent =
       readonly correlationId: string;
     }
   | {
-      readonly kind: "denied-checkpoint-prune";
+      readonly kind: "denied-checkpoint-prune" | "denied-security-prune";
       readonly occurredAt: string;
       readonly actorId: string;
       readonly role: Role;
@@ -138,6 +139,8 @@ export type SecurityEventSink = {
   record(event: SecurityEvent, subject: string): Promise<void>;
   // Events with this subject whose occurredAt is at or after `since`.
   countSince(subject: string, since: string): Promise<number>;
+  // Removes events whose occurredAt is before `before`. Returns the count removed.
+  pruneBefore(before: string): Promise<number>;
 };
 
 export type SecurityEventStore = SecurityEventSink & {

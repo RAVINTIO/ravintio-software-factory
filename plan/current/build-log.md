@@ -95,3 +95,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: REQ-037 (2026-12-25T12:29:40Z)
 - Tests run: REQ-037: application, test-support, and adapters projects on PostgreSQL, REQ-038 files left out, 501 passed (2026-12-25T12:29:40Z)
 - Done: REQ-037 (code, primary, low, 2026-12-25T12:29:40Z)
+- GREEN: REQ-038 (2026-12-25T12:30:46Z)
+- Deviation: REQ-038 (U2): pruneSecurityEvents lives in security-retention.ts, not security-events.ts, so telemetry.ts and the retention code import no cycle. The requirement now names the file (2026-12-25T12:30:46Z)
+- Tests run: REQ-038: application, test-support, and adapters projects on PostgreSQL, 527 passed (2026-12-25T12:30:46Z)
+- Done: REQ-038 (code, primary, low, 2026-12-25T12:30:46Z)
