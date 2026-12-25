@@ -1,6 +1,6 @@
 ---
 title: "Backlog index"
-summary: "1 backlog entries across 1 themes."
+summary: "2 backlog entries across 2 themes."
 ---
 # Backlog index
 
@@ -11,3 +11,9 @@ summary: "1 backlog entries across 1 themes."
 | Id | Entry | Priority | Status | Filed |
 |----|-------|----------|--------|-------|
 | 0000017 | stale row 8 deferrals | low | open | 2026-12-25 |
+
+## resilience
+
+| Id | Entry | Priority | Status | Filed |
+|----|-------|----------|--------|-------|
+| 0000018 | triage decision gaps and redacted flags | low | open | 2026-12-25 |
