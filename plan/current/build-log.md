@@ -83,7 +83,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Wall clock (s) | `715` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `1` |
+| Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `2` |
 | Notes | `none` |
