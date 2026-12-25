@@ -140,7 +140,8 @@ export function replayCheckpoint(deps: Dependencies, command: ReplayCheckpointCo
 - [ ] AC-3: replay links to the original
   - Given a stored checkpoint
   - When a human replays it
-  - Then a new checkpoint holds `replayOf` set to the original id, and the use case returns its stored outcome for a committed move
+  - Then a new checkpoint holds `replayOf` set to the original id
+  - And a replay of a triage step that already committed leaves the finding's state and events unchanged
 
 ## Non-Functional Requirements
 
