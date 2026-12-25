@@ -1,7 +1,7 @@
 ---
 title: "ADR 0039: Namespace sandbox for the fix check"
 summary: "The fix check runs through unshare and prlimit in new Linux namespaces with no network and with resource limits, and fails closed."
-status: "proposed"
+status: "accepted"
 component: "repository"
 version: "0.13.0"
 ---

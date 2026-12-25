@@ -1,7 +1,7 @@
 ---
 title: "ADR 0040: A root worker runs the check as its run-as user"
 summary: "A worker that runs as root needs a runAs user, drops to it through setpriv for each check, and gives the clone to that user."
-status: "proposed"
+status: "accepted"
 component: "repository"
 version: "0.13.0"
 ---
