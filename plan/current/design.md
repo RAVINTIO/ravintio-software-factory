@@ -83,7 +83,7 @@
 - src/test-support/
 - src/adapters/
 - src/quality-gates/
-- .gitleaks.toml
+- ./.gitleaks.toml
 - .github/workflows/ci.yml
 - package.json
 - pnpm-lock.yaml
