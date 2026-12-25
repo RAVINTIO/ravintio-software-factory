@@ -124,3 +124,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - In progress: REQ-027 and REQ-028 refactor with the improvement loop, and a domain mutation run for REQ-026 (2026-12-25T10:48:15Z)
 - Improve: REQ-026: cycle 1: worker-control.ts mutation score 96.92, domain 97.11. The two survivors drop a typeof check that includes also covers, so no change worth making (2026-12-25T10:52:12Z)
 - Done: REQ-026 refactor (code, primary, low, 2026-12-25T10:52:12Z)
+- Done: REQ-029 refactor (code, primary, low, 2026-12-25T10:52:21Z)
+- In progress: U5 living docs, in parallel with the application refactor. U5 writes docs only, so no file overlaps (2026-12-25T10:52:46Z)
