@@ -93,3 +93,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U1 (code, primary, low, 2026-12-25T13:45:16Z)
 - OS gap: the host resets /tmp/claude-0 to mode 700, so the mode 711 change did not hold. The REQ-044 test helper picks a Node that user 65534 can reach, /usr/local/bin/node on this host (2026-12-25T13:45:16Z)
 - Tests run: REQ-044: src/repository/test/test-req-044-check-sandbox.test.ts, 18 passed with REQUIRE_SANDBOX=1 (2026-12-25T13:45:16Z) (2026-12-25T13:45:16Z)
+- RED: U3 (2026-12-25T13:45:31Z)
+- GREEN: U3 (2026-12-25T13:45:39Z)
+- Done: U3 (code, primary, low, 2026-12-25T13:45:39Z)
+- Tests run: REQ-046: test-req-046-sandbox-in-ci, test-req-039-ci-pins, test-req-033-secret-scan, req-001-toolchain, 25 passed, 4 gitleaks guards skipped (2026-12-25T13:45:39Z) (2026-12-25T13:45:39Z)
