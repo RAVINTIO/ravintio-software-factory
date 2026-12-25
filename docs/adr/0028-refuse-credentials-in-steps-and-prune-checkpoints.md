@@ -18,7 +18,7 @@ ADR-0024 stores each step command as JSON and refuses only a repository URL with
 
 ## Decision
 
-- `hasCredential` in the domain matches the credential kinds that `redactText` removes, apart from emails.
+- `hasCredential` in the domain matches the credential kinds that `redactText` and `redactUrl` remove, apart from emails.
 - `runWorkerStep` runs it on the whole step command and refuses a match with `invalid-command`, before any checkpoint.
 - The gate never redacts a command, so a replay runs the stored step unchanged.
 - `pruneCheckpoints` lets the human role remove `finished` and `failed` checkpoints older than 1 to 3650 days.
@@ -36,7 +36,7 @@ ADR-0024 stores each step command as JSON and refuses only a repository URL with
 ## Consequences
 
 **Positive:**
-- No checkpoint stores a credential, and the table stays bounded.
+- No checkpoint stores a credential that the rules detect. A human can bound the table.
 
 **Negative:**
 - The gate refuses a route with a query name such as `promo_code`. The redaction rules strip that value from evidence too.

@@ -13,7 +13,7 @@ A model gateway serves the fixer. It refuses a caller outside the prompt's role 
 
 Each discovery, triage, and fix step can run through one worker gate. A human pauses, drains, revokes, or resumes a worker, and each control leaves an audit event. A control takes effect at the next step. The gate stores a checkpoint for each step it runs, and a human can replay it.
 
-The gate refuses a step whose command holds a credential, so no checkpoint stores one. A human prunes old finished and failed checkpoints, and the store keeps each replay chain whole. Denied actions and blocked requests land in a PostgreSQL table.
+The gate refuses a step whose command holds a credential, so no checkpoint stores one. A human prunes old finished and failed checkpoints, and the store keeps each replay chain whole. The PostgreSQL adapter can store each security event, such as a denied action or a blocked request.
 
 The use cases emit spans and metrics through a telemetry port, with allowlisted attributes only. The OpenTelemetry adapter needs an SDK and an exporter that the operator registers.
 

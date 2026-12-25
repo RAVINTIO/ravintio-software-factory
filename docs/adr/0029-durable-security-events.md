@@ -34,7 +34,7 @@ Brief 10 asks the system to log denied actions as security events. Today they re
 ## Consequences
 
 **Positive:**
-- A reviewer reads denied actions after a restart, by kind, time, or correlation id.
+- Denied actions survive a restart. The kind, the time, and the correlation id have their own columns for a reviewer's query.
 
 **Negative:**
 - The table grows with each event. No retention rule exists yet.

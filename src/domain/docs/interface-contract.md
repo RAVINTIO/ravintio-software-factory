@@ -71,8 +71,8 @@ A granted lease is frozen.
 
 - A JWT, a bearer value, or a provider key, by the redaction patterns.
 - An `http` or `https` URL with a user name or a password.
-- Such a URL with a secret word in a query parameter name.
-- A route with such a name in its query. The route starts the text or follows a double quote.
+- An `http` or `https` URL with a secret word in a query parameter name.
+- A route with a secret word in a query parameter name. The route starts the text or follows a double quote.
 
 It returns false for an email address and for text with none of these.
 

@@ -36,7 +36,7 @@ In feature 7, GitHub push protection refused a push over a fake token in a test.
 ## Consequences
 
 **Positive:**
-- A secret fails `pnpm check` before any push, and CI fails again on any branch.
+- A secret fails `pnpm check` before any push, and CI fails again on each pull request to `main` and each push to it.
 
 **Negative:**
 - A developer needs gitleaks on `PATH` to run `pnpm check`. The README names the install command.
