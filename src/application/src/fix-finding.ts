@@ -12,7 +12,7 @@ import {
 } from "@ravintio/domain";
 import type { Catalogue, FindingState } from "@ravintio/domain";
 import { acquireLease, releaseLease } from "./leases.ts";
-import { callModel } from "./model-call.ts";
+import { callModel, SPEND_LIMIT_REASON } from "./model-call.ts";
 import type { ModelGatewayConfig } from "./model-call.ts";
 import { recordObservation } from "./observations.ts";
 import type {
@@ -44,6 +44,7 @@ export type FixStage = "workspace" | "host";
 export type FixFindingOutcome =
   | { readonly kind: "pr-open"; readonly pullRequest: PullRequestRef; readonly reused: boolean }
   | { readonly kind: "blocked"; readonly reason: string }
+  | { readonly kind: "spend-limited" }
   | { readonly kind: "lease-held"; readonly holder: string }
   | { readonly kind: "not-ready"; readonly state: FindingState }
   | { readonly kind: "not-found" }
@@ -201,6 +202,8 @@ async function run(
     config: command.model,
   });
   if (called.kind === "invalid-command") return { kind: "invalid-command", detail: called.detail };
+  // A spend denial is not the finding's fault, so the finding stays InProgress for a later run.
+  if (called.kind === "denied" && called.call.reason === SPEND_LIMIT_REASON) return { kind: "spend-limited" };
   if (called.kind !== "accepted") return block(deps, command, `model-${called.kind}`);
 
   const out = called.output;

@@ -42,3 +42,4 @@ ADR-0019 has the gateway store one `ModelCall` for each call, with an estimated 
 **Negative:**
 - Calls in flight at the same moment can each pass the check, so spend can pass the limit by their cost.
 - One busy role can use up the budget of another.
+- A fix run that the limit denies keeps its finding in InProgress, so the finding waits for budget instead of a block.

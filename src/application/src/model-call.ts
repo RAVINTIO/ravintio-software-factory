@@ -31,7 +31,8 @@ export type CallModelOutcome =
   | { readonly kind: "refused" | "rejected" | "failed" | "denied"; readonly call: ModelCall }
   | { readonly kind: "invalid-command"; readonly detail: string };
 
-const SPEND_REASON = "spend limit reached";
+export const SPEND_LIMIT_REASON = "spend limit reached";
+const SPEND_REASON = SPEND_LIMIT_REASON;
 const HOUR_MS = 3_600_000;
 
 const blank = (value: string): boolean => value.trim() === "";

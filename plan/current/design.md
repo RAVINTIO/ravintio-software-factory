@@ -57,6 +57,7 @@
 - `ModelGatewayConfig` gains a required `spendLimit`. `callModel` gives `invalid-command` for an invalid one.
 - After the prompt guard, `callModel` sums `spentSince(clock now minus the window)`. `decideSpend` denies when the sum is at or above the limit.
 - A denied call stores a `ModelCall` with outcome `denied`, reason `spend limit reached`, and zero tokens and cost. It never reaches the provider and raises no security event.
+- `fixFinding` gives `spend-limited` for a spend denial and keeps the finding in InProgress. Blocked is terminal, so a block would strand the finding.
 - `ModelCallStore.spentSince(since)` sums `estimatedCostUsd` of calls whose `startedAt` is at or after `since`, rounded to 6 decimal places.
 - Migration 0009 adds an index on `model_calls (started_at)`.
 

@@ -51,6 +51,8 @@ spentSince(since: string): Promise<number>;
 
 Every caller that builds a `ModelGatewayConfig` passes a `spendLimit`, the tests included.
 
+`callModel` exports the reason as `SPEND_LIMIT_REASON`. `fixFinding` gives `{ kind: "spend-limited" }` for a spend denial. The finding stays in InProgress with no Blocked event, so a later run resumes it.
+
 ## Acceptance Criteria
 
 - [ ] AC-1: spend under the limit goes through
