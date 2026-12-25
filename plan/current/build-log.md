@@ -35,3 +35,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Baseline: clean clone of 75971aa started, output at the scratchpad base-15.log (2026-12-25T12:21:45Z)
+- Adoption mode: standard-iterative (signal: plan/_archive/0000010-operator-identity-and-cost-limits-2026-12-25 exists). Version 0.11.0 (2026-12-25T12:21:45Z)
+- Backlog pickup: 0 entries (2026-12-25T12:21:45Z)
+- P0 exchange (problem): Q: what does this row deliver? / A: a limit on stored security events, their retention, a pinned gitleaks binary in CI, and a weekly mutation run (source: roadmap row 11) (2026-12-25T12:21:45Z)
+- P0 exchange (denial limit): Q: what does the rate limit bound? / A: stored security events for each actor or journey entry, at 100 in 60 minutes. Each event over the limit counts on a metric (source: S-005) (2026-12-25T12:21:45Z)
+- P0 exchange (retention): Q: who removes old events? / A: a human-only prune with a floor of 90 days, like checkpoint pruning (source: ADR-0028) (2026-12-25T12:21:46Z)
+- P0 exchange (go pin): Q: how does CI pin gitleaks? / A: it downloads the release archive and checks its SHA-256, so CI needs no Go toolchain (source: S-001) (2026-12-25T12:21:46Z)
+- P0 exchange (mutation): Q: what does the weekly campaign run? / A: the full StrykerJS run of domain and application on main each week, and on demand (source: brief section 12) (2026-12-25T12:21:46Z)
+- P0 exchange (nfr): Q: measurable targets? / A: exactly 100 stored events for each subject in a window, a 90-day floor, and mutation 90 for domain and 80 for application (2026-12-25T12:21:46Z)
+- Scope Lock (happy path): an actor's first denial lands in security_events, and a listed operator prunes events older than 90 days [source: agent] (2026-12-25T12:21:46Z)
+- Scope Lock (first-run path): an empty table counts 0 for every subject, so the first event lands [source: agent] (2026-12-25T12:21:46Z)
+- Scope Lock (cross-session continuity): the count reads stored events, so a restart keeps the window [source: agent] (2026-12-25T12:21:46Z)
+- Scope Lock (error path): the 101st event in the window lands nowhere and counts on a metric. A prune under 90 days gets invalid-command, and an unlisted actor gets denied [source: agent] (2026-12-25T12:21:46Z)
+- Scope Lock complete. All four scenario paths captured (2026-12-25T12:21:46Z)
