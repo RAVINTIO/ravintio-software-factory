@@ -11,3 +11,4 @@ A manifest with `mode: starter` reports breaches as warnings. Rewrite the doc, t
 - `docs/component-registry.md`: one row per component.
 - `docs/dependency-graph.md`: import direction between components.
 - `docs/decisions-index.md`: one row per ADR.
+- `docs/runbooks/fix-check-sandbox.md`: set-up, probe, failures, and limits of the fix check sandbox.

@@ -6,4 +6,4 @@
 - Deferred: the security prune runbook and the alert on suppressed events, roadmap row 15.
 - In: the operator directory check and the spend limit on model calls.
 - Out: storage adapters, HTTP, queues, and authentication of the actor id.
-- Deferred: a scheduled triage loop, roadmap row 8, and model-assisted triage, roadmap row 6.
+- Deferred: a scheduled triage loop, roadmap row 14. Triage calls no model, and no roadmap row adds one.

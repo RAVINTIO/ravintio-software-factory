@@ -37,3 +37,7 @@ Brief section 7 names S3-compatible storage for artefacts. Section 11 asks for c
 
 **Negative:**
 - Local files need a retention rule, which row 8 adds.
+
+## Revision
+
+- 2026-12-25T13:50:56Z, feature 0000011-fix-check-sandbox: row 8 shipped with no S3 adapter and no evidence retention rule. Backlog 0000019 now holds both.

@@ -29,7 +29,7 @@ flowchart LR
 - Production code in application never imports test-support. Only its tests and `src/demo.ts` do.
 - Only browser imports `playwright`. No other component launches a browser.
 - Only model-gateway imports `@anthropic-ai/sdk`. No other component sends a request to a model API.
-- Only repository runs `git` or calls the GitHub API. It runs each program through `execFile` with no shell.
+- Only repository runs `git`, calls the GitHub API, or runs the util-linux sandbox programs. It runs each program through `execFile` with no shell.
 - Only observability calls the OpenTelemetry API. Application reaches it through the `Telemetry` port.
 - Only adapters imports `pg`. Its tests import test-support for the contract suites.
 - Only adapters reads the operator directory file. It reads with `node:fs/promises` and never writes the file.

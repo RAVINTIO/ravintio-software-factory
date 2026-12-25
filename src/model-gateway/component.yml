@@ -52,8 +52,7 @@ scope:
     - "ClaudeModelProvider behind the ModelProvider port"
   outOfScope:
     - "Streaming, tools, thinking, and other providers"
-  deferred:
-    - "Traces and metrics for model calls, roadmap row 8"
+  deferred: []
 
 risk:
   level: "low"

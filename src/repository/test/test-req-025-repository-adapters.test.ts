@@ -8,6 +8,7 @@ import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { FixWorkspace, WorkspaceSpec } from "@ravintio/application";
 import { GitFixWorkspaceFactory, GitHubPullRequestHost } from "../src/index.ts";
+import { hostSandbox, sandboxNode } from "./sandbox-host.ts";
 
 const ID = { "user.name": "t", "user.email": "t@t" };
 function git(cwd: string, args: readonly string[]): string {
@@ -20,17 +21,18 @@ function git(cwd: string, args: readonly string[]): string {
 let root = "";
 let bare = "";
 let workRoot = "";
-const CHECK = [process.execPath, "check.mjs"];
+const CHECK = [sandboxNode(), "check.mjs"];
 
 function spec(over: Partial<WorkspaceSpec> = {}): WorkspaceSpec {
   return { remoteUrl: bare, baseBranch: "main", checkCommand: CHECK, checkTimeoutMs: 20000, ...over };
 }
 function factory(): GitFixWorkspaceFactory {
-  return new GitFixWorkspaceFactory({ workRoot });
+  return new GitFixWorkspaceFactory({ workRoot, sandbox: hostSandbox() });
 }
 
 beforeAll(async () => {
   root = await fs.mkdtemp(path.join(os.tmpdir(), "req025-"));
+  await fs.chmod(root, 0o755);
   bare = path.join(root, "remote.git");
   workRoot = path.join(root, "work");
   await fs.mkdir(workRoot);
@@ -77,7 +79,7 @@ describe("req-025-repository-adapters: GitFixWorkspaceFactory", () => {
 
   it("AC-2: check env holds only PATH, HOME, and CI", async () => {
     const ws = await factory().prepare(
-      spec({ checkCommand: [process.execPath, "-e", "console.log(JSON.stringify(Object.keys(process.env)))"] }),
+      spec({ checkCommand: [sandboxNode(), "-e", "console.log(JSON.stringify(Object.keys(process.env)))"] }),
     );
     try {
       const result = await ws.runCheck();
@@ -91,7 +93,7 @@ describe("req-025-repository-adapters: GitFixWorkspaceFactory", () => {
 
   it("AC-2: a check that outlives its timeout is killed and reports timedOut", async () => {
     const ws = await factory().prepare(
-      spec({ checkCommand: [process.execPath, "-e", "setTimeout(()=>{},10000)"], checkTimeoutMs: 300 }),
+      spec({ checkCommand: [sandboxNode(), "-e", "setTimeout(()=>{},10000)"], checkTimeoutMs: 300 }),
     );
     try {
       const started = Date.now();
@@ -164,7 +166,7 @@ describe("req-025-repository-adapters: GitFixWorkspaceFactory", () => {
 
   it("runCheck passes arguments literally with no shell", async () => {
     const ws = await factory().prepare(
-      spec({ checkCommand: [process.execPath, "-e", "console.log(process.argv.slice(1).join('|'))", "$HOME;echo pwned"] }),
+      spec({ checkCommand: [sandboxNode(), "-e", "console.log(process.argv.slice(1).join('|'))", "$HOME;echo pwned"] }),
     );
     try {
       const result = await ws.runCheck();
@@ -176,7 +178,7 @@ describe("req-025-repository-adapters: GitFixWorkspaceFactory", () => {
 
   it("runCheck cuts output at 20,000 characters", async () => {
     const ws = await factory().prepare(
-      spec({ checkCommand: [process.execPath, "-e", "process.stdout.write('x'.repeat(30000))"] }),
+      spec({ checkCommand: [sandboxNode(), "-e", "process.stdout.write('x'.repeat(30000))"] }),
     );
     try {
       const result = await ws.runCheck();
@@ -187,7 +189,7 @@ describe("req-025-repository-adapters: GitFixWorkspaceFactory", () => {
   });
 
   it("runCheck passes the exit code through", async () => {
-    const ws = await factory().prepare(spec({ checkCommand: [process.execPath, "-e", "process.exit(3)"] }));
+    const ws = await factory().prepare(spec({ checkCommand: [sandboxNode(), "-e", "process.exit(3)"] }));
     try {
       const result = await ws.runCheck();
       expect(result.exitCode).toBe(3);

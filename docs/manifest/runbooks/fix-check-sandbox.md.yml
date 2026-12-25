@@ -1,0 +1,18 @@
+doc: docs/runbooks/fix-check-sandbox.md
+type: how-to
+scope: How an operator sets up a host for the fix check sandbox, probes it, and reads each sandbox failure.
+out_of_scope:
+  - "Design reasons belong in docs/adr/."
+  - "Port contracts belong in src/repository/docs/interface-contract.md."
+sections:
+  - "Set-up"
+  - "Probe"
+  - "Failures"
+  - "Limits"
+limits:
+  words: 900
+  list_items: 12
+owner: ravintio-implement
+update_when:
+  - "src/repository/src/check-sandbox.ts"
+  - "src/repository/src/git-workspace.ts"

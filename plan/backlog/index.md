@@ -6,11 +6,11 @@ summary: "2 backlog entries across 2 themes."
 
 `node ravintio-north-star/scripts/backlog-index.mjs` writes this file, and CI checks it.
 
-## docs-accuracy
+## evidence
 
 | Id | Entry | Priority | Status | Filed |
 |----|-------|----------|--------|-------|
-| 0000017 | stale row 8 deferrals | low | open | 2026-12-25 |
+| 0000019 | evidence retention and S3 adapter | low | open | 2026-12-25 |
 
 ## resilience
 

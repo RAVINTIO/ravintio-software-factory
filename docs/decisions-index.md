@@ -44,6 +44,8 @@
 | [ADR-0036](adr/0036-transient-model-failures-keep-fix-in-progress.md) | A transient model failure keeps a fix in progress | accepted |
 | [ADR-0037](adr/0037-fault-and-hostile-input-fixtures.md) | Shared fault and hostile-input fixtures test each worker | accepted |
 | [ADR-0038](adr/0038-triage-resumes-its-own-interrupted-claim.md) | Triage resumes its own interrupted claim | accepted |
+| [ADR-0039](adr/0039-namespace-sandbox-for-the-fix-check.md) | Namespace sandbox for the fix check | accepted |
+| [ADR-0040](adr/0040-root-worker-runs-the-check-as-run-as-user.md) | A root worker runs the check as its run-as user | accepted |
 
 ## Status key
 

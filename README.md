@@ -7,7 +7,7 @@ This repository builds a controlled system that discovers customer-visible web d
 1. Discovery runs one catalogue journey in Chromium and stores redacted, bounded evidence.
 2. It records one Candidate finding for each signal in that evidence.
 3. Triage merges repeats under one dedup key. It promotes a finding to Ready, defers it, or rejects it by `triage-policy/v1`.
-4. The fixer reproduces a Ready finding and asks the model for one source change and one test. A fixed policy checks the change, and a regression proof runs the test before and after it. The fixer then opens one pull request for human review.
+4. The fixer reproduces a Ready finding and asks the model for one source change and one test. A fixed policy checks the change, and a regression proof runs the test before and after it. The fixer then opens one pull request for human review. Each check runs in a sandbox with no network, inside resource limits, and never as host root. The [fix check sandbox runbook](docs/runbooks/fix-check-sandbox.md) covers host set-up and failures.
 
 A model gateway serves the fixer. It refuses a caller outside the prompt's role list and redacts the input. Only output that meets the prompt contract counts as a proposal. The gateway also denies a call once the estimated spend in a time window reaches a set limit.
 
@@ -27,6 +27,7 @@ CI downloads the gitleaks release archive and checks its SHA-256 before use. A s
 - pnpm 12
 - PostgreSQL 16 or later for the adapter tests. Set `DATABASE_URL` to a database the tests may write to. Without it, the adapter tests skip
 - gitleaks v8.30.1 for the secret scan. Run `go install github.com/zricethezav/gitleaks/v8@v8.30.1`, then add `$(go env GOPATH)/bin` to `PATH`
+- Linux with util-linux and unprivileged user namespaces for the sandbox tests. With `REQUIRE_SANDBOX=1`, a host that cannot sandbox fails the sandbox readiness tests. Without it, the tests that start a sandbox skip
 - Chromium for the browser tests. Run `pnpm --filter @ravintio/browser exec playwright install chromium`, or set `CHROMIUM_EXECUTABLE_PATH` to a local Chromium build
 
 ## Commands
