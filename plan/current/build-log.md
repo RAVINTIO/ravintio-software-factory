@@ -105,3 +105,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-036: req-036, req-020, req-024, req-027, req-028, req-030, and req-007 files, 295 passed. tsc clean (2026-12-25T11:58:30Z)
 - Done: REQ-036 (code, sonnet, low, 2026-12-25T11:58:30Z)
 - In progress: U4 living docs beside the domain and application mutation runs. U4 writes docs only (2026-12-25T11:58:50Z)
+- Improve: REQ-034 to REQ-036: cycle 1: domain new files 99.26, application workers.ts 96.70 and model-call.ts 97.04. No survivor needs a change (2026-12-25T11:59:41Z)
+- Done: REQ-034 refactor (code, primary, low, 2026-12-25T11:59:41Z)
+- Done: REQ-035 refactor (code, primary, low, 2026-12-25T11:59:41Z)
+- Done: REQ-036 refactor (code, primary, low, 2026-12-25T11:59:41Z)
