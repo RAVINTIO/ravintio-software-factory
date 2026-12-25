@@ -1,0 +1,97 @@
+import { execFile } from "node:child_process";
+import { promises as fs } from "node:fs";
+import os from "node:os";
+import path from "node:path";
+
+/** Resource limits for one check. `cpuSeconds` defaults to the check timeout in whole seconds. */
+export type CheckLimits = {
+  readonly cpuSeconds: number;
+  readonly processes: number;
+  readonly fileSizeBytes: number;
+  readonly openFiles: number;
+  readonly addressSpaceBytes: number | undefined;
+};
+
+export type CheckSandboxOptions = {
+  /** The user that a root worker gives the check (ADR-0040). A non-root worker ignores it. */
+  readonly runAs?: { readonly uid: number; readonly gid: number };
+  readonly limits?: Partial<CheckLimits>;
+  /** Paths of the util-linux tools. Each defaults to its bare name on PATH. */
+  readonly tools?: { readonly unshare?: string; readonly prlimit?: string; readonly setpriv?: string };
+};
+
+export type SandboxProbe = { readonly kind: "ready" } | { readonly kind: "unavailable"; readonly reason: string };
+
+export const DEFAULT_CHECK_LIMITS: Omit<CheckLimits, "cpuSeconds"> = Object.freeze({
+  processes: 256,
+  fileSizeBytes: 104_857_600,
+  openFiles: 1024,
+  addressSpaceBytes: undefined,
+});
+
+export const ROOT_REFUSAL = "check sandbox refuses to run as root without runAs";
+
+const NAMESPACE_FLAGS = ["--user", "--map-current-user", "--net", "--pid", "--fork", "--kill-child", "--ipc", "--uts", "--"] as const;
+
+function limit(name: keyof CheckLimits, value: number): number {
+  if (!Number.isInteger(value) || value <= 0) throw new Error(`invalid check limit ${name}`);
+  return value;
+}
+
+/** Builds the argument list that runs a check in new namespaces and inside its limits (ADR-0039). No shell runs. */
+export function sandboxCommand(
+  command: string,
+  args: readonly string[],
+  context: { readonly timeoutMs: number; readonly uid: number; readonly options: CheckSandboxOptions },
+): { file: string; args: string[] } {
+  const { options } = context;
+  const limits = { cpuSeconds: Math.max(1, Math.ceil(context.timeoutMs / 1000)), ...DEFAULT_CHECK_LIMITS, ...options.limits };
+  const prlimit = [
+    options.tools?.prlimit ?? "prlimit",
+    `--cpu=${limit("cpuSeconds", limits.cpuSeconds)}`,
+    `--nproc=${limit("processes", limits.processes)}`,
+    `--fsize=${limit("fileSizeBytes", limits.fileSizeBytes)}`,
+    `--nofile=${limit("openFiles", limits.openFiles)}`,
+    ...(limits.addressSpaceBytes === undefined ? [] : [`--as=${limit("addressSpaceBytes", limits.addressSpaceBytes)}`]),
+    "--",
+    command,
+    ...args,
+  ];
+  const unshare = options.tools?.unshare ?? "unshare";
+  if (context.uid !== 0) return { file: unshare, args: [...NAMESPACE_FLAGS, ...prlimit] };
+  const runAs = options.runAs;
+  if (runAs === undefined) throw new Error(ROOT_REFUSAL);
+  for (const key of ["uid", "gid"] as const) {
+    if (!Number.isInteger(runAs[key]) || runAs[key] <= 0) throw new Error(`invalid runAs ${key}`);
+  }
+  return {
+    file: options.tools?.setpriv ?? "setpriv",
+    args: [`--reuid=${runAs.uid}`, `--regid=${runAs.gid}`, "--clear-groups", "--inh-caps=-all", "--", unshare, ...NAMESPACE_FLAGS, ...prlimit],
+  };
+}
+
+/** Runs `true` in the sandbox in a scratch folder, and says whether this host can sandbox a check. */
+export async function probeCheckSandbox(options: CheckSandboxOptions): Promise<SandboxProbe> {
+  let built: { file: string; args: string[] };
+  try {
+    built = sandboxCommand("true", [], { timeoutMs: 10_000, uid: process.getuid?.() ?? 0, options });
+  } catch (error) {
+    return { kind: "unavailable", reason: (error as Error).message };
+  }
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "ravintio-probe-"));
+  try {
+    await fs.chmod(dir, 0o755);
+    return await new Promise<SandboxProbe>((resolve) => {
+      execFile(built.file, built.args, { cwd: dir, env: { PATH: process.env["PATH"] ?? "" }, timeout: 10_000, encoding: "utf8" }, (error, stdout, stderr) => {
+        if (error === null) {
+          resolve({ kind: "ready" });
+          return;
+        }
+        const code = (error as NodeJS.ErrnoException).code ?? "none";
+        resolve({ kind: "unavailable", reason: `exit ${code}: ${(stdout + stderr).trim().slice(0, 200)}` });
+      });
+    });
+  } finally {
+    await fs.rm(dir, { recursive: true, force: true });
+  }
+}

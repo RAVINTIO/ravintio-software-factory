@@ -87,3 +87,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- OS gap: the session folder /tmp/claude-0 had mode 700, so user 65534 could not run Node. The agent set mode 711 on this host only (2026-12-25T13:43:30Z)
+- RED: U1 (2026-12-25T13:44:09Z)
+- GREEN: U1 (2026-12-25T13:45:16Z)
+- Done: U1 (code, primary, low, 2026-12-25T13:45:16Z)
+- OS gap: the host resets /tmp/claude-0 to mode 700, so the mode 711 change did not hold. The REQ-044 test helper picks a Node that user 65534 can reach, /usr/local/bin/node on this host (2026-12-25T13:45:16Z)
+- Tests run: REQ-044: src/repository/test/test-req-044-check-sandbox.test.ts, 18 passed with REQUIRE_SANDBOX=1 (2026-12-25T13:45:16Z) (2026-12-25T13:45:16Z)
