@@ -87,3 +87,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - RED: REQ-039 (2026-12-25T12:26:46Z)
+- GREEN: REQ-039 (2026-12-25T12:27:17Z)
+- Tests run: REQ-039: src/quality-gates/test/test-req-039-ci-pins.test.ts, test-req-033-secret-scan.test.ts. The install step ran locally: the pinned checksum passed, a wrong one failed with no binary (2026-12-25T12:27:17Z)
+- Done: REQ-039 (code, inline, low, 2026-12-25T12:27:17Z)
