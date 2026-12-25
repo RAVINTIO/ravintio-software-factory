@@ -46,7 +46,8 @@ class GitFixWorkspace implements FixWorkspace {
   private readonly root: string;
   private readonly spec: WorkspaceSpec;
   private readonly sandbox: CheckSandboxOptions;
-  private readonly written = new Set<string>();
+  // Each written path and its text. The push restores this text, so a check cannot change what ships.
+  private readonly written = new Map<string, string>();
 
   constructor(root: string, spec: WorkspaceSpec, sandbox: CheckSandboxOptions) {
     this.root = root;
@@ -102,7 +103,7 @@ class GitFixWorkspace implements FixWorkspace {
     const full = await this.contained(file);
     await fs.mkdir(path.dirname(full), { recursive: true });
     await fs.writeFile(full, text, "utf8");
-    this.written.add(path.relative(this.root, full));
+    this.written.set(path.relative(this.root, full), text);
   }
 
   async runCheck(): Promise<CheckResult> {
@@ -128,7 +129,16 @@ class GitFixWorkspace implements FixWorkspace {
   }
 
   async commitAndPush(branch: string, message: string): Promise<void> {
-    const paths = [...this.written];
+    const paths = [...this.written.keys()];
+    for (const [rel, text] of this.written) {
+      // Check the parent, not the file: the check may have swapped the file for a link, and the rm drops it.
+      const parent = await this.contained(path.dirname(rel));
+      await fs.mkdir(parent, { recursive: true });
+      const full = path.join(parent, path.basename(rel));
+      // Remove first, then create with O_EXCL, so a link that the check left is never followed.
+      await fs.rm(full, { recursive: true, force: true });
+      await fs.writeFile(full, text, { encoding: "utf8", flag: "wx" });
+    }
     await git(this.root, ["checkout", "-B", branch]);
     await git(this.root, ["add", "--", ...paths]);
     await git(this.root, ["commit", "-m", message]);
@@ -141,11 +151,13 @@ class GitFixWorkspace implements FixWorkspace {
 }
 
 // Gives every path under root to one user, links included, without following a link.
-async function chownTree(root: string, uid: number, gid: number): Promise<void> {
+// The top-level .git stays with the worker, so the check user cannot change it on the host.
+async function chownTree(root: string, uid: number, gid: number, top = true): Promise<void> {
   await fs.lchown(root, uid, gid);
   for (const entry of await fs.readdir(root, { withFileTypes: true })) {
+    if (top && entry.name === ".git") continue;
     const full = path.join(root, entry.name);
-    if (entry.isDirectory()) await chownTree(full, uid, gid);
+    if (entry.isDirectory()) await chownTree(full, uid, gid, false);
     else await fs.lchown(full, uid, gid);
   }
 }

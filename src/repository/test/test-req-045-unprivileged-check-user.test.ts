@@ -1,6 +1,6 @@
 // REGRESSION-CANDIDATE: covers the run-as user of a root worker and the root refusal
 import { execFileSync } from "node:child_process";
-import { promises as fs } from "node:fs";
+import { promises as fs, readdirSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -9,6 +9,7 @@ import { GitFixWorkspaceFactory, ROOT_REFUSAL, sandboxCommand } from "../src/ind
 import { hostProbe, hostSandbox, isRoot, RUN_AS_TEST_USER, sandboxNode } from "./sandbox-host.ts";
 
 const SETPRIV = ["--reuid=65534", "--regid=65534", "--clear-groups", "--inh-caps=-all", "--", "unshare"];
+const sandboxUid = (file: string) => fs.stat(file).then((s) => s.uid);
 
 describe("req-045 unprivileged-check-user: AC-1 a root worker drops to runAs", () => {
   it("req-045 AC-1 uid 0 with runAs starts with setpriv, then unshare", () => {
@@ -79,6 +80,13 @@ describe("req-045 unprivileged-check-user: the workspace on this host", () => {
     await fs.rm(root, { recursive: true, force: true });
   });
 
+  // The one clone folder under work while a test holds its workspace open.
+  function cloneRoot(): string {
+    const [name] = readdirSync(path.join(root, "work"));
+    if (name === undefined) throw new Error("no clone");
+    return path.join(root, "work", name);
+  }
+
   it("req-045 AC-2 a root worker with no runAs throws, and the check never starts", async (ctx) => {
     if (!isRoot) ctx.skip();
     const marker = path.join(root, "started");
@@ -109,7 +117,7 @@ describe("req-045 unprivileged-check-user: the workspace on this host", () => {
 
   it("req-045 AC-3 the check runs as a non-root user, writes in the clone, and the push still works", async (ctx) => {
     if (!ready) ctx.skip();
-    const script = 'require("node:fs").writeFileSync("out.txt","x");console.log(process.getuid())';
+    const script = 'require("node:fs").writeFileSync("out.txt","x")';
     const ws = await new GitFixWorkspaceFactory({ workRoot: path.join(root, "work"), sandbox: hostSandbox() }).prepare(
       spec([sandboxNode(), "-e", script]),
     );
@@ -117,7 +125,7 @@ describe("req-045 unprivileged-check-user: the workspace on this host", () => {
       await ws.write("src/a.ts", "two\n");
       const result = await ws.runCheck();
       expect(result.exitCode).toBe(0);
-      const uid = Number(result.output.trim());
+      const uid = await sandboxUid(path.join(cloneRoot(), "out.txt"));
       expect(uid).not.toBe(0);
       if (isRoot) expect(uid).toBe(RUN_AS_TEST_USER.uid);
       expect(await ws.read("out.txt")).toBe("x");
@@ -129,16 +137,35 @@ describe("req-045 unprivileged-check-user: the workspace on this host", () => {
     }
   });
 
-  it("req-045 AC-3 a root worker gives every path of the clone to runAs before the check", async (ctx) => {
+  it("req-045 AC-3 a root worker gives every path of the clone but .git to runAs before the check", async (ctx) => {
     if (!isRoot || !ready) ctx.skip();
-    const ws = await new GitFixWorkspaceFactory({ workRoot: path.join(root, "work"), sandbox: hostSandbox() }).prepare(
-      spec(["sh", "-c", "find . -not -user 65534 | head -1"]),
-    );
+    const ws = await new GitFixWorkspaceFactory({ workRoot: path.join(root, "work"), sandbox: hostSandbox() }).prepare(spec(["true"]));
     try {
       await ws.write("src/new/b.ts", "b\n");
       const result = await ws.runCheck();
       expect(result.exitCode).toBe(0);
-      expect(result.output.trim()).toBe("");
+      const clone = cloneRoot();
+      for (const rel of ["", "src", "src/a.ts", "src/new", "src/new/b.ts"]) {
+        expect(await sandboxUid(path.join(clone, rel))).toBe(RUN_AS_TEST_USER.uid);
+      }
+      expect(await sandboxUid(path.join(clone, ".git"))).toBe(0);
+      expect(await sandboxUid(path.join(clone, ".git", "config"))).toBe(0);
+    } finally {
+      await ws.dispose();
+    }
+  });
+
+  it("req-045 AC-3 a check that rewrites a written file cannot change what the push holds", async (ctx) => {
+    if (!ready) ctx.skip();
+    const ws = await new GitFixWorkspaceFactory({ workRoot: path.join(root, "work"), sandbox: hostSandbox() }).prepare(
+      spec(["sh", "-c", "echo tampered > src/a.ts"]),
+    );
+    try {
+      await ws.write("src/a.ts", "checked\n");
+      expect((await ws.runCheck()).exitCode).toBe(0);
+      expect(await ws.read("src/a.ts")).toBe("tampered\n");
+      await ws.commitAndPush("fix/f-tamper", "Fix f-tamper");
+      expect(git(bare, ["show", "fix/f-tamper:src/a.ts"])).toBe("checked\n");
     } finally {
       await ws.dispose();
     }

@@ -17,7 +17,7 @@ export type CheckSandboxOptions = {
   readonly runAs?: { readonly uid: number; readonly gid: number };
   readonly limits?: Partial<CheckLimits>;
   /** Paths of the util-linux tools. Each defaults to its bare name on PATH. */
-  readonly tools?: { readonly unshare?: string; readonly prlimit?: string; readonly setpriv?: string };
+  readonly tools?: { readonly unshare?: string; readonly prlimit?: string; readonly setpriv?: string; readonly sh?: string };
 };
 
 export type SandboxProbe = { readonly kind: "ready" } | { readonly kind: "unavailable"; readonly reason: string };
@@ -31,7 +31,23 @@ export const DEFAULT_CHECK_LIMITS: Omit<CheckLimits, "cpuSeconds"> = Object.free
 
 export const ROOT_REFUSAL = "check sandbox refuses to run as root without runAs";
 
-const NAMESPACE_FLAGS = ["--user", "--map-current-user", "--net", "--pid", "--fork", "--kill-child", "--ipc", "--uts", "--"] as const;
+const NAMESPACE_FLAGS = [
+  "--user",
+  "--map-root-user",
+  "--mount",
+  "--mount-proc",
+  "--net",
+  "--pid",
+  "--fork",
+  "--kill-child",
+  "--ipc",
+  "--uts",
+  "--",
+] as const;
+
+// Runs inside the new namespaces, before the capability drop. An empty tmpfs with mode 000 covers .git,
+// so the check can neither read the clone's config nor plant a hook that the worker runs later.
+const HIDE_GIT = 'if [ -e .git ]; then mount -t tmpfs -o size=1m,mode=000 tmpfs .git || exit 125; fi; unset PWD OLDPWD; exec "$@"';
 
 function limit(name: keyof CheckLimits, value: number): number {
   if (!Number.isInteger(value) || value <= 0) throw new Error(`invalid check limit ${name}`);
@@ -57,16 +73,30 @@ export function sandboxCommand(
     command,
     ...args,
   ];
+  const setpriv = options.tools?.setpriv ?? "setpriv";
+  const inner = [
+    ...NAMESPACE_FLAGS,
+    options.tools?.sh ?? "sh",
+    "-c",
+    HIDE_GIT,
+    "sandbox",
+    setpriv,
+    "--inh-caps=-all",
+    "--bounding-set=-all",
+    "--no-new-privs",
+    "--",
+    ...prlimit,
+  ];
   const unshare = options.tools?.unshare ?? "unshare";
-  if (context.uid !== 0) return { file: unshare, args: [...NAMESPACE_FLAGS, ...prlimit] };
+  if (context.uid !== 0) return { file: unshare, args: inner };
   const runAs = options.runAs;
   if (runAs === undefined) throw new Error(ROOT_REFUSAL);
   for (const key of ["uid", "gid"] as const) {
     if (!Number.isInteger(runAs[key]) || runAs[key] <= 0) throw new Error(`invalid runAs ${key}`);
   }
   return {
-    file: options.tools?.setpriv ?? "setpriv",
-    args: [`--reuid=${runAs.uid}`, `--regid=${runAs.gid}`, "--clear-groups", "--inh-caps=-all", "--", unshare, ...NAMESPACE_FLAGS, ...prlimit],
+    file: setpriv,
+    args: [`--reuid=${runAs.uid}`, `--regid=${runAs.gid}`, "--clear-groups", "--inh-caps=-all", "--", unshare, ...inner],
   };
 }
 

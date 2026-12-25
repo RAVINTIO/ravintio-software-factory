@@ -126,3 +126,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Rework: REQ-044 (U1): the check could plant .git hooks that the worker runs, so the sandbox hides .git (2026-12-25T13:59:18Z) (2026-12-25T13:59:18Z)
+- Rework: REQ-045 (U2): the check could rewrite a file after the policy check, so the push restores it (2026-12-25T13:59:18Z) (2026-12-25T13:59:18Z)
+- RED: U1 (2026-12-25T13:59:26Z)
+- GREEN: U1 (2026-12-25T14:00:50Z)
+- Done: U1 (code, primary, low, 2026-12-25T14:00:50Z)
+- Tests run: REQ-044, REQ-045: test-req-044-check-sandbox, test-req-045-unprivileged-check-user, test-req-025-repository-adapters (2026-12-25T14:00:50Z) (2026-12-25T14:00:50Z)

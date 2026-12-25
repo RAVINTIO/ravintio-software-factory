@@ -9,7 +9,10 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { DEFAULT_CHECK_LIMITS, probeCheckSandbox, sandboxCommand } from "../src/index.ts";
 import { hostProbe, hostSandbox, isRoot, sandboxNode, sandboxRequired } from "./sandbox-host.ts";
 
-const NAMESPACES = ["unshare", "--user", "--map-current-user", "--net", "--pid", "--fork", "--kill-child", "--ipc", "--uts", "--"];
+const NAMESPACES = ["unshare", "--user", "--map-root-user", "--mount", "--mount-proc", "--net", "--pid", "--fork", "--kill-child", "--ipc", "--uts", "--"];
+const HIDE_GIT = ["sh", "-c", 'if [ -e .git ]; then mount -t tmpfs -o size=1m,mode=000 tmpfs .git || exit 125; fi; unset PWD OLDPWD; exec "$@"', "sandbox"];
+const DROP_CAPS = ["setpriv", "--inh-caps=-all", "--bounding-set=-all", "--no-new-privs", "--"];
+const PREFIX = [...NAMESPACES.slice(1), ...HIDE_GIT, ...DROP_CAPS];
 
 function run(file: string, args: readonly string[], cwd: string): Promise<{ code: number | null; output: string }> {
   return new Promise((resolve) => {
@@ -21,11 +24,11 @@ function run(file: string, args: readonly string[], cwd: string): Promise<{ code
 }
 
 describe("req-044 check-sandbox: AC-1 the builder lists the namespaces and limits", () => {
-  it("req-044 AC-1 a non-root worker gets unshare, then prlimit with the defaults, then the check", () => {
+  it("req-044 AC-1 a non-root worker gets unshare, the .git mount, the capability drop, then prlimit and the check", () => {
     const built = sandboxCommand("pnpm", ["test"], { timeoutMs: 60_000, uid: 1000, options: {} });
     expect(built).toEqual({
       file: "unshare",
-      args: [...NAMESPACES.slice(1), "prlimit", "--cpu=60", "--nproc=256", "--fsize=104857600", "--nofile=1024", "--", "pnpm", "test"],
+      args: [...PREFIX, "prlimit", "--cpu=60", "--nproc=256", "--fsize=104857600", "--nofile=1024", "--", "pnpm", "test"],
     });
   });
 
@@ -47,14 +50,21 @@ describe("req-044 check-sandbox: AC-1 the builder lists the namespaces and limit
       uid: 1000,
       options: { limits: { cpuSeconds: 5, processes: 9, fileSizeBytes: 7, openFiles: 3, addressSpaceBytes: 8 } },
     });
-    expect(built.args.slice(NAMESPACES.length - 1)).toEqual(["prlimit", "--cpu=5", "--nproc=9", "--fsize=7", "--nofile=3", "--as=8", "--", "t", "a b", "$HOME"]);
+    expect(built.args.slice(PREFIX.length)).toEqual(["prlimit", "--cpu=5", "--nproc=9", "--fsize=7", "--nofile=3", "--as=8", "--", "t", "a b", "$HOME"]);
   });
 
   it("req-044 AC-1 tool paths replace the bare names", () => {
-    const built = sandboxCommand("t", [], { timeoutMs: 1000, uid: 1000, options: { tools: { unshare: "/opt/u", prlimit: "/opt/p" } } });
+    const built = sandboxCommand("t", [], {
+      timeoutMs: 1000,
+      uid: 1000,
+      options: { tools: { unshare: "/opt/u", prlimit: "/opt/p", setpriv: "/opt/s", sh: "/opt/sh" } },
+    });
     expect(built.file).toBe("/opt/u");
     expect(built.args).toContain("/opt/p");
+    expect(built.args).toContain("/opt/s");
+    expect(built.args).toContain("/opt/sh");
     expect(built.args).not.toContain("prlimit");
+    expect(built.args).not.toContain("setpriv");
   });
 
   it.each(["cpuSeconds", "processes", "fileSizeBytes", "openFiles", "addressSpaceBytes"] as const)(
@@ -118,12 +128,42 @@ describe("req-044 check-sandbox: AC-2 the check has no network and stays in its 
     expect(result.output.toLowerCase()).toContain("fork");
   });
 
-  it("req-044 AC-2 the check runs as a non-root user", async (ctx) => {
+  it("req-044 AC-2 a file that the check writes belongs to a non-root host user", async (ctx) => {
     if (!ready) ctx.skip();
-    const built = sandboxCommand("id", ["-u"], { timeoutMs: 20_000, uid: process.getuid?.() ?? 0, options: hostSandbox() });
+    const built = sandboxCommand("sh", ["-c", "echo x > owned.txt"], { timeoutMs: 20_000, uid: process.getuid?.() ?? 0, options: hostSandbox() });
     const result = await run(built.file, built.args, dir);
     expect(result.code).toBe(0);
-    expect(result.output.trim()).not.toBe("0");
+    expect((await fs.stat(path.join(dir, "owned.txt"))).uid).not.toBe(0);
+  });
+
+  it("req-044 AC-2 the check cannot read or write .git, cannot unmount it, and holds no capability", async (ctx) => {
+    if (!ready) ctx.skip();
+    await fs.mkdir(path.join(dir, ".git", "hooks"), { recursive: true });
+    await fs.writeFile(path.join(dir, ".git", "config"), "[core]\n");
+    await fs.chmod(path.join(dir, ".git"), 0o777);
+    await fs.chmod(path.join(dir, ".git", "hooks"), 0o777);
+    const script = [
+      "cat .git/config >/dev/null 2>&1 && echo read-config",
+      "echo hook > .git/hooks/pre-commit 2>/dev/null && echo wrote-hook",
+      "umount .git 2>/dev/null && echo unmounted",
+      "grep CapEff /proc/self/status",
+      "echo done",
+    ].join("; ");
+    const built = sandboxCommand("sh", ["-c", script], { timeoutMs: 20_000, uid: process.getuid?.() ?? 0, options: hostSandbox() });
+    const result = await run(built.file, built.args, dir);
+    expect(result.output).toContain("done");
+    expect(result.output).not.toContain("read-config");
+    expect(result.output).not.toContain("wrote-hook");
+    expect(result.output).not.toContain("unmounted");
+    expect(result.output).toMatch(/CapEff:\s+0+\n/);
+    await expect(fs.access(path.join(dir, ".git", "hooks", "pre-commit"))).rejects.toThrow();
+  });
+
+  it("req-044 AC-2 the check sees only its own processes", async (ctx) => {
+    if (!ready) ctx.skip();
+    const built = sandboxCommand("sh", ["-c", "ls /proc | grep -c '^[0-9]'"], { timeoutMs: 20_000, uid: process.getuid?.() ?? 0, options: hostSandbox() });
+    const result = await run(built.file, built.args, dir);
+    expect(Number(result.output.trim())).toBeLessThan(10);
   });
 });
 
@@ -149,7 +189,9 @@ describe("req-044 check-sandbox: AC-3 the probe reports the host", () => {
   it("req-044 AC-3 the probe removes its scratch folder", async () => {
     const before = (await fs.readdir(os.tmpdir())).filter((n) => n.startsWith("ravintio-probe-"));
     await probeCheckSandbox(hostSandbox());
-    const after = (await fs.readdir(os.tmpdir())).filter((n) => n.startsWith("ravintio-probe-"));
-    expect(after).toEqual(before);
+    // Other test files probe at the same time, so a folder new since before must vanish once their probes end.
+    const scratch = async () =>
+      (await fs.readdir(os.tmpdir())).filter((n) => n.startsWith("ravintio-probe-") && !before.includes(n));
+    await expect.poll(scratch, { timeout: 5000, interval: 100 }).toEqual([]);
   });
 });
