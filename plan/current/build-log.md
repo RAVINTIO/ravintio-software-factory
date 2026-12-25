@@ -110,3 +110,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Rework: REQ-040 (U1): the disable-comment search matched its own test file once tracked (2026-12-25T13:13:47Z) (2026-12-25T13:13:47Z)
 - Rework: REQ-042 (U3): a mutant on the Triaging check survived, so a reject-crash case now pins it (2026-12-25T13:18:46Z) (2026-12-25T13:18:46Z)
 - Rework: REQ-041 (U2): equivalent mutants on the failed-kind check, so isTransient now takes a null category (2026-12-25T13:18:46Z) (2026-12-25T13:18:46Z)
+- Tests run: full suite: 1729 passed, 0 failed, 1 skipped guard. Mutation: domain 96.45, application 94.52, then 94.90 after the survivor fixes (2026-12-25T13:20:47Z)

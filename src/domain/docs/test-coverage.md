@@ -21,4 +21,4 @@
 | `test/test-req-035-parse-operator-directory.test.ts` | A valid directory, each problem code, and the list of every problem |
 | `test/test-req-036-spend-limit.test.ts` | Each limit range edge and the spend decision |
 
-Mutation score: 96.62 (break threshold 90). The surviving mutants in `catalogue.ts`, `selection.ts`, `triage-policy.ts`, `model-output.ts`, `model-request.ts`, and `fix-policy.ts` change nothing a caller can observe.
+Mutation score: 96.45 (break threshold 90). The surviving mutants in `fix-policy.ts`, `catalogue.ts`, `selection.ts`, `triage-policy.ts`, `model-output.ts`, `model-request.ts`, and `fix-policy.ts` change nothing a caller can observe.
