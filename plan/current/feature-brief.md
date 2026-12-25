@@ -16,7 +16,7 @@ Brief section 10 asks the fixer to run in ephemeral sandboxes with restricted ne
 
 | Feature | User Stories | Priority | Wave |
 |---------|-------------|----------|------|
-| Check sandbox | As a security reviewer, I rely on a fix check that runs with no network and with resource limits, so a hostile test cannot reach out or exhaust the host | must-have | 1 |
+| Check sandbox | As a security reviewer, I rely on a fix check with no network and with resource limits, so a hostile test stays contained | must-have | 1 |
 | Unprivileged check user | As an operator, I rely on a check that never runs as root, so a worker started as root still confines the check | must-have | 1 |
 | Sandbox in CI | As a maintainer, I rely on CI to run the sandbox tests, so a host that cannot sandbox fails the build | must-have | 1 |
 | Sandbox runbook | As an operator, I rely on a runbook for the sandbox, so I can set up a host and read a sandbox failure | must-have | 1 |
