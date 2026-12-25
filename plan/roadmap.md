@@ -19,7 +19,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 5 | 0000005-triage-and-deduplication | Triage and deduplication | A triage worker normalises observations, computes a deterministic deduplication key, and promotes, rejects, or defers each one with a reason | shipped | [#5](https://github.com/ravintio/ravintio-software-factory/pull/5) |
 | 6 | 0000006-model-gateway | Model gateway | A provider-neutral gateway validates every model output against a schema and records model, prompt version, cost, and failure | shipped | [#6](https://github.com/ravintio/ravintio-software-factory/pull/6) |
 | 7 | 0000007-fixer-pull-request | Fixer to open pull request | A fixer leases one promoted finding, reproduces it in a sandbox, adds a regression test, and opens a linked pull request in a non-production repository | shipped | [#7](https://github.com/ravintio/ravintio-software-factory/pull/7) |
-| 8 | 0000008-operations-and-observability | Operations and observability | Workers emit OpenTelemetry traces and metrics and support pause, drain, revoke, and replay from an audited checkpoint | active | - |
+| 8 | 0000008-operations-and-observability | Operations and observability | Workers emit OpenTelemetry traces and metrics and support pause, drain, revoke, and replay from an audited checkpoint | shipped | [#8](https://github.com/ravintio/ravintio-software-factory/pull/8) |
 | 9 | 0000009-hardening-and-runbooks | Hardening and runbooks | Resilience and security tests, a sandbox for the fix check, a gitleaks secret scan in local checks and CI, checkpoint retention and URL redaction, an operator identity for worker controls, cost limits, a weekly mutation campaign, and runbooks meet the definition of done | planned | - |
 
 ## Change log
@@ -45,3 +45,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-25T10:31:26Z: 0000007-fixer-pull-request set to shipped (PR 7 squashed into main).
 - 2026-12-25T10:31:33Z: 0000008-operations-and-observability set to active (first planned row).
 - 2026-12-25T11:00:03Z: 0000009-hardening-and-runbooks gains checkpoint retention, URL redaction, and an operator identity (security report S-001, S-006, and S-008 of feature 8).
+- 2026-12-25T11:09:02Z: 0000008-operations-and-observability set to shipped (PR 8 squashed into main).

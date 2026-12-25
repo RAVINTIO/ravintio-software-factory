@@ -2,7 +2,7 @@
 
 **Feature:** Operations and observability
 **Version:** 0.8.0
-**PR:** pending. The north-star skill sets the link in its post-merge commit.
+**PR:** [#8](https://github.com/ravintio/ravintio-software-factory/pull/8). The north-star skill sets the link in its post-merge commit.
 
 ## What changed
 
