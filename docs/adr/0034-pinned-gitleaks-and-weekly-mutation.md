@@ -1,7 +1,7 @@
 ---
 title: "ADR 0034: CI checks a pinned gitleaks archive and runs mutation each week"
 summary: "CI downloads the gitleaks release archive and checks its SHA-256, with no Go toolchain. A scheduled workflow runs pnpm mutate weekly and on demand."
-status: "proposed"
+status: "accepted"
 component: "quality-gates"
 version: "0.11.0"
 ---

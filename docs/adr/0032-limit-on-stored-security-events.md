@@ -1,7 +1,7 @@
 ---
 title: "ADR 0032: Store at most 100 security events for each subject in 60 minutes"
 summary: "recordSecurityEvent counts a subject's recent events. At the limit it stores nothing and counts the event as suppressed."
-status: "proposed"
+status: "accepted"
 component: "application"
 version: "0.11.0"
 ---
