@@ -54,7 +54,7 @@ scope:
   outOfScope:
     - "A pre-commit hook, which the pack owns"
   deferred:
-    - "A weekly mutation campaign, roadmap row 10"
+    - "A weekly mutation campaign, roadmap row 11"
 
 risk:
   level: "low"

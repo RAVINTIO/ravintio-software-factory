@@ -54,7 +54,7 @@ scope:
   outOfScope:
     - "Dashboards, alerts, and exporter set-up"
   deferred:
-    - "Alert rules, roadmap row 13"
+    - "Alert rules, roadmap row 15"
 
 risk:
   level: "low"
@@ -66,7 +66,7 @@ quality:
     integration: 0
     e2e: 0
   techDebt:
-    - "ESLint waits for typescript-eslint support of TypeScript 7, roadmap row 10"
+    - "ESLint waits for typescript-eslint support of TypeScript 7, roadmap row 12"
   quirks: []
 
 pipeline:
