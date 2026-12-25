@@ -110,3 +110,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-028: application and test-support projects, 253 passed. Adapters project, 58 passed (2026-12-25T10:44:55Z)
 - Done: REQ-028 test-writer (code, sonnet, low, 2026-12-25T10:44:55Z)
 - Done: REQ-028 implementer (code, sonnet, low, 2026-12-25T10:44:55Z)
+- RED: REQ-029 (2026-12-25T10:45:19Z)
