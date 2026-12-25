@@ -97,3 +97,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: REQ-030 (2026-12-25T11:23:43Z)
 - Tests run: REQ-030: domain req-030 and req-011, 58 passed. Application req-030 and req-027, 53 passed (2026-12-25T11:23:43Z)
 - Done: REQ-030 (code, sonnet, low, 2026-12-25T11:23:43Z)
+- GREEN: REQ-033 (2026-12-25T11:23:45Z)
+- Tests run: REQ-033: quality-gates, 5 passed and 1 skipped guard. Domain req-001 toolchain passed. pnpm secrets: no leaks (2026-12-25T11:23:45Z)
+- Done: REQ-033 (code, inline, low, 2026-12-25T11:23:45Z)

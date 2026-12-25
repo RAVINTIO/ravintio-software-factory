@@ -1,0 +1,6 @@
+# gitleaks configuration (ADR-0027). The default rules apply, with no allowlist.
+# A test fixture uses a test- value, such as test-key, that no rule matches.
+title = "ravintio"
+
+[extend]
+useDefault = true

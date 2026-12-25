@@ -7,10 +7,11 @@
     "node": ">=26.0.0 <27"
   },
   "scripts": {
+    "secrets": "gitleaks git --no-banner --redact --config .gitleaks.toml",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
     "mutate": "pnpm -r --no-sort --workspace-concurrency=1 run mutate",
-    "check": "pnpm typecheck && pnpm test && pnpm mutate",
+    "check": "pnpm secrets && pnpm typecheck && pnpm test && pnpm mutate",
     "demo": "node src/application/src/demo.ts",
     "catalogue:check": "node src/application/src/catalogue-check.ts"
   },
