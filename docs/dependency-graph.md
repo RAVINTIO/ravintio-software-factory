@@ -32,5 +32,6 @@ flowchart LR
 - Only repository runs `git` or calls the GitHub API. It runs each program through `execFile` with no shell.
 - Only observability calls the OpenTelemetry API. Application reaches it through the `Telemetry` port.
 - Only adapters imports `pg`. Its tests import test-support for the contract suites.
+- Only adapters reads the operator directory file. It reads with `node:fs/promises` and never writes the file.
 - The domain builds the dedup basis as text. Application hashes it with `node:crypto`, so the domain stays free of Node imports.
 - quality-gates imports no component. Its tests use Node built-ins, Vitest, `git`, and the gitleaks binary.
