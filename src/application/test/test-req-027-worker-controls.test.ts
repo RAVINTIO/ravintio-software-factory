@@ -76,7 +76,7 @@ function fixStep(remoteUrl: string): WorkerStep {
       catalogue: exampleCatalogue(),
       workspace: { remoteUrl, baseBranch: "main", checkCommand: ["pnpm", "test"], checkTimeoutMs: 60_000 },
       contextPaths: ["src/cart.ts"],
-      model: { modelId: "test-model", pricing: { inputPerMillionUsd: 4, outputPerMillionUsd: 20 } },
+      model: { modelId: "test-model", pricing: { inputPerMillionUsd: 4, outputPerMillionUsd: 20 }, spendLimit: { limitUsd: 100, windowHours: 24 } },
       leaseTtlSeconds: 600,
       journeyTimeoutMs: 5_000,
     },
@@ -176,6 +176,7 @@ describe("req-027-worker-controls-and-checkpoints: AC-1 human controls with an a
           role,
           workerId: WORKER,
           action: "pause",
+          reason: "role",
           correlationId: "corr-control",
         },
       ]);
@@ -444,6 +445,7 @@ describe("req-027-worker-controls-and-checkpoints: AC-3 replay", () => {
         role: "triage",
         workerId: expect.any(String),
         action: "replay",
+        reason: "role",
         correlationId: "corr-replay",
       },
     ]);

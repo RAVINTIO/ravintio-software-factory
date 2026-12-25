@@ -34,7 +34,7 @@ function fixStep(remoteUrl: string, checkCommand: readonly string[] = ["pnpm", "
       catalogue: exampleCatalogue(),
       workspace: { remoteUrl, baseBranch: "main", checkCommand, checkTimeoutMs: 60_000 },
       contextPaths: ["src/cart.ts"],
-      model: { modelId: "test-model", pricing: { inputPerMillionUsd: 4, outputPerMillionUsd: 20 } },
+      model: { modelId: "test-model", pricing: { inputPerMillionUsd: 4, outputPerMillionUsd: 20 }, spendLimit: { limitUsd: 100, windowHours: 24 } },
       leaseTtlSeconds: 600,
       journeyTimeoutMs: 5_000,
     },

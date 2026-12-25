@@ -20,12 +20,14 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 6 | 0000006-model-gateway | Model gateway | A provider-neutral gateway validates every model output against a schema and records model, prompt version, cost, and failure | shipped | [#6](https://github.com/ravintio/ravintio-software-factory/pull/6) |
 | 7 | 0000007-fixer-pull-request | Fixer to open pull request | A fixer leases one promoted finding, reproduces it in a sandbox, adds a regression test, and opens a linked pull request in a non-production repository | shipped | [#7](https://github.com/ravintio/ravintio-software-factory/pull/7) |
 | 8 | 0000008-operations-and-observability | Operations and observability | Workers emit OpenTelemetry traces and metrics and support pause, drain, revoke, and replay from an audited checkpoint | shipped | [#8](https://github.com/ravintio/ravintio-software-factory/pull/8) |
-| 9 | 0000009-hardening-and-runbooks | Hardening | A gitleaks secret scan in local checks and CI, a credential check and a retention rule for stored checkpoints, and a durable store for security events | active | - |
-| 10 | 0000010-operator-identity-and-cost-limits | Operator identity and cost limits | Worker controls need a registered operator, model calls stop at a cost limit, repeated denials hit a rate limit, security events age out, CI pins its Go version, ESLint joins the check, resilience and security tests cover each worker, and a weekly mutation campaign runs in CI | planned | - |
-| 11 | 0000011-fix-check-sandbox | Fix check sandbox | The fix check runs in an ephemeral sandbox with no network and resource limits, and the runbooks cover it | planned | - |
-| 12 | 0000012-worker-runtime-and-operator-cli | Worker runtime and operator CLI | A worker process wires the real adapters and runs steps through the gate, and an operator CLI sends controls, replays, prunes, and shows status | planned | - |
-| 13 | 0000013-runbooks | Runbooks | Runbooks cover pause, recovery, replay, credential revocation, retention, and false positives, alert rules name the signals to watch, and a final check walks the definition of done | planned | - |
-| 14 | 0000014-recovery-and-defect-classes | Recovery and defect classes | A human moves a finding out of Blocked, triage reruns on a policy change, and discovery adds accessibility and layout checks | planned | - |
+| 9 | 0000009-hardening-and-runbooks | Hardening | A gitleaks secret scan in local checks and CI, a credential check and a retention rule for stored checkpoints, and a durable store for security events | shipped | [#9](https://github.com/ravintio/ravintio-software-factory/pull/9) |
+| 10 | 0000010-operator-identity-and-cost-limits | Operator identity and cost limits | Human-only actions need an operator id from a directory that a human edits, and model calls stop at a spend limit over a time window | active | - |
+| 11 | 0000015-denial-limits-and-ci-pins | Denial limits and CI pins | Repeated denials hit a rate limit, security events age out, CI pins its Go version, and a weekly mutation campaign runs in CI | planned | - |
+| 12 | 0000016-lint-and-resilience-tests | Lint and resilience tests | ESLint joins the check, and resilience and security tests cover each worker | planned | - |
+| 13 | 0000011-fix-check-sandbox | Fix check sandbox | The fix check runs in an ephemeral sandbox with no network and resource limits, and the runbooks cover it | planned | - |
+| 14 | 0000012-worker-runtime-and-operator-cli | Worker runtime and operator CLI | A worker process wires the real adapters and runs steps through the gate, and an operator CLI sends controls, replays, prunes, and shows status | planned | - |
+| 15 | 0000013-runbooks | Runbooks | Runbooks cover pause, recovery, replay, credential revocation, retention, false positives, and the operator directory file, alert rules name the signals to watch, and a final check walks the definition of done | planned | - |
+| 16 | 0000014-recovery-and-defect-classes | Recovery and defect classes | A human moves a finding out of Blocked, triage reruns on a policy change, and discovery adds accessibility and layout checks | planned | - |
 
 ## Change log
 
@@ -57,3 +59,8 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-25T11:15:07Z: row 9 gains a durable store for security events. Denied actions reach only an in-memory sink today (brief 10).
 - 2026-12-25T11:24:06Z: rows 10, 13, and 14 take six items that earlier docs deferred to row 9. Row 10 takes ESLint and denial rate limits. Row 13 takes alert rules. Row 14 takes the rest.
 - 2026-12-25T11:32:53Z: row 10 gains a retention rule for security events and a pinned Go version in CI (security report S-001 and S-005 of feature 9).
+- 2026-12-25T11:45:34Z: 0000009-hardening-and-runbooks set to shipped (PR 9 squashed into main).
+- 2026-12-25T11:45:41Z: 0000010-operator-identity-and-cost-limits set to active (first planned row).
+- 2026-12-25T11:47:45Z: row 10 keeps the operator directory and the cost limit, which fill its 8 points. The new row 11 takes the denial rate limit, event retention, the Go pin, and the mutation campaign.
+- 2026-12-25T11:47:45Z: the new row 12 takes ESLint and the resilience tests. Rows 11 to 14 become rows 13 to 16.
+- 2026-12-25T12:06:32Z: row 15 runbooks gain the owner and mode of the operator directory file (feature 10 security report S-002).

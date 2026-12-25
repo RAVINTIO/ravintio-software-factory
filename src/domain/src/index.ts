@@ -137,3 +137,7 @@ export type {
   WorkerControlRefusal,
   WorkerState,
 } from "./worker-control.ts";
+export { MAX_OPERATORS, OPERATOR_ID_PATTERN, parseOperatorDirectory } from "./operator-directory.ts";
+export type { OperatorDirectoryProblem, ParsedOperatorDirectory } from "./operator-directory.ts";
+export { SPEND_LIMIT_RANGES, checkSpendLimit, decideSpend } from "./spend-limit.ts";
+export type { SpendDecision, SpendLimit } from "./spend-limit.ts";

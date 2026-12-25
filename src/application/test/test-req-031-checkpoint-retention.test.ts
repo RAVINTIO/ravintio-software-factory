@@ -116,6 +116,7 @@ describe("req-031-checkpoint-retention: AC-3 refusals", () => {
         occurredAt: FIXED_TIME,
         actorId: "worker-triage",
         role: "triage",
+        reason: "role",
         correlationId: "corr-1",
       },
     ]);

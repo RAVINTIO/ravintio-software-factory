@@ -1,10 +1,21 @@
 import { createHash } from "node:crypto";
-import { checkPromptDefinition, checkOutputPolicy, estimateCost, guardModelRequest } from "@ravintio/domain";
-import type { ModelPricing, OutputValue, PromptDefinition, Role } from "@ravintio/domain";
+import {
+  checkOutputPolicy,
+  checkPromptDefinition,
+  checkSpendLimit,
+  decideSpend,
+  estimateCost,
+  guardModelRequest,
+} from "@ravintio/domain";
+import type { ModelPricing, OutputValue, PromptDefinition, Role, SpendLimit } from "@ravintio/domain";
 import type { Dependencies, ModelCall } from "./ports.ts";
 import { recordSecurityEvent, telemetryAttributes } from "./telemetry.ts";
 
-export type ModelGatewayConfig = { readonly modelId: string; readonly pricing: ModelPricing };
+export type ModelGatewayConfig = {
+  readonly modelId: string;
+  readonly pricing: ModelPricing;
+  readonly spendLimit: SpendLimit;
+};
 
 export type CallModelCommand = {
   readonly prompt: PromptDefinition;
@@ -20,6 +31,10 @@ export type CallModelOutcome =
   | { readonly kind: "refused" | "rejected" | "failed" | "denied"; readonly call: ModelCall }
   | { readonly kind: "invalid-command"; readonly detail: string };
 
+export const SPEND_LIMIT_REASON = "spend limit reached";
+const SPEND_REASON = SPEND_LIMIT_REASON;
+const HOUR_MS = 3_600_000;
+
 const blank = (value: string): boolean => value.trim() === "";
 const sha256Hex = (text: string): string => createHash("sha256").update(text).digest("hex");
 
@@ -31,6 +46,11 @@ export async function callModel(deps: Dependencies, command: CallModelCommand): 
   const problems = checkPromptDefinition(prompt);
   if (problems.length > 0) {
     return { kind: "invalid-command", detail: `invalid prompt definition: ${JSON.stringify(problems)}` };
+  }
+
+  const spendProblems = checkSpendLimit(config.spendLimit);
+  if (spendProblems.length > 0) {
+    return { kind: "invalid-command", detail: `invalid spend limit: ${spendProblems.join("; ")}` };
   }
 
   const attributes = {
@@ -51,6 +71,9 @@ export async function callModel(deps: Dependencies, command: CallModelCommand): 
     deps.telemetry.count("ravintio.model.tokens", call.inputTokens, telemetryAttributes({ ...counted, "token.kind": "input" }));
     deps.telemetry.count("ravintio.model.tokens", call.outputTokens, telemetryAttributes({ ...counted, "token.kind": "output" }));
     deps.telemetry.record("ravintio.model.cost", call.estimatedCostUsd, telemetryAttributes(counted));
+    if (call.outcome === "denied" && call.reason === SPEND_REASON) {
+      deps.telemetry.count("ravintio.model.spend_denials", 1, telemetryAttributes(counted));
+    }
     return result;
   });
 }
@@ -104,6 +127,17 @@ async function performCall(
     };
     await deps.modelCalls.record(call);
     return { kind: "rejected", call };
+  }
+
+  const checkedAt = deps.clock.now();
+  const since = new Date(Date.parse(checkedAt) - config.spendLimit.windowHours * HOUR_MS).toISOString();
+  if (decideSpend(await deps.modelCalls.spentSince(since), config.spendLimit).kind === "over-limit") {
+    const call: ModelCall = {
+      ...base, ...empty, id: deps.ids.next(), startedAt: checkedAt,
+      inputDigest: "", redactions: 0, outcome: "denied", reason: SPEND_REASON,
+    };
+    await deps.modelCalls.record(call);
+    return { kind: "denied", call };
   }
 
   const startedAt = deps.clock.now();

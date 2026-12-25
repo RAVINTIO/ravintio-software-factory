@@ -14,10 +14,10 @@ Import from `@ravintio/application`.
 | `recordObservation(deps, command)` | blank correlation id, timestamps, redaction, `boundEvidence`, screenshot `put`, `record` |
 | `runDiscovery(deps, command)` | timeout range, `selectNextCoverage`, the runner for Chromium only, one security event per blocked request, `recordObservation` |
 | `checkCatalogueText(text)` | JSON parse, then `parseCatalogue`. Returns the exit code and output lines of `pnpm catalogue:check` |
-| `controlWorker(deps, command)` | blank field or unknown command, human role, `decideWorkerControl` on the stored state, guarded `applyControl` |
+| `controlWorker(deps, command)` | blank field or unknown command, human role, listed operator, `decideWorkerControl` on the stored state, guarded `applyControl` |
 | `runWorkerStep(deps, command)` | blank field, credential in a fix remote URL, credential in the step command, `mayStartStep`, started checkpoint, the step, finished checkpoint |
-| `replayCheckpoint(deps, command)` | blank field, human role, known checkpoint, then `runWorkerStep` with the stored step |
-| `pruneCheckpoints(deps, command)` | blank field, days from 1 to 3650, human role, `pruneCheckpoints` on the store |
+| `replayCheckpoint(deps, command)` | blank field, human role, listed operator, known checkpoint, then `runWorkerStep` with the stored step |
+| `pruneCheckpoints(deps, command)` | blank field, days from 1 to 3650, human role, listed operator, `pruneCheckpoints` on the store |
 
 ## Outcomes
 
@@ -46,7 +46,8 @@ A seen key returns the stored outcome and writes nothing. The store keeps only c
 | `FindingSignalStore` | `record` stores one signal for each Candidate and refuses a second for the same finding. `get(findingId)` reads it back |
 | `TriageStore` | `register(key, findingId, observationId, at)` returns the primary and the count of distinct observations. `record` appends a decision. `decisions(findingId)` lists them by time, then by record order |
 | `ModelProvider` | `complete(request)` returns `completed` with text and tokens, or `failed` with one of 8 categories |
-| `ModelCallStore` | `record` refuses a second call with the same id. `get(id)` reads one. `forCorrelation(id)` lists calls by start time, then by id |
+| `ModelCallStore` | `record` refuses a second call with the same id. `get(id)` reads one. `forCorrelation(id)` lists calls by start time, then by id. `spentSince(since)` sums the cost estimates of calls that started at or after `since`, to 6 decimal places |
+| `OperatorDirectory` | `isOperator(actorId)` is true when the directory lists that exact id |
 | `FixWorkspaceFactory` | `prepare(spec)` returns a `FixWorkspace` on a fresh copy of the base branch |
 | `FixWorkspace` | `read` and `write` inside the copy, `runCheck` with exit code and timeout, `commitAndPush(branch, message)`, and `dispose` |
 | `PullRequestHost` | `findOpen(branch)` returns an open pull request or `undefined`. `open(request)` opens one |
@@ -54,7 +55,7 @@ A seen key returns the stored outcome and writes nothing. The store keeps only c
 | `Telemetry` | `span(name, attributes, run)`, `count(name, value, attributes)`, and `record(name, value, attributes)` |
 | `Clock` | `now()` returns an ISO-8601 time |
 | `IdGenerator` | `next()` returns a new finding id or lease token |
-| `SecurityEventSink` | `record(event)` stores one `denied-transition`, `blocked-request`, `denied-model-call`, `denied-worker-control`, or `denied-checkpoint-prune` event |
+| `SecurityEventSink` | `record(event)` stores one `denied-transition`, `blocked-request`, `denied-model-call`, `denied-worker-control`, or `denied-checkpoint-prune` event. The worker control and prune events carry a `reason` from `DENIAL_REASONS`: `role` or `unregistered-operator` |
 | `SecurityEventStore` | A `SecurityEventSink` with `recent(limit)`, newest first by insertion order. `SECURITY_EVENT_KINDS` lists the five kinds |
 
 ## Demo
@@ -78,12 +79,15 @@ A transition that does not commit throws. Each move carries an idempotency key, 
 
 `callModel(deps, { prompt, untrusted, actorId, role, correlationId, config })` runs one model call.
 
-1. A blank actor, correlation id, or model id, or a prompt problem, gives `invalid-command` and records nothing.
+1. A blank actor, correlation id, or model id, a prompt problem, or an invalid `config.spendLimit` gives `invalid-command` and records nothing.
 2. A role outside the prompt's list gives `denied`. It records a `denied-model-call` security event and reaches no provider.
 3. Redacted text over the prompt limit gives `rejected` with `input-too-large`. No provider call runs.
-4. A provider failure gives `failed` with its category and zero tokens.
-5. Otherwise the output policy decides `accepted`, `refused`, or `rejected`. Only `accepted` returns the output.
-6. Each outcome but `invalid-command` records one call. A call that reaches the provider also records latency, tokens, cost, and a SHA-256 digest of the sent text. The record never holds the text.
+4. The spend check sums `spentSince` for the last `windowHours`. At or above `limitUsd`, the result is `denied` with the reason `spend limit reached`. No provider call runs, and it records no security event.
+5. A provider failure gives `failed` with its category and zero tokens.
+6. Otherwise the output policy decides `accepted`, `refused`, or `rejected`. Only `accepted` returns the output.
+7. Each outcome but `invalid-command` records one call. A call that reaches the provider also records latency, tokens, cost, and a SHA-256 digest of the sent text. The record never holds the text.
+
+`ModelGatewayConfig` requires `modelId`, `pricing`, and `spendLimit`. Calls that run at the same moment can each pass the spend check.
 
 The output is a proposal only. `callModel` moves no finding.
 
@@ -103,12 +107,14 @@ The output is a proposal only. `callModel` moves no finding.
 
 Blocked moves use the key `fix:{findingId}:blocked`, and PrOpen moves use `fix:{findingId}:pr`. A thrown workspace or host error gives `error` with its stage, and the finding stays in InProgress. The run always disposes of the workspace and releases the lease. `fixFinding` never merges.
 
+A model call that the spend limit denies gives `spend-limited`. The finding stays in InProgress with no Blocked event, so a later run resumes it.
+
 ## Worker controls
 
 `controlWorker(deps, { workerId, command, actorId, role, reason, correlationId })` changes the control state of one worker.
 
 1. A blank field or an unknown command gives `invalid-command`.
-2. A role other than `human` gives `denied` and records a `denied-worker-control` security event.
+2. A role other than `human` gives `denied` and records a `denied-worker-control` security event with the reason `role`. A `human` actor that the directory does not list gets the same, with `unregistered-operator`.
 3. A worker with no stored state counts as `running`. A refused command gives `refused` with the domain reason.
 4. The store writes the new state and one audit event together. A lost race gives `conflict`. Otherwise the result is `applied` with the event.
 
@@ -124,14 +130,14 @@ A control takes effect at the next step. A step that is running finishes.
 4. The step runs `runDiscovery`, `triageFinding`, or `fixFinding`.
 5. The checkpoint finishes with the outcome kind, and the result is `ran`. A thrown error finishes it as `failed` with the error class name, then rethrows.
 
-`replayCheckpoint(deps, { checkpointId, actorId, role, correlationId })` needs the `human` role. Another role gives `denied` with a `denied-worker-control` event, and an unknown id gives `not-found`. It reruns the stored step and sets `replayOf` on the new checkpoint. The use cases keep their idempotency keys.
+`replayCheckpoint(deps, { checkpointId, actorId, role, correlationId })` needs the `human` role and a listed actor id. Otherwise it gives `denied` with a `denied-worker-control` event. An unknown checkpoint id then gives `not-found`. It reruns the stored step and sets `replayOf` on the new checkpoint. The use cases keep their idempotency keys.
 
 ## Checkpoint retention
 
 `pruneCheckpoints(deps, { olderThanDays, actorId, role, correlationId })` removes old checkpoints.
 
 1. A blank actor or correlation id gives `invalid-command`. So does `olderThanDays` that is not a whole number from 1 to 3650.
-2. A role other than `human` gives `denied` and records a `denied-checkpoint-prune` security event.
+2. A role other than `human`, or an unlisted actor id, gives `denied` and records a `denied-checkpoint-prune` security event with its reason.
 3. The cutoff is the clock time minus the days. The store removes `finished` and `failed` checkpoints that finished before it.
 4. The store keeps each checkpoint that a kept checkpoint names in `replayOf`, through the whole chain. It never removes a `started` checkpoint or a control event.
 5. The result is `pruned` with `removed` and `before`.
@@ -150,6 +156,6 @@ Application redacts the URL of a `blocked-request` event before the sink records
 | `controlWorker` | span `worker.control`, counter `ravintio.worker.controls` |
 | `pruneCheckpoints` | span `worker.prune`, counter `ravintio.worker.checkpoints.pruned` |
 | Each finding transition | span `finding.transition`, and counter `ravintio.finding.transitions` when it commits |
-| `callModel` | span `model.call`, counters `ravintio.model.calls` and `ravintio.model.tokens`, histogram `ravintio.model.cost` in USD |
+| `callModel` | span `model.call`, counters `ravintio.model.calls`, `ravintio.model.tokens`, and `ravintio.model.spend_denials`, histogram `ravintio.model.cost` in USD |
 | Each journey run | span `browser.session`, counters `ravintio.browser.sessions` and `ravintio.browser.blocked_requests` |
 | Each security event | counter `ravintio.security.events` |

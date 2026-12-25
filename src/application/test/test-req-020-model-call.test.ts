@@ -36,7 +36,7 @@ function command(overrides: Partial<CallModelCommand> = {}): CallModelCommand {
     actorId: "worker-fixer",
     role: "fixer",
     correlationId: "corr-1",
-    config: { modelId: MODEL_ID, pricing: PRICING },
+    config: { modelId: MODEL_ID, pricing: PRICING, spendLimit: { limitUsd: 100, windowHours: 24 } },
     ...overrides,
   };
 }
@@ -206,7 +206,7 @@ describe("req-020 callModel", () => {
   it.each([
     ["blank actorId", { actorId: " " }],
     ["blank correlationId", { correlationId: "" }],
-    ["blank config.modelId", { config: { modelId: "  ", pricing: PRICING } }],
+    ["blank config.modelId", { config: { modelId: "  ", pricing: PRICING, spendLimit: { limitUsd: 100, windowHours: 24 } } }],
     ["a bad prompt definition", { prompt: { ...PROMPT, version: "" } }],
   ] as const)("req-020 invalid-command for %s records nothing", async (_label, overrides) => {
     const deps = fakeDependencies();

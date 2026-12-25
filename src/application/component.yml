@@ -2,7 +2,7 @@
 id: "application"
 name: "Application"
 feature: "0000001-walking-skeleton"
-version: "0.9.0"
+version: "0.10.0"
 status: "active"
 type: "component-pack"
 domain: "defect-workflow"
@@ -28,6 +28,8 @@ responsibilities:
   - "Refuse a step whose command holds a credential"
   - "Prune old finished and failed checkpoints for a human"
   - "Redact a blocked request URL and define the SecurityEventStore port"
+  - "Deny a human actor that the OperatorDirectory port does not list"
+  - "Deny a model call once spend in the window reaches the limit"
 
 exceptions:
   - "No direct storage, network, or browser access. Only the two command scripts read files or write output"
@@ -81,7 +83,7 @@ quality:
     integration: 0
     e2e: 0
   techDebt:
-    - "ESLint waits for typescript-eslint support of TypeScript 7, roadmap row 10"
+    - "ESLint waits for typescript-eslint support of TypeScript 7, roadmap row 12"
   quirks:
     - "pnpm demo imports test-support fakes from a dev dependency"
 
@@ -92,7 +94,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-12-21T08:22:14Z"
-  updatedAt: "2026-12-25T11:26:18Z"
+  updatedAt: "2026-12-25T11:59:38Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-implement"

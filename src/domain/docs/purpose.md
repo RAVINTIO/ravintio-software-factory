@@ -20,5 +20,7 @@ The domain component decides whether a finding may move to a requested state. It
 - `checkChangeSet` checks a proposed fix by a fixed change policy. `decideRegressionProof` decides whether the check results prove the fix.
 - `fixBranchName` and `renderPullRequest` give the branch name and the pull request text.
 - `decideWorkerControl` and `mayStartStep` decide what a control command does and whether a worker may start a step.
+- `parseOperatorDirectory` checks the text of an operator directory and lists every problem.
+- `checkSpendLimit` checks a spend limit. `decideSpend` decides whether the spend has reached it.
 
 It does not store findings, read clocks, generate ids, read files, or report security events. The application component does those.

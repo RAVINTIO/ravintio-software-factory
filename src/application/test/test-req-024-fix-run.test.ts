@@ -175,7 +175,7 @@ function command(seed: Seeded, overrides: Partial<FixFindingCommand> = {}): FixF
     catalogue: seed.catalogue,
     workspace: WORKSPACE,
     contextPaths: [SOURCE_PATH, HELPER_PATH],
-    model: { modelId: MODEL_ID, pricing: PRICING },
+    model: { modelId: MODEL_ID, pricing: PRICING, spendLimit: { limitUsd: 100, windowHours: 24 } },
     leaseTtlSeconds: 600,
     journeyTimeoutMs: 5_000,
     ...overrides,
@@ -760,7 +760,7 @@ describe("req-024 fix-run: exact details, stages, and vanishing state", () => {
     const seed = await seedFinding(deps);
     readyWorkspace(deps);
 
-    const outcome = await fixFinding(deps, command(seed, { model: { modelId: "", pricing: PRICING } }));
+    const outcome = await fixFinding(deps, command(seed, { model: { modelId: "", pricing: PRICING, spendLimit: { limitUsd: 100, windowHours: 24 } } }));
 
     expect(outcome).toEqual({ kind: "invalid-command", detail: "actorId, correlationId and config.modelId must be non-empty" });
     expect(deps.workspaces.created[0]?.writes).toEqual([]);
@@ -873,5 +873,29 @@ describe("req-024 fix-run: exact details, stages, and vanishing state", () => {
     });
     expect(countChangedLines(multi, fixed)).toBe(2);
     expect(deps.pullRequests.opened[0]).toMatchObject({ title: expected.title, body: expected.body });
+  });
+});
+
+describe("req-036 fix-run: a spend denial leaves the finding for a retry", () => {
+  it("req-036 a spend limit already reached gives spend-limited, keeps InProgress with no Blocked event, and frees the lease", async () => {
+    const deps = makeDeps();
+    const seed = await seedFinding(deps);
+    readyWorkspace(deps);
+    const limit = { limitUsd: 0.000001, windowHours: 24 };
+    await deps.modelCalls.record({
+      id: "spent-1", promptId: "p", promptVersion: "1", provider: "scripted", modelId: MODEL_ID,
+      actorId: "fixer-worker", role: "fixer", correlationId: "corr-old", startedAt: deps.clock.now(),
+      latencyMs: 0, inputDigest: "", redactions: 0, inputTokens: 0, outputTokens: 0,
+      estimatedCostUsd: 0.000001, outcome: "accepted", reason: null, failureCategory: null, output: null,
+    });
+
+    const outcome = await fixFinding(deps, command(seed, { model: { modelId: MODEL_ID, pricing: PRICING, spendLimit: limit } }));
+
+    expect(outcome).toEqual({ kind: "spend-limited" });
+    await expect(deps.store.get(seed.findingId)).resolves.toMatchObject({ state: "InProgress" });
+    expect(deps.store.allEvents().filter((e) => e.toState === "Blocked")).toEqual([]);
+    expect(deps.models.requests).toHaveLength(0);
+    expect(deps.workspaces.created[0]?.writes).toEqual([]);
+    await expectCleanup(deps, seed);
   });
 });

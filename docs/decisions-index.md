@@ -35,6 +35,8 @@
 | [ADR-0027](adr/0027-gitleaks-secret-scan.md) | Scan the repository history with gitleaks in pnpm check and CI, with no path allowlist | accepted |
 | [ADR-0028](adr/0028-refuse-credentials-in-steps-and-prune-checkpoints.md) | Refuse a worker step that holds a credential, and prune old checkpoints outside replay chains | accepted |
 | [ADR-0029](adr/0029-durable-security-events.md) | Store security events in an additive PostgreSQL table owned by application | accepted |
+| [ADR-0030](adr/0030-read-only-operator-directory.md) | Bind the human role to a read-only operator directory | accepted |
+| [ADR-0031](adr/0031-spend-limit-on-model-calls.md) | Deny model calls once spend in a window reaches a limit | accepted |
 
 ## Status key
 

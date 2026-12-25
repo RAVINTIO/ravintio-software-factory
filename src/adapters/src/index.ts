@@ -9,3 +9,4 @@ export { PostgresObservationStore } from "./postgres-observation-store.ts";
 export { PostgresSecurityEventStore } from "./postgres-security-event-store.ts";
 export { PostgresTriageStore } from "./postgres-triage-store.ts";
 export { PostgresWorkerStore } from "./postgres-worker-store.ts";
+export { loadOperatorDirectory } from "./operator-directory-file.ts";

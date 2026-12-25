@@ -18,5 +18,7 @@
 | `test/test-req-023-pull-request-body.test.ts` | Heading order, each section, redaction, broken mentions, the title and body cuts, and frozen output |
 | `test/test-req-026-worker-control-policy.test.ts` | Every state and command pair, the step-start rule, and the two guards |
 | `test/test-req-030-has-credential.test.ts` | Each credential kind, safe text, and the same answer on a second call |
+| `test/test-req-035-parse-operator-directory.test.ts` | A valid directory, each problem code, and the list of every problem |
+| `test/test-req-036-spend-limit.test.ts` | Each limit range edge and the spend decision |
 
-Mutation score: 96.53 (break threshold 90). The surviving mutants in `catalogue.ts`, `selection.ts`, `triage-policy.ts`, `model-output.ts`, `model-request.ts`, and `fix-policy.ts` change nothing a caller can observe.
+Mutation score: 96.62 (break threshold 90). The surviving mutants in `catalogue.ts`, `selection.ts`, `triage-policy.ts`, `model-output.ts`, `model-request.ts`, and `fix-policy.ts` change nothing a caller can observe.

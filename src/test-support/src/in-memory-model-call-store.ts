@@ -21,4 +21,12 @@ export class InMemoryModelCallStore implements ModelCallStore {
       .sort((a, b) => Date.parse(a.startedAt) - Date.parse(b.startedAt) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
       .map(copy);
   }
+
+  async spentSince(since: string): Promise<number> {
+    const sinceMs = Date.parse(since);
+    const sum = [...this.records.values()]
+      .filter((call) => Date.parse(call.startedAt) >= sinceMs)
+      .reduce((total, call) => total + call.estimatedCostUsd, 0);
+    return Math.round(sum * 1_000_000) / 1_000_000;
+  }
 }

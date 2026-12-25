@@ -11,6 +11,7 @@ const EVENTS: readonly SecurityEvent[] = [
     role: "triage",
     workerId: "worker-1",
     action: "pause",
+    reason: "role",
     correlationId: "corr-1",
   },
   {
@@ -45,6 +46,7 @@ const EVENTS: readonly SecurityEvent[] = [
     occurredAt: "2026-01-01T00:00:00.000Z",
     actorId: "fixer-worker",
     role: "fixer",
+    reason: "unregistered-operator",
     correlationId: "corr-5",
   },
 ];

@@ -9,9 +9,9 @@ This repository builds a controlled system that discovers customer-visible web d
 3. Triage merges repeats under one dedup key. It promotes a finding to Ready, defers it, or rejects it by `triage-policy/v1`.
 4. The fixer reproduces a Ready finding and asks the model for one source change and one test. A fixed policy checks the change, and a regression proof runs the test before and after it. The fixer then opens one pull request for human review.
 
-A model gateway serves the fixer. It refuses a caller outside the prompt's role list and redacts the input. Only output that meets the prompt contract counts as a proposal.
+A model gateway serves the fixer. It refuses a caller outside the prompt's role list and redacts the input. Only output that meets the prompt contract counts as a proposal. The gateway also denies a call once the estimated spend in a time window reaches a set limit.
 
-Each discovery, triage, and fix step can run through one worker gate. A human pauses, drains, revokes, or resumes a worker, and each control leaves an audit event. A control takes effect at the next step. The gate stores a checkpoint for each step it runs, and a human can replay it.
+Each discovery, triage, and fix step can run through one worker gate. A human pauses, drains, revokes, or resumes a worker, and each control leaves an audit event. A control takes effect at the next step. A human also needs an id that the operator directory lists. That directory is a JSON file that a human edits, and the system only reads it. The gate stores a checkpoint for each step it runs, and a human can replay it.
 
 The gate refuses a step whose command holds a credential, so no checkpoint stores one. A human prunes old finished and failed checkpoints, and the store keeps each replay chain whole. The PostgreSQL adapter can store each security event, such as a denied action or a blocked request.
 

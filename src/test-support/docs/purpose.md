@@ -13,10 +13,11 @@ The test-support component provides deterministic fakes for every application po
 - `ScriptedModelProvider`: returns queued responses in order and keeps each request in `requests`. An empty queue returns `failed` with `provider-error`.
 - `FakeFixWorkspaceFactory`: gives workspaces over a file map and answers checks from a queue. `failNext` makes the next `prepare` or `runCheck` throw.
 - `FakePullRequestHost`: keeps pull requests by branch, numbered from 1. `seed` adds an open one, and `failNext` makes the next `findOpen` or `open` throw.
-- `InMemoryModelCallStore`: keeps a copy of each model call and refuses a second call with the same id.
+- `InMemoryModelCallStore`: keeps a copy of each model call and refuses a second call with the same id. `spentSince` sums their cost estimates.
+- `InMemoryOperatorDirectory`: lists the ids that its constructor gets.
 - `InMemoryWorkerStore`: keeps controls, control events, and checkpoints as copies, and applies a control only at the expected version. It prunes checkpoints and keeps replay chains.
 - `RecordingTelemetry`: keeps each span with its attributes and error class, and each counter and histogram call.
 - `FakeJourneyRunner`: returns a scripted raw journey with one blocked request by default.
 - `exampleCatalogueText()` and `EXAMPLE_CATALOGUE_PATH`: the example catalogue in `fixtures/`.
 - `RecordingSecuritySink`: keeps each security event in `events`. `recent(limit)` returns copies, newest first.
-- `fakeDependencies()`: a fake for every port, with the clock starting at `FIXED_TIME`, `2026-01-01T00:00:00.000Z`.
+- `fakeDependencies()`: a fake for every port, with the clock starting at `FIXED_TIME`, `2026-01-01T00:00:00.000Z`. Its directory lists `operator-1`, and an `operators` override replaces it.

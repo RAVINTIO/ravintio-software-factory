@@ -11,7 +11,7 @@ import {
 } from "@ravintio/domain";
 import { runDiscovery, type RunDiscoveryOutcome } from "./discovery.ts";
 import { fixFinding, type FixFindingOutcome } from "./fix-finding.ts";
-import type { Dependencies, SpanHandle, WorkerControlEvent, WorkerStep, WorkerStepKind } from "./ports.ts";
+import type { DenialReason, Dependencies, SpanHandle, WorkerControlEvent, WorkerStep, WorkerStepKind } from "./ports.ts";
 import { recordSecurityEvent, telemetryAttributes } from "./telemetry.ts";
 import { triageFinding, type TriageFindingOutcome } from "./triage.ts";
 
@@ -67,6 +67,7 @@ async function deny(
   who: { readonly actorId: string; readonly role: Role; readonly correlationId: string },
   workerId: string,
   action: WorkerCommand | "replay",
+  reason: DenialReason,
 ): Promise<{ readonly kind: "denied" }> {
   await recordSecurityEvent(deps, {
     kind: "denied-worker-control",
@@ -75,6 +76,7 @@ async function deny(
     role: who.role,
     workerId,
     action,
+    reason,
     correlationId: who.correlationId,
   });
   return { kind: "denied" };
@@ -85,7 +87,10 @@ async function decideAndApply(deps: Dependencies, command: ControlWorkerCommand)
   const blank = blankField({ workerId, actorId, reason, correlationId });
   if (blank !== undefined) return invalid(`${blank} must not be blank`);
   if (!isWorkerCommand(command.command)) return invalid("unknown worker command");
-  if (role !== "human") return deny(deps, command, workerId, command.command);
+  if (role !== "human") return deny(deps, command, workerId, command.command, "role");
+  if (!(await deps.operators.isOperator(actorId))) {
+    return deny(deps, command, workerId, command.command, "unregistered-operator");
+  }
 
   const control = await deps.workers.getControl(workerId);
   const decision = decideWorkerControl(control?.state ?? "running", command.command);
@@ -233,7 +238,9 @@ export async function replayCheckpoint(
   if (blank !== undefined) return invalid(`${blank} must not be blank`);
 
   const checkpoint = await deps.workers.getCheckpoint(checkpointId);
-  if (role !== "human") return deny(deps, command, checkpoint?.workerId ?? "unknown", "replay");
+  const workerId = checkpoint?.workerId ?? "unknown";
+  if (role !== "human") return deny(deps, command, workerId, "replay", "role");
+  if (!(await deps.operators.isOperator(actorId))) return deny(deps, command, workerId, "replay", "unregistered-operator");
   if (checkpoint === undefined) return { kind: "not-found" };
 
   return runWorkerStep(deps, {
@@ -259,6 +266,22 @@ export type PruneCheckpointsOutcome =
 const MAX_RETENTION_DAYS = 3650;
 const DAY_MS = 86_400_000;
 
+async function denyPrune(
+  deps: Dependencies,
+  { actorId, role, correlationId }: PruneCheckpointsCommand,
+  reason: DenialReason,
+): Promise<{ readonly kind: "denied" }> {
+  await recordSecurityEvent(deps, {
+    kind: "denied-checkpoint-prune",
+    occurredAt: deps.clock.now(),
+    actorId,
+    role,
+    reason,
+    correlationId,
+  });
+  return { kind: "denied" };
+}
+
 async function checkAndPrune(deps: Dependencies, command: PruneCheckpointsCommand): Promise<PruneCheckpointsOutcome> {
   const { olderThanDays, actorId, role, correlationId } = command;
   const blank = blankField({ actorId, correlationId });
@@ -266,16 +289,8 @@ async function checkAndPrune(deps: Dependencies, command: PruneCheckpointsComman
   if (!Number.isInteger(olderThanDays) || olderThanDays < 1 || olderThanDays > MAX_RETENTION_DAYS) {
     return invalid(`olderThanDays must be a whole number from 1 to ${MAX_RETENTION_DAYS}`);
   }
-  if (role !== "human") {
-    await recordSecurityEvent(deps, {
-      kind: "denied-checkpoint-prune",
-      occurredAt: deps.clock.now(),
-      actorId,
-      role,
-      correlationId,
-    });
-    return { kind: "denied" };
-  }
+  if (role !== "human") return denyPrune(deps, command, "role");
+  if (!(await deps.operators.isOperator(actorId))) return denyPrune(deps, command, "unregistered-operator");
 
   const before = new Date(Date.parse(deps.clock.now()) - olderThanDays * DAY_MS).toISOString();
   const removed = await deps.workers.pruneCheckpoints(before);

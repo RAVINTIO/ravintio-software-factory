@@ -12,6 +12,7 @@ export const COUNTER_NAMES = Object.freeze([
   "ravintio.finding.transitions",
   "ravintio.model.calls",
   "ravintio.model.tokens",
+  "ravintio.model.spend_denials",
   "ravintio.browser.sessions",
   "ravintio.browser.blocked_requests",
   "ravintio.security.events",
