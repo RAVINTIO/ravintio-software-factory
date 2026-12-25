@@ -77,14 +77,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-25T13:02:38Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-25T13:20:47Z` |
+| Wall clock | `18` |
+| Wall clock (s) | `1089` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `0` |
+| Agents spawned | `2` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `2` |
 | Notes | `none` |
 - RED: U2 (2026-12-25T13:03:26Z)
 - GREEN: U2 (2026-12-25T13:03:56Z)
@@ -111,3 +111,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Rework: REQ-042 (U3): a mutant on the Triaging check survived, so a reject-crash case now pins it (2026-12-25T13:18:46Z) (2026-12-25T13:18:46Z)
 - Rework: REQ-041 (U2): equivalent mutants on the failed-kind check, so isTransient now takes a null category (2026-12-25T13:18:46Z) (2026-12-25T13:18:46Z)
 - Tests run: full suite: 1729 passed, 0 failed, 1 skipped guard. Mutation: domain 96.45, application 94.52, then 94.90 after the survivor fixes (2026-12-25T13:20:47Z)
+- Complete: P2 (2026-12-25T13:20:47Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-25T13:20:47Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
