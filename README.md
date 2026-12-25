@@ -27,7 +27,7 @@ CI downloads the gitleaks release archive and checks its SHA-256 before use. A s
 - pnpm 12
 - PostgreSQL 16 or later for the adapter tests. Set `DATABASE_URL` to a database the tests may write to. Without it, the adapter tests skip
 - gitleaks v8.30.1 for the secret scan. Run `go install github.com/zricethezav/gitleaks/v8@v8.30.1`, then add `$(go env GOPATH)/bin` to `PATH`
-- Linux with util-linux and unprivileged user namespaces for the sandbox tests. With `REQUIRE_SANDBOX=1`, a host that cannot sandbox fails them. Without it, they skip
+- Linux with util-linux and unprivileged user namespaces for the sandbox tests. With `REQUIRE_SANDBOX=1`, a host that cannot sandbox fails the sandbox tests. Without it, the tests that start a sandbox skip
 - Chromium for the browser tests. Run `pnpm --filter @ravintio/browser exec playwright install chromium`, or set `CHROMIUM_EXECUTABLE_PATH` to a local Chromium build
 
 ## Commands

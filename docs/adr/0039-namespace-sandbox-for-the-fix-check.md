@@ -14,7 +14,7 @@ version: "0.13.0"
 
 ## Context
 
-The fix check runs test code from the target repository. Brief section 10 asks for ephemeral sandboxes with restricted network access and resource limits. Today the check runs as the worker's user with full network access. This host has util-linux and the Docker client with no daemon.
+The fix check runs test code from the target repository. Brief section 10 asks for ephemeral sandboxes with restricted network access and resource limits. Before this feature, the check ran as the worker's user with full network access. This host has util-linux and the Docker client with no daemon.
 
 ## Decision
 

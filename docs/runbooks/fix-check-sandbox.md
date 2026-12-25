@@ -20,7 +20,7 @@ Run `probeCheckSandbox(options)` from `@ravintio/repository` with the options th
 
 ## Failures
 
-`runCheck` probes the sandbox before each check. If the probe fails, `runCheck` throws `check sandbox unavailable: {reason}`, and the check never starts. That error reaches `fixFinding` as `error` at stage `workspace`. The finding stays InProgress, so a later run can finish it after the operator fixes the host.
+`runCheck` validates the options first. For a bad option, it throws the option error with no prefix. Then `runCheck` probes the sandbox. If the probe fails, `runCheck` throws `check sandbox unavailable: {reason}`, and the check never starts. That error reaches `fixFinding` as `error` at stage `workspace`. The finding stays InProgress, so a later run can finish it after the operator fixes the host.
 
 Rows that start with "A check exit" come from the check itself. The fixer reads them as a failed check.
 
@@ -29,9 +29,9 @@ Rows that start with "A check exit" come from the check itself. The fixer reads 
 | `check sandbox refuses to run as root without runAs` | The worker runs as root and the options hold no `runAs` | Add `runAs`, or run the worker as a non-root user |
 | `invalid runAs uid` or `invalid runAs gid` | `runAs` holds 0, a negative number, or a fraction | Use the ids of the dedicated check user |
 | `invalid check limit {name}` | A limit is 0, negative, or a fraction | Use a positive whole number |
-| `spawn unshare ENOENT`, or the same for `setpriv` | The tool is not on `PATH` | Install util-linux, or set the tool path in `tools` |
+| `spawn unshare ENOENT`, the same for `setpriv`, or `exit 127` with `failed to execute` and a tool name | A sandbox tool is not on `PATH` | Install util-linux, or set the tool path in `tools` |
 | `exit 1: unshare: write failed /proc/self/uid_map` or `Operation not permitted` | The host refuses unprivileged user namespaces | Apply set-up step 2 |
-| A check exit with `failed to execute {program}`, such as `prlimit` or the check program | The program is missing, or the check user cannot reach it | Install the program in a folder that any user can pass through |
+| A check exit 127 with `failed to execute {program}` | The check program is missing, or the check user cannot reach it | Install the program in a folder that any user can pass through |
 | A check exit with `Cannot fork` or `Resource temporarily unavailable` | The check hit the process limit | Raise `processes`, or fix the test that forks |
 | A check exit with `File size limit exceeded` | The check wrote a file over `fileSizeBytes` | Raise `fileSizeBytes`, or fix the test |
 | A check exit with `ENETUNREACH`, `EAI_AGAIN`, or `getaddrinfo` | The check tried to use the network | Apply set-up step 6 |
