@@ -118,3 +118,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U4 (2026-12-25T12:01:06Z)
 - Done: U4 (docs, sonnet, low, 2026-12-25T12:01:06Z)
 - In progress: full suite run (2026-12-25T12:01:06Z)
+- Tests run: full suite: 1612 passed, 0 failed, 1 skipped guard. Secret scan: no leaks. Mutation: domain 96.62, application 94.67 (2026-12-25T12:05:21Z)
