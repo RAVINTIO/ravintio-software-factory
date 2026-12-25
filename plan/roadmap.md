@@ -20,9 +20,11 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 6 | 0000006-model-gateway | Model gateway | A provider-neutral gateway validates every model output against a schema and records model, prompt version, cost, and failure | shipped | [#6](https://github.com/ravintio/ravintio-software-factory/pull/6) |
 | 7 | 0000007-fixer-pull-request | Fixer to open pull request | A fixer leases one promoted finding, reproduces it in a sandbox, adds a regression test, and opens a linked pull request in a non-production repository | shipped | [#7](https://github.com/ravintio/ravintio-software-factory/pull/7) |
 | 8 | 0000008-operations-and-observability | Operations and observability | Workers emit OpenTelemetry traces and metrics and support pause, drain, revoke, and replay from an audited checkpoint | shipped | [#8](https://github.com/ravintio/ravintio-software-factory/pull/8) |
-| 9 | 0000009-hardening-and-runbooks | Hardening and runbooks | A gitleaks secret scan in local checks and CI, a credential check and a retention rule for stored checkpoints, and runbooks for pause, recovery, replay, credential revocation, retention, and false positives | active | - |
+| 9 | 0000009-hardening-and-runbooks | Hardening | A gitleaks secret scan in local checks and CI, a credential check and a retention rule for stored checkpoints, and a durable store for security events | active | - |
 | 10 | 0000010-operator-identity-and-cost-limits | Operator identity and cost limits | Worker controls need a registered operator, model calls stop at a cost limit, resilience and security tests cover each worker, and a weekly mutation campaign runs in CI | planned | - |
 | 11 | 0000011-fix-check-sandbox | Fix check sandbox | The fix check runs in an ephemeral sandbox with no network and resource limits, and the runbooks cover it | planned | - |
+| 12 | 0000012-worker-runtime-and-operator-cli | Worker runtime and operator CLI | A worker process wires the real adapters and runs steps through the gate, and an operator CLI sends controls, replays, prunes, and shows status | planned | - |
+| 13 | 0000013-runbooks | Runbooks | Runbooks cover pause, recovery, replay, credential revocation, retention, and false positives, and a final check walks the definition of done | planned | - |
 
 ## Change log
 
@@ -50,3 +52,5 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-25T11:09:02Z: 0000008-operations-and-observability set to shipped (PR 8 squashed into main).
 - 2026-12-25T11:09:07Z: 0000009-hardening-and-runbooks set to active (first planned row).
 - 2026-12-25T11:12:59Z: 0000009-hardening-and-runbooks split into rows 9, 10, and 11 (row 9 held about 17 points against a budget of 8).
+- 2026-12-25T11:15:07Z: runbooks move from row 9 to the new row 13, after the new row 12 adds a worker runtime and an operator CLI. No process wires the real adapters yet, so a runbook has no command to name.
+- 2026-12-25T11:15:07Z: row 9 gains a durable store for security events. Denied actions reach only an in-memory sink today (brief 10).

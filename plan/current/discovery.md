@@ -22,7 +22,7 @@ summary: "Raw discovery-pass findings: what the orchestrator knew before coachin
 - Prior features: rows 1 to 8 shipped the workflow core, the PostgreSQL stores, discovery, triage, the model gateway, the fixer, worker controls, and telemetry.
 - Constraining ADRs:
   - ADR-0004: application owns workflow data.
-  - ADR-0007: plain SQL migrations in the adapters component.
+  - ADR-0006 and ADR-0007: plain SQL migrations in the adapters component.
   - ADR-0014: `redactText` in the domain removes keys, tokens, bearer values, emails, and secret URL parts.
   - ADR-0024: `runWorkerStep` stores the step command as JSON and refuses a repository URL with a user name or password.
   - ADR-0026: `worker_checkpoints.replay_of` references `worker_checkpoints(id)` with no delete rule.
@@ -45,15 +45,20 @@ summary: "Raw discovery-pass findings: what the orchestrator knew before coachin
 | Candidate | Class | Points | Row |
 |-----------|-------|--------|-----|
 | Secret scan in local checks and CI | M | 2 | 9 |
-| Credential check on stored step commands, with checkpoint retention | L | 4 | 9 |
-| Runbooks | M | 2 | 9 |
+| Credential check on stored step commands | S | 1 | 9 |
+| Checkpoint retention | M | 2 | 9 |
+| Durable store for security events | M | 2 | 9 |
 | Operator identity for worker controls | M | 2 | 10 |
 | Cost limits on model calls | M | 2 | 10 |
 | Resilience and security tests | M | 2 | 10 |
 | Weekly mutation campaign | S | 1 | 10 |
 | Fix check sandbox | L | 4 | 11 |
+| Worker runtime and operator CLI | L | 4 or more | 12 |
+| Runbooks | M | 2 | 13 |
 
-Row 9 holds 8 points. Rows 10 and 11 take the rest.
+Row 9 holds 7 points. No process wires the real adapters yet, so no runbook could name a command. The runbooks therefore follow the worker runtime.
+
+Denied actions reach only the in-memory `RecordingSecuritySink` today. No adapter stores them.
 
 ## Backlog
 
