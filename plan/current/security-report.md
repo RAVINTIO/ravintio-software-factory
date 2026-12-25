@@ -22,7 +22,7 @@ No critical or high finding is open. The run closes feature 8 findings S-006 and
 | S-002 | low | credential | quality-gates | `.gitleaks.toml` holds no allowlist, so a real secret in a test file still fails. The scan test plants a value from `randomBytes`, so the source holds no secret-like literal | None | mitigated |
 | S-003 | low | credential | application | `runWorkerStep` runs `hasCredential` on the whole step command and refuses a match before any store call. The P3 run found no planted value in any table | None | mitigated |
 | S-004 | low | injection | adapters | `PostgresSecurityEventStore` and `pruneCheckpoints` pass every value as a `$n` parameter. The prune runs one `DELETE` with a recursive CTE | None | mitigated |
-| S-005 | low | resource | adapters | `security_events` grows with each event, with no retention rule. A flood of denials grows it fast | Row 10 adds denial rate limits. Row 13 runbooks set a retention rule | open |
+| S-005 | low | resource | adapters | `security_events` grows with each event, with no retention rule. A flood of denials grows it fast | Row 10 adds denial rate limits and a retention rule | open |
 | S-006 | low | data-exposure | application | `recordSecurityEvent` redacts a blocked request URL before any sink, as well as at the source | None | mitigated |
 | S-007 | low | authorisation | application | `pruneCheckpoints` denies every role but `human`, as for worker controls. The role still comes from the caller | Row 10 binds the human role to a registered operator | open |
 | S-008 | low | dependency | all | `pnpm audit` found no known vulnerability. The run adds no npm package | None | mitigated |
