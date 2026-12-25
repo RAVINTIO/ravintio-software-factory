@@ -51,7 +51,9 @@
 - test-support exports `faultyDependencies(base, faults)`. It wraps the stores and ports of a `Dependencies` value. A fault throws on the nth call of a named method, or returns a set result once.
 - test-support exports `HOSTILE_INPUTS`, a frozen set of prompt-injection texts, credential-shaped `test-` strings, and forged transition requests.
 - `src/application/test/test-req-042-worker-resilience.test.ts` covers each worker. Cases: a store write that throws, a duplicate delivery, a replay after a crash, a journey timeout with partial evidence, and a model timeout.
-- Rules that fail as errors: `typescript/no-floating-promises`, `typescript/no-misused-promises`, `typescript/await-thenable`, and three more. They are `typescript/require-array-sort-compare`, `typescript/unbound-method`, and `unicorn/no-new-array`.
+- `src/application/test/test-req-043-worker-security.test.ts` covers each worker with `HOSTILE_INPUTS`.
+  - Cases: injected text in page content and in finding text, a credential in evidence, and a forged role.
+  - One more case asks for a transition that the worker's role may not make.
 
 ## Component Paths
 - src/application/
