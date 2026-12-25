@@ -16,6 +16,9 @@ import type {
   Outcome,
   TriageDecision,
   TriageStore,
+  Checkpoint,
+  WorkerControlEvent,
+  WorkerStore,
 } from "@ravintio/application";
 import type { SelectionRationale } from "@ravintio/domain";
 import {
@@ -776,6 +779,134 @@ export function modelCallStoreContract(name: string, makeStore: () => Promise<Ma
       const read = await current.store.get("call-1");
       expect(typeof read?.estimatedCostUsd).toBe("number");
       expect(read?.estimatedCostUsd).toBe(0.016276);
+    });
+  });
+}
+
+const controlEventFor = (id: string, overrides: Partial<WorkerControlEvent> = {}): WorkerControlEvent => ({
+  id,
+  workerId: "worker-1",
+  command: "pause",
+  from: "running",
+  to: "paused",
+  actorId: "operator-1",
+  role: "human",
+  reason: "maintenance",
+  correlationId: "corr-1",
+  occurredAt: T0,
+  ...overrides,
+});
+
+const checkpointFor = (id: string, overrides: Partial<Checkpoint> = {}): Checkpoint => ({
+  id,
+  workerId: "worker-1",
+  step: {
+    kind: "triage",
+    command: {
+      findingId: FINDING_ID,
+      catalogue: { version: 1, entries: [] },
+      actorId: "worker-triage",
+      correlationId: "corr-1",
+    },
+  },
+  replayOf: null,
+  correlationId: "corr-1",
+  startedAt: T0,
+  finishedAt: null,
+  status: "started",
+  outcomeKind: null,
+  errorType: null,
+  ...overrides,
+});
+
+export function workerStoreContract(name: string, makeStore: () => Promise<WorkerStore>): void {
+  describe(`req-027 ${name} worker store contract`, () => {
+    let store: WorkerStore;
+
+    beforeEach(async () => {
+      store = await makeStore();
+    });
+
+    it("req-027 getControl of an unknown worker is undefined", async () => {
+      await expect(store.getControl("worker-missing")).resolves.toBeUndefined();
+    });
+
+    it("req-027 applyControl creates version 1 and then moves to version 2", async () => {
+      await expect(store.applyControl(controlEventFor("event-1"), 0)).resolves.toEqual({ kind: "ok" });
+      await expect(store.getControl("worker-1")).resolves.toEqual({
+        workerId: "worker-1",
+        state: "paused",
+        version: 1,
+        updatedAt: T0,
+      });
+
+      const resume = controlEventFor("event-2", { command: "resume", from: "paused", to: "running", occurredAt: T1 });
+      await expect(store.applyControl(resume, 1)).resolves.toEqual({ kind: "ok" });
+      await expect(store.getControl("worker-1")).resolves.toEqual({
+        workerId: "worker-1",
+        state: "running",
+        version: 2,
+        updatedAt: T1,
+      });
+    });
+
+    it("req-027 applyControl at a stale version gives conflict and writes nothing", async () => {
+      const first = controlEventFor("event-1");
+      await store.applyControl(first, 0);
+      const control = await store.getControl("worker-1");
+
+      for (const stale of [0, 2]) {
+        const event = controlEventFor("event-2", { command: "drain", from: "paused", to: "draining" });
+        await expect(store.applyControl(event, stale)).resolves.toEqual({ kind: "conflict" });
+      }
+
+      await expect(store.getControl("worker-1")).resolves.toEqual(control);
+      await expect(store.controlEvents("worker-1")).resolves.toEqual([first]);
+    });
+
+    it("req-027 controlEvents returns every field, oldest first, for that worker only", async () => {
+      const first = controlEventFor("event-b");
+      const second = controlEventFor("event-a", { command: "resume", from: "paused", to: "running" });
+      await store.applyControl(first, 0);
+      await store.applyControl(controlEventFor("event-c", { workerId: "worker-2" }), 0);
+      await store.applyControl(second, 1);
+
+      await expect(store.controlEvents("worker-1")).resolves.toEqual([first, second]);
+    });
+
+    it("req-027 startCheckpoint then getCheckpoint returns every field", async () => {
+      const checkpoint = checkpointFor("checkpoint-1");
+      await store.startCheckpoint(checkpoint);
+      const replayed = checkpointFor("checkpoint-2", { replayOf: "checkpoint-1" });
+      await store.startCheckpoint(replayed);
+
+      await expect(store.getCheckpoint("checkpoint-1")).resolves.toEqual(checkpoint);
+      await expect(store.getCheckpoint("checkpoint-2")).resolves.toEqual(replayed);
+    });
+
+    it("req-027 getCheckpoint of an unknown id is undefined", async () => {
+      await expect(store.getCheckpoint("checkpoint-missing")).resolves.toBeUndefined();
+    });
+
+    it.each([
+      { status: "finished", finishedAt: T1, outcomeKind: "triaged", errorType: null },
+      { status: "failed", finishedAt: T1, outcomeKind: null, errorType: "TypeError" },
+    ] as const)("req-027 finishCheckpoint stores a $status result", async (result) => {
+      await store.startCheckpoint(checkpointFor("checkpoint-1"));
+      await store.finishCheckpoint("checkpoint-1", result);
+
+      await expect(store.getCheckpoint("checkpoint-1")).resolves.toEqual(checkpointFor("checkpoint-1", result));
+    });
+
+    it("req-027 checkpoints gives newest first, honours the limit, and filters by worker", async () => {
+      const [first, second, third] = ["checkpoint-b", "checkpoint-c", "checkpoint-a"].map((id) => checkpointFor(id));
+      for (const checkpoint of [first!, second!, checkpointFor("other", { workerId: "worker-2" }), third!]) {
+        await store.startCheckpoint(checkpoint);
+      }
+
+      await expect(store.checkpoints("worker-1", 10)).resolves.toEqual([third, second, first]);
+      await expect(store.checkpoints("worker-1", 2)).resolves.toEqual([third, second]);
+      await expect(store.checkpoints("worker-none", 10)).resolves.toEqual([]);
     });
   });
 }

@@ -117,3 +117,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: REQ-029 implementer (code, sonnet, low, 2026-12-25T10:45:52Z)
 - RED: REQ-027 (2026-12-25T10:46:08Z)
 - Deviation: REQ-027 now names the worker id in a denied replay event. It is the checkpoint's worker id, or unknown when no checkpoint has the id (2026-12-25T10:46:08Z)
+- GREEN: REQ-027 (2026-12-25T10:47:59Z)
+- Tests run: REQ-027: application and test-support projects, 303 passed. Adapters project, 71 passed (2026-12-25T10:47:59Z)
+- Done: REQ-027 test-writer (code, sonnet, low, 2026-12-25T10:47:59Z)
+- Done: REQ-027 implementer (code, sonnet, low, 2026-12-25T10:47:59Z)

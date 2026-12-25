@@ -11,6 +11,7 @@ import { InMemoryLeaseStore } from "./in-memory-lease-store.ts";
 import { InMemoryModelCallStore } from "./in-memory-model-call-store.ts";
 import { InMemoryObservationStore } from "./in-memory-observation-store.ts";
 import { InMemoryTriageStore } from "./in-memory-triage-store.ts";
+import { InMemoryWorkerStore } from "./in-memory-worker-store.ts";
 import { RecordingSecuritySink } from "./recording-security-sink.ts";
 import { RecordingTelemetry } from "./recording-telemetry.ts";
 import { ScriptedModelProvider } from "./scripted-model-provider.ts";
@@ -34,6 +35,7 @@ export function fakeDependencies(): Dependencies & {
   workspaces: FakeFixWorkspaceFactory;
   pullRequests: FakePullRequestHost;
   telemetry: RecordingTelemetry;
+  workers: InMemoryWorkerStore;
 } {
   return {
     store: new InMemoryFindingStore(),
@@ -52,5 +54,6 @@ export function fakeDependencies(): Dependencies & {
     workspaces: new FakeFixWorkspaceFactory(),
     pullRequests: new FakePullRequestHost(),
     telemetry: new RecordingTelemetry(),
+    workers: new InMemoryWorkerStore(),
   };
 }

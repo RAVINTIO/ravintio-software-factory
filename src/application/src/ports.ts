@@ -23,7 +23,12 @@ import type {
   SignalCategory,
   TransitionEvent,
   Viewport,
+  WorkerCommand,
+  WorkerState,
 } from "@ravintio/domain";
+import type { RunDiscoveryCommand } from "./discovery.ts";
+import type { FixFindingCommand } from "./fix-finding.ts";
+import type { TriageFindingCommand } from "./triage.ts";
 import type { CounterName, HistogramName, SpanName } from "./telemetry.ts";
 
 export type TelemetryValue = string | number | boolean;
@@ -44,6 +49,15 @@ export type Outcome =
   | { readonly kind: "invalid-command"; readonly detail: string };
 
 export type SecurityEvent =
+  | {
+      readonly kind: "denied-worker-control";
+      readonly occurredAt: string;
+      readonly actorId: string;
+      readonly role: Role;
+      readonly workerId: string;
+      readonly action: WorkerCommand | "replay";
+      readonly correlationId: string;
+    }
   | {
       readonly kind: "denied-transition";
       readonly occurredAt: string;
@@ -174,6 +188,7 @@ export type Dependencies = {
   readonly workspaces: FixWorkspaceFactory;
   readonly pullRequests: PullRequestHost;
   readonly telemetry: Telemetry;
+  readonly workers: WorkerStore;
 };
 
 export type RecordCandidateCommand = {
@@ -413,4 +428,68 @@ export type OpenPullRequest = {
 export type PullRequestHost = {
   findOpen(branch: string): Promise<PullRequestRef | undefined>;
   open(request: OpenPullRequest): Promise<PullRequestRef>;
+};
+
+// req-027: worker controls and checkpoints.
+export type WorkerStepKind = "discovery" | "triage" | "fix";
+export type WorkerStep =
+  | { readonly kind: "discovery"; readonly command: RunDiscoveryCommand }
+  | { readonly kind: "triage"; readonly command: TriageFindingCommand }
+  | { readonly kind: "fix"; readonly command: FixFindingCommand };
+
+export type WorkerControl = {
+  readonly workerId: string;
+  readonly state: WorkerState;
+  readonly version: number;
+  readonly updatedAt: string;
+};
+
+export type WorkerControlEvent = {
+  readonly id: string;
+  readonly workerId: string;
+  readonly command: WorkerCommand;
+  readonly from: WorkerState;
+  readonly to: WorkerState;
+  readonly actorId: string;
+  readonly role: Role;
+  readonly reason: string;
+  readonly correlationId: string;
+  readonly occurredAt: string;
+};
+
+export type CheckpointStatus = "started" | "finished" | "failed";
+
+export type Checkpoint = {
+  readonly id: string;
+  readonly workerId: string;
+  readonly step: WorkerStep;
+  readonly replayOf: string | null;
+  readonly correlationId: string;
+  readonly startedAt: string;
+  readonly finishedAt: string | null;
+  readonly status: CheckpointStatus;
+  readonly outcomeKind: string | null;
+  readonly errorType: string | null;
+};
+
+export type CheckpointResult = {
+  readonly status: "finished" | "failed";
+  readonly finishedAt: string;
+  readonly outcomeKind: string | null;
+  readonly errorType: string | null;
+};
+
+export type ApplyControlResult = { readonly kind: "ok" } | { readonly kind: "conflict" };
+
+export type WorkerStore = {
+  getControl(workerId: string): Promise<WorkerControl | undefined>;
+  // Writes the new state and the event in one transaction. expectedVersion 0 means no stored control.
+  applyControl(event: WorkerControlEvent, expectedVersion: number): Promise<ApplyControlResult>;
+  // Oldest first.
+  controlEvents(workerId: string): Promise<readonly WorkerControlEvent[]>;
+  startCheckpoint(checkpoint: Checkpoint): Promise<void>;
+  finishCheckpoint(id: string, result: CheckpointResult): Promise<void>;
+  getCheckpoint(id: string): Promise<Checkpoint | undefined>;
+  // Newest first, at most limit.
+  checkpoints(workerId: string, limit: number): Promise<readonly Checkpoint[]>;
 };

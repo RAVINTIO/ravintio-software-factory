@@ -55,6 +55,15 @@ export type {
   TriageDecisionRecordKind,
   TriageRegistration,
   TriageStore,
+  ApplyControlResult,
+  Checkpoint,
+  CheckpointResult,
+  CheckpointStatus,
+  WorkerControl,
+  WorkerControlEvent,
+  WorkerStep,
+  WorkerStepKind,
+  WorkerStore,
 } from "./ports.ts";
 export { DEMO_STEPS, runDemoWalk } from "./demo-walk.ts";
 export type { DemoResult, DemoStep } from "./demo-walk.ts";
@@ -76,3 +85,13 @@ export { fixFinding } from "./fix-finding.ts";
 export type { FixFindingCommand, FixFindingOutcome, FixStage } from "./fix-finding.ts";
 export { COUNTER_NAMES, HISTOGRAM_NAMES, SPAN_NAMES, TELEMETRY_ATTRIBUTE_KEYS, telemetryAttributes } from "./telemetry.ts";
 export type { CounterName, HistogramName, SpanName } from "./telemetry.ts";
+export { controlWorker, replayCheckpoint, runWorkerStep } from "./workers.ts";
+export type {
+  ControlWorkerCommand,
+  ControlWorkerOutcome,
+  ReplayCheckpointCommand,
+  ReplayCheckpointOutcome,
+  RunWorkerStepCommand,
+  RunWorkerStepOutcome,
+  WorkerStepOutcome,
+} from "./workers.ts";

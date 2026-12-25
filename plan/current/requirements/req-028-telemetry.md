@@ -55,7 +55,7 @@ Every call to the port goes through `telemetryAttributes`.
 | each `deps.journeys.run` call | span `browser.session`, counter `ravintio.browser.sessions`, counter `ravintio.browser.blocked_requests` with the run's blocked request count | browser, viewport, journey entry id, correlation id, outcome |
 | each `deps.security.record` call | counter `ravintio.security.events` | security kind |
 
-- The duration comes from two clock reads. The fixed test clock gives 0.
+- The duration comes from two clock reads. The fixed test clock steps one second for each read.
 - `src/test-support` adds `RecordingTelemetry`. It keeps every span with its name, attributes, set attributes, and error type. It keeps every counter and histogram call. `fakeDependencies` returns `telemetry: RecordingTelemetry`.
 
 ## Acceptance Criteria
