@@ -67,7 +67,7 @@ A seen key returns the stored outcome and writes nothing. The store keeps only c
 
 `triageFinding(deps, { findingId, catalogue, actorId, correlationId })` triages one Candidate with the `triage` role.
 
-1. A blank finding, actor, or correlation id gives `invalid-command`. A missing finding gives `not-found`, and a missing signal gives `no-signal`. A finding in any state but Candidate gives `not-candidate`.
+1. A blank finding, actor, or correlation id gives `invalid-command`. A missing finding gives `not-found`, and a missing signal gives `no-signal`. A finding in any state but Candidate gives `not-candidate`. The one exception is a Triaging finding with its own `triage:claim:{findingId}` outcome and no decision. Triage resumes that crash case (ADR-0038).
 2. The finding moves to Triaging. The dedup key is the SHA-256 hex of the `dedup/v1` basis.
 3. A policy rejection moves it to Rejected. The key gets no registration.
 4. A finding that is not the primary of its key moves to Duplicate with the reason `duplicate-of:{primaryId}`. A primary still in Triaging gets a new decision with the new sighting count.

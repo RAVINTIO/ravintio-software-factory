@@ -104,3 +104,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U3 (code, sonnet, low, 2026-12-25T13:12:41Z)
 - Deviation: REQ-042 found that a crash after the triage claim left the finding stuck. triageFinding now resumes its own claim (ADR-0038) (2026-12-25T13:12:41Z)
 - Tests run: REQ-042: test-req-042-worker-resilience and the application suite, 365 passed (2026-12-25T13:12:41Z)
+- RED: U5 (2026-12-25T13:13:13Z)
+- GREEN: U5 (2026-12-25T13:13:14Z)
+- Done: U5 (docs, primary, low, 2026-12-25T13:13:14Z)
