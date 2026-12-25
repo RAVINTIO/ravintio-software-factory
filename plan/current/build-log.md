@@ -58,9 +58,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-25T12:59:28Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-25T13:02:38Z` |
+| Wall clock | `3` |
+| Wall clock (s) | `190` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
@@ -70,3 +70,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Version: oxlint 1.99.0 latest at registry.npmjs.org (2026-12-25T13:02:38Z)
 - Version: oxlint-tsgolint 7.1.2000 latest at registry.npmjs.org (2026-12-25T13:02:38Z)
 - Consistency check: clean (2026-12-25T13:02:38Z)
+- Complete: P1 (2026-12-25T13:02:38Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-25T13:02:38Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
