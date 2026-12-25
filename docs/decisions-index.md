@@ -32,9 +32,9 @@
 | [ADR-0024](adr/0024-worker-controls-and-step-checkpoints.md) | Control workers by a stored state and gate every step with a checkpoint | accepted |
 | [ADR-0025](adr/0025-telemetry-port-on-the-opentelemetry-api.md) | Emit telemetry through a port with an attribute allowlist, on the OpenTelemetry API | accepted |
 | [ADR-0026](adr/0026-additive-worker-tables.md) | Store worker controls and checkpoints in three additive tables owned by application | accepted |
-| [ADR-0027](adr/0027-gitleaks-secret-scan.md) | Scan the repository history with gitleaks in pnpm check and CI, with no path allowlist | proposed |
-| [ADR-0028](adr/0028-refuse-credentials-in-steps-and-prune-checkpoints.md) | Refuse a worker step that holds a credential, and prune old checkpoints outside replay chains | proposed |
-| [ADR-0029](adr/0029-durable-security-events.md) | Store security events in an additive PostgreSQL table owned by application | proposed |
+| [ADR-0027](adr/0027-gitleaks-secret-scan.md) | Scan the repository history with gitleaks in pnpm check and CI, with no path allowlist | accepted |
+| [ADR-0028](adr/0028-refuse-credentials-in-steps-and-prune-checkpoints.md) | Refuse a worker step that holds a credential, and prune old checkpoints outside replay chains | accepted |
+| [ADR-0029](adr/0029-durable-security-events.md) | Store security events in an additive PostgreSQL table owned by application | accepted |
 
 ## Status key
 

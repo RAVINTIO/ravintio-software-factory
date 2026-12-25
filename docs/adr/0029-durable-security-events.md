@@ -1,7 +1,7 @@
 ---
 title: "ADR 0029: Store security events in an additive PostgreSQL table owned by application"
 summary: "Migration 0008 adds security_events with the kind, the time, the correlation id, and the event as jsonb. recordSecurityEvent redacts a blocked request URL before any sink."
-status: "proposed"
+status: "accepted"
 component: "application"
 version: "0.9.0"
 ---

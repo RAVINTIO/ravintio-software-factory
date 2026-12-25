@@ -1,7 +1,7 @@
 ---
 title: "ADR 0027: Scan the repository history with gitleaks in pnpm check and CI, with no path allowlist"
 summary: "pnpm check and CI run gitleaks v8.30.1 with its default rules over the whole history. No path allowlist exists, and test fixtures use test- values."
-status: "proposed"
+status: "accepted"
 component: "quality-gates"
 version: "0.9.0"
 ---

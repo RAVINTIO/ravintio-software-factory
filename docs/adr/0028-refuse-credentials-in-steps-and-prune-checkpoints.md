@@ -1,7 +1,7 @@
 ---
 title: "ADR 0028: Refuse a worker step that holds a credential, and prune old checkpoints outside replay chains"
 summary: "The gate refuses a step whose command holds a credential, and never redacts it. A human prunes finished and failed checkpoints older than a cutoff, and the store keeps each replay chain whole."
-status: "proposed"
+status: "accepted"
 component: "application"
 version: "0.9.0"
 ---
