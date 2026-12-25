@@ -1,0 +1,84 @@
+# RAVINTIO Component Manifest
+id: "observability"
+name: "Observability"
+feature: "0000008-operations-and-observability"
+version: "0.8.0"
+status: "active"
+type: "component-pack"
+domain: "defect-workflow"
+summary: "Implements the Telemetry port on the OpenTelemetry API, so the operator's registered SDK exports spans and metrics."
+systemContext: "A worker process builds an OpenTelemetryTelemetry and passes it as Dependencies.telemetry. The adapter calls the OpenTelemetry API only. The operator registers the SDK and the exporter."
+
+responsibilities:
+  - "Run each span through the OpenTelemetry tracer, with status and error class"
+  - "Create each counter and histogram once and record values with their attributes"
+
+exceptions:
+  - "No attribute filter. Application passes filtered attributes"
+  - "No SDK, exporter, or collector set-up"
+  - "Owns no data"
+
+stack:
+  language: "typescript"
+  runtime: "node"
+  framework: "none"
+  frontend: "none"
+  styling: "none"
+  componentLibrary: "none"
+  database: "none"
+  orm: "none"
+  testing: "vitest"
+  iac: "none"
+  cloud: "none"
+  compute: "none"
+  ci: "github-actions"
+
+contract:
+  apiSpec: ""
+  inputs: []
+  outputs: []
+  consumedBy: []
+  consumes: []
+  breakingChangePolicy: "requires-adr"
+
+data:
+  ownsData: false
+  dataContract: ""
+  tables: []
+  schemaVersion: "none"
+  migrationPath: ""
+
+scope:
+  inScope:
+    - "OpenTelemetryTelemetry behind the Telemetry port"
+  outOfScope:
+    - "Dashboards, alerts, and exporter set-up"
+  deferred:
+    - "Alert rules, roadmap row 9"
+
+risk:
+  level: "low"
+  items: []
+
+quality:
+  testCoverage:
+    unit: 0
+    integration: 0
+    e2e: 0
+  techDebt:
+    - "ESLint waits for typescript-eslint support of TypeScript 7, roadmap row 9"
+  quirks: []
+
+pipeline:
+  templateVersion: "1.0.0"
+  featureMode: "greenfield"
+  domainKnowledgePath: "plan/current"
+
+metadata:
+  createdAt: "2026-12-25T10:46:48Z"
+  updatedAt: "2026-12-25T10:46:48Z"
+  createdBy: "agent"
+  lastModifiedBy: "agent"
+  skill: "ravintio-implement"
+  tool: "claude-code"
+  model: "primary tier"
