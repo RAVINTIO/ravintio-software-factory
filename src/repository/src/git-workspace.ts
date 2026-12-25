@@ -132,7 +132,8 @@ class GitFixWorkspace implements FixWorkspace {
     const paths = [...this.written.keys()];
     for (const [rel, text] of this.written) {
       // Check the parent, not the file: the check may have swapped the file for a link, and the rm drops it.
-      const parent = await this.contained(path.dirname(rel));
+      const dir = path.dirname(rel);
+      const parent = dir === "." ? this.root : await this.contained(dir);
       await fs.mkdir(parent, { recursive: true });
       const full = path.join(parent, path.basename(rel));
       // Remove first, then create with O_EXCL, so a link that the check left is never followed.

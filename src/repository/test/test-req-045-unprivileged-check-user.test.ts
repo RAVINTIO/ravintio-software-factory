@@ -155,6 +155,22 @@ describe("req-045 unprivileged-check-user: the workspace on this host", () => {
     }
   });
 
+  it("req-045 AC-3 a check that swaps a top-level written file for a link cannot change what the push holds", async (ctx) => {
+    if (!ready) ctx.skip();
+    const ws = await new GitFixWorkspaceFactory({ workRoot: path.join(root, "work"), sandbox: hostSandbox() }).prepare(
+      spec(["sh", "-c", "ln -sf /etc/hostname top.ts"]),
+    );
+    try {
+      await ws.write("top.ts", "checked\n");
+      expect((await ws.runCheck()).exitCode).toBe(0);
+      await ws.commitAndPush("fix/f-link", "Fix f-link");
+      expect(git(bare, ["show", "fix/f-link:top.ts"])).toBe("checked\n");
+      expect(git(bare, ["ls-tree", "fix/f-link", "top.ts"]).split(" ")[0]).toBe("100644");
+    } finally {
+      await ws.dispose();
+    }
+  });
+
   it("req-045 AC-3 a check that rewrites a written file cannot change what the push holds", async (ctx) => {
     if (!ready) ctx.skip();
     const ws = await new GitFixWorkspaceFactory({ workRoot: path.join(root, "work"), sandbox: hostSandbox() }).prepare(

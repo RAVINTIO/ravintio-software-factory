@@ -133,3 +133,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U1 (code, primary, low, 2026-12-25T14:00:50Z)
 - Tests run: REQ-044, REQ-045: test-req-044-check-sandbox, test-req-045-unprivileged-check-user, test-req-025-repository-adapters (2026-12-25T14:00:50Z) (2026-12-25T14:00:50Z)
 - Deviation: REQ-044 and REQ-045: the sandbox covers .git and drops capabilities, and the push restores written files (2026-12-25T14:01:13Z) (2026-12-25T14:01:13Z)
+- RED: U2 (2026-12-25T14:01:55Z)
+- Rework: REQ-045 (U2): the restore rejected a file at the clone root, found by a hostile check run (2026-12-25T14:02:22Z) (2026-12-25T14:02:22Z)
+- GREEN: U2 (2026-12-25T14:02:22Z)
+- Done: U2 (code, primary, low, 2026-12-25T14:02:22Z)
