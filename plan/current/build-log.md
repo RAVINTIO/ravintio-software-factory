@@ -109,3 +109,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: REQ-034 refactor (code, primary, low, 2026-12-25T11:59:41Z)
 - Done: REQ-035 refactor (code, primary, low, 2026-12-25T11:59:41Z)
 - Done: REQ-036 refactor (code, primary, low, 2026-12-25T11:59:41Z)
+- Rework: REQ-036 (U3): a spend denial inside fixFinding moved the finding to Blocked, a terminal state. A fix run now returns spend-limited and keeps InProgress (2026-12-25T12:00:16Z)
+- RED: REQ-036 (2026-12-25T12:00:16Z)
