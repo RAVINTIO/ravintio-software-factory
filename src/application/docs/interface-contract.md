@@ -110,6 +110,8 @@ Blocked moves use the key `fix:{findingId}:blocked`, and PrOpen moves use `fix:{
 
 A model call that the spend limit denies gives `spend-limited`. The finding stays in InProgress with no Blocked event, so a later run resumes it.
 
+A model call that fails with a category in `TRANSIENT_MODEL_FAILURES` gives `model-unavailable` with that category. The list holds `timeout`, `rate-limited`, `provider-error`, and `network`. The finding stays in InProgress, as for a spend denial. Any other failed category gives Blocked with `model-failed` (ADR-0036).
+
 ## Worker controls
 
 `controlWorker(deps, { workerId, command, actorId, role, reason, correlationId })` changes the control state of one worker.

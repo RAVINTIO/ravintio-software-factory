@@ -84,8 +84,7 @@ quality:
     unit: 0
     integration: 0
     e2e: 0
-  techDebt:
-    - "ESLint waits for typescript-eslint support of TypeScript 7, roadmap row 12"
+  techDebt: []
   quirks:
     - "pnpm demo imports test-support fakes from a dev dependency"
 

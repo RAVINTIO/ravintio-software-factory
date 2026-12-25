@@ -34,8 +34,9 @@ CI downloads the gitleaks release archive and checks its SHA-256 before use. A s
 | Command | Effect |
 |---------|--------|
 | `pnpm install --frozen-lockfile` | Installs the locked dependencies |
-| `pnpm check` | Runs the secret scan, type checks, tests, and mutation tests, and stops at the first failure |
+| `pnpm check` | Runs the secret scan, the lint, type checks, tests, and mutation tests, and stops at the first failure |
 | `pnpm secrets` | Scans the whole git history with gitleaks and `.gitleaks.toml` |
+| `pnpm lint` | Runs oxlint with type-aware rules over `src`. Any finding fails it |
 | `pnpm demo` | Walks one finding from Candidate to PrOpen and prints its events as JSON lines |
 | `pnpm catalogue:check {file}` | Checks a coverage catalogue file. It prints one line per error and exits 1 on any error |
 
