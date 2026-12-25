@@ -1,7 +1,7 @@
 ---
 title: "ADR 0025: Emit telemetry through a port with an attribute allowlist, on the OpenTelemetry API"
 summary: "Application emits spans, counters, and histograms through a Telemetry port. Every attribute passes an allowlist filter. The new observability component implements the port on @opentelemetry/api only, and the operator registers the SDK."
-status: "proposed"
+status: "accepted"
 component: "observability"
 version: "0.8.0"
 ---

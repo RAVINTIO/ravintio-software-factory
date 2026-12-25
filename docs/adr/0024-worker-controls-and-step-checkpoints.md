@@ -1,7 +1,7 @@
 ---
 title: "ADR 0024: Control workers by a stored state and gate every step with a checkpoint"
 summary: "A human sets each worker to running, paused, draining, or revoked. runWorkerStep refuses a worker that is not running and stores one checkpoint for each step it runs, so a human can replay it."
-status: "proposed"
+status: "accepted"
 component: "application"
 version: "0.8.0"
 ---

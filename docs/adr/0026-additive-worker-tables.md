@@ -1,7 +1,7 @@
 ---
 title: "ADR 0026: Store worker controls and checkpoints in three additive tables owned by application"
 summary: "Migration 0007 adds worker_controls, worker_control_events, and worker_checkpoints. It changes no existing table."
-status: "proposed"
+status: "accepted"
 component: "application"
 version: "0.8.0"
 ---
