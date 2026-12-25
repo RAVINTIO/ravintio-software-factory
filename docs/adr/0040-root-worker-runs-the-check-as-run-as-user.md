@@ -21,7 +21,7 @@ A user namespace maps the worker's own user into the sandbox. For a root worker,
 - `CheckSandboxOptions.runAs` holds a positive user and group id.
 - A root worker with `runAs` runs `setpriv --reuid --regid --clear-groups --inh-caps=-all` before `unshare`.
 - A root worker with no `runAs` refuses the check with `check sandbox refuses to run as root without runAs`.
-- On a root worker, the workspace gives every path of the clone to `runAs` before each check. Each git command in the clone passes `-c safe.directory={clone}`.
+- On a root worker, the workspace gives every path of the clone except the top-level `.git` to `runAs` before each check. Each git command in the clone passes `-c safe.directory={clone}`.
 - A non-root worker ignores `runAs`.
 
 ## Alternatives Considered
