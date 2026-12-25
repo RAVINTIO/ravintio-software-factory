@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-25T13:35:59Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-25T13:40:43Z` |
+| Wall clock | `4` |
+| Wall clock (s) | `284` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -52,3 +52,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock complete. All four scenario paths captured (2026-12-25T13:39:55Z) (2026-12-25T13:39:55Z)
 - Design confirmed: agent (2026-12-25T13:39:55Z) (2026-12-25T13:39:55Z)
 - Run speed: standard (2026-12-25T13:39:55Z) (2026-12-25T13:39:55Z)
+- Baseline check: 1730 passed, 1 skipped guard, 0 failed on 55adbc8. Mutation: domain 96.45, application 94.90 (2026-12-25T13:40:43Z)
+- Complete: P0 (2026-12-25T13:40:43Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-25T13:40:43Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
