@@ -13,6 +13,8 @@ A model gateway serves the fixer. It refuses a caller outside the prompt's role 
 
 Each discovery, triage, and fix step can run through one worker gate. A human pauses, drains, revokes, or resumes a worker, and each control leaves an audit event. A control takes effect at the next step. The gate stores a checkpoint for each step it runs, and a human can replay it.
 
+The gate refuses a step whose command holds a credential, so no checkpoint stores one. A human prunes old finished and failed checkpoints, and the store keeps each replay chain whole. Denied actions and blocked requests land in a PostgreSQL table.
+
 The use cases emit spans and metrics through a telemetry port, with allowlisted attributes only. The OpenTelemetry adapter needs an SDK and an exporter that the operator registers.
 
 No step merges, deploys, or releases code. The fixer stops at an open pull request.
@@ -22,6 +24,7 @@ No step merges, deploys, or releases code. The fixer stops at an open pull reque
 - Node.js 26 LTS
 - pnpm 12
 - PostgreSQL 16 or later for the adapter tests. Set `DATABASE_URL` to a database the tests may write to. Without it, the adapter tests skip
+- gitleaks v8.30.1 for the secret scan. Run `go install github.com/zricethezav/gitleaks/v8@v8.30.1`, then add `$(go env GOPATH)/bin` to `PATH`
 - Chromium for the browser tests. Run `pnpm --filter @ravintio/browser exec playwright install chromium`, or set `CHROMIUM_EXECUTABLE_PATH` to a local Chromium build
 
 ## Commands
@@ -29,7 +32,8 @@ No step merges, deploys, or releases code. The fixer stops at an open pull reque
 | Command | Effect |
 |---------|--------|
 | `pnpm install --frozen-lockfile` | Installs the locked dependencies |
-| `pnpm check` | Runs type checks, tests, and mutation tests, and stops at the first failure |
+| `pnpm check` | Runs the secret scan, type checks, tests, and mutation tests, and stops at the first failure |
+| `pnpm secrets` | Scans the whole git history with gitleaks and `.gitleaks.toml` |
 | `pnpm demo` | Walks one finding from Candidate to PrOpen and prints its events as JSON lines |
 | `pnpm catalogue:check {file}` | Checks a coverage catalogue file. It prints one line per error and exits 1 on any error |
 
@@ -47,5 +51,6 @@ Each brief package is a component under `src/` (ADR-0003).
 | `packages/model-gateway` | `src/model-gateway/` |
 | `packages/observability` | `src/observability/` |
 | `packages/adapters`, external APIs (ADR-0021) | `src/repository/` |
+| repository checks (ADR-0027) | `src/quality-gates/` |
 
 Later roadmap rows add the other brief packages and apps. See `docs/component-registry.md` for the current list and `docs/architecture-overview.md` for how they fit together.
