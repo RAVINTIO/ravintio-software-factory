@@ -99,3 +99,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Deviation: REQ-038 (U2): pruneSecurityEvents lives in security-retention.ts, not security-events.ts, so telemetry.ts and the retention code import no cycle. The requirement now names the file (2026-12-25T12:30:46Z)
 - Tests run: REQ-038: application, test-support, and adapters projects on PostgreSQL, 527 passed (2026-12-25T12:30:46Z)
 - Done: REQ-038 (code, primary, low, 2026-12-25T12:30:46Z)
+- Improve: REQ-037 and REQ-038: cycle 1: security-events.ts 100, security-retention.ts 96.15, telemetry.ts 100. Two survivors dropped telemetry attributes. A new test pins them (2026-12-25T12:31:53Z)
+- Done: REQ-037 refactor (code, primary, low, 2026-12-25T12:31:53Z)
+- Done: REQ-038 refactor (code, primary, low, 2026-12-25T12:31:53Z)

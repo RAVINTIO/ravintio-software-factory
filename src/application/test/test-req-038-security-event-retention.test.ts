@@ -167,3 +167,17 @@ describe("req-038-security-event-retention: AC-3 an unlisted or non-human actor 
     expect({ ...spans[0]!.attributes, ...spans[0]!.set }).toMatchObject({ outcome: "denied" });
   });
 });
+
+describe("req-038-security-event-retention: signal attributes", () => {
+  it("req-038 the span carries the role and correlation id, and the counter carries the correlation id", async () => {
+    const deps = fakeDependencies();
+    await seed(deps);
+
+    await pruneSecurityEvents(deps, command({ correlationId: "corr-attr" }));
+
+    const span = deps.telemetry.spans.find((s) => String(s.name) === "security.prune");
+    expect(span?.attributes).toEqual({ "actor.role": "human", "correlation.id": "corr-attr" });
+    const counted = deps.telemetry.counts.filter((c) => String(c.name) === "ravintio.security.events_pruned");
+    expect(counted).toEqual([{ name: "ravintio.security.events_pruned", value: 1, attributes: { "correlation.id": "corr-attr" } }]);
+  });
+});
