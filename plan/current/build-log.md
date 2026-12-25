@@ -152,3 +152,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Docs edit pass: 2 cycles, 5 fixes, prose-check exit 0. The agent also narrowed ADR-0024 to repository credentials, to match security finding S-006 (2026-12-25T11:02:19Z)
+- Clean clone: 46 files, 1424 passed, 0 failed. Mutation: domain 96.68, application 95.09. Baseline check: no new failures (2026-12-25T11:02:49Z)
+- Audit: pnpm audit, 0 vulnerabilities. Archetype gates: none installed (2026-12-25T11:02:49Z)
+- Accepted: every criterion verified, no critical or high finding (2026-12-25T11:02:49Z)
