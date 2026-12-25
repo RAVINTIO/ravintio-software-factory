@@ -93,6 +93,20 @@ describe("req-045 unprivileged-check-user: the workspace on this host", () => {
     }
   });
 
+  it("req-045 AC-2 a sandbox that cannot start throws, so the check never runs outside it", async () => {
+    const marker = path.join(root, "started-missing-tool");
+    const ws = await new GitFixWorkspaceFactory({
+      workRoot: path.join(root, "work"),
+      sandbox: hostSandbox({ tools: { unshare: "/nonexistent/unshare" } }),
+    }).prepare(spec(["sh", "-c", `touch ${marker}`]));
+    try {
+      await expect(ws.runCheck()).rejects.toThrow(/^check sandbox unavailable: .*\/nonexistent\/unshare/);
+      await expect(fs.access(marker)).rejects.toThrow();
+    } finally {
+      await ws.dispose();
+    }
+  });
+
   it("req-045 AC-3 the check runs as a non-root user, writes in the clone, and the push still works", async (ctx) => {
     if (!ready) ctx.skip();
     const script = 'require("node:fs").writeFileSync("out.txt","x");console.log(process.getuid())';

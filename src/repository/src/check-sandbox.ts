@@ -87,8 +87,11 @@ export async function probeCheckSandbox(options: CheckSandboxOptions): Promise<S
           resolve({ kind: "ready" });
           return;
         }
-        const code = (error as NodeJS.ErrnoException).code ?? "none";
-        resolve({ kind: "unavailable", reason: `exit ${code}: ${(stdout + stderr).trim().slice(0, 200)}` });
+        // execFile gives a number for an exit code, and a string such as ENOENT when the program cannot start.
+        const code: unknown = (error as NodeJS.ErrnoException).code;
+        const reason =
+          typeof code === "number" ? `exit ${String(code)}: ${(stdout + stderr).trim().slice(0, 200)}` : error.message.slice(0, 200);
+        resolve({ kind: "unavailable", reason });
       });
     });
   } finally {

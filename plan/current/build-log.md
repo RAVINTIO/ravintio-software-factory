@@ -101,3 +101,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2 (2026-12-25T13:46:44Z)
 - Done: U2 (code, primary, low, 2026-12-25T13:46:44Z)
 - Tests run: REQ-045: the repository project with REQUIRE_SANDBOX=1, test-req-025, test-req-044, test-req-045, and the GitHub host tests, 50 passed (2026-12-25T13:46:44Z) (2026-12-25T13:46:44Z)
+- RED: U4 (2026-12-25T13:47:37Z)
+- Rework: REQ-044 (U2): a sandbox that could not start read as a failed check, so runCheck now probes first and throws (2026-12-25T13:49:26Z) (2026-12-25T13:49:26Z)

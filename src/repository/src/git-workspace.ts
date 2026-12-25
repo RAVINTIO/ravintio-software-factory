@@ -3,7 +3,7 @@ import { promises as fs } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import type { CheckResult, FixWorkspace, FixWorkspaceFactory, WorkspaceSpec } from "@ravintio/application";
-import { type CheckSandboxOptions, sandboxCommand } from "./check-sandbox.ts";
+import { type CheckSandboxOptions, probeCheckSandbox, sandboxCommand } from "./check-sandbox.ts";
 
 const OUTPUT_LIMIT = 20_000;
 const MAX_BUFFER = 64 * 1024 * 1024;
@@ -110,6 +110,9 @@ class GitFixWorkspace implements FixWorkspace {
     if (command === undefined) throw new Error("check command is empty");
     const uid = process.getuid?.() ?? 0;
     const sandboxed = sandboxCommand(command, args, { timeoutMs: this.spec.checkTimeoutMs, uid, options: this.sandbox });
+    // A sandbox that cannot start must give a check error, never a failed check (ADR-0039).
+    const probe = await probeCheckSandbox(this.sandbox);
+    if (probe.kind === "unavailable") throw new Error(`check sandbox unavailable: ${probe.reason}`);
     const runAs = this.sandbox.runAs;
     if (uid === 0 && runAs !== undefined) await chownTree(this.root, runAs.uid, runAs.gid);
     const out = await run(sandboxed.file, sandboxed.args, {
