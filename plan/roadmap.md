@@ -25,7 +25,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 11 | 0000015-denial-limits-and-ci-pins | Denial limits and CI pins | Repeated denials hit a rate limit, security events age out, CI pins its Go version, and a weekly mutation campaign runs in CI | shipped | [#11](https://github.com/ravintio/ravintio-software-factory/pull/11) |
 | 12 | 0000016-lint-and-resilience-tests | Lint and resilience tests | oxlint joins the check, and resilience and security tests cover each worker | shipped | [#12](https://github.com/ravintio/ravintio-software-factory/pull/12) |
 | 13 | 0000011-fix-check-sandbox | Fix check sandbox | The fix check runs in an ephemeral sandbox with no network and resource limits, and the runbooks cover it | shipped | [#13](https://github.com/ravintio/ravintio-software-factory/pull/13) |
-| 14 | 0000012-worker-runtime-and-operator-cli | Worker runtime and operator CLI | A worker process wires the real adapters and runs steps through the gate, probes the check sandbox at start, and caps check memory, and an operator CLI sends controls, replays, prunes, and shows status | planned | - |
+| 14 | 0000012-worker-runtime-and-operator-cli | Worker runtime and operator CLI | A worker process wires the real adapters and runs steps through the gate, probes the check sandbox at start, and caps check memory, and an operator CLI sends controls, replays, prunes, and shows status | active | - |
 | 15 | 0000013-runbooks | Runbooks | Runbooks cover pause, recovery, replay, credential revocation, retention, false positives, and the operator directory file, alert rules name the signals to watch, suppressed security events and transient model failures included, and a final check walks the definition of done | planned | - |
 | 16 | 0000014-recovery-and-defect-classes | Recovery and defect classes | A human moves a finding out of Blocked, triage reruns on a policy change, and discovery adds accessibility and layout checks | planned | - |
 
@@ -75,3 +75,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-25T13:36:13Z: row 12 outcome names oxlint, because ADR-0035 chose oxlint over ESLint.
 - 2026-12-25T14:20:33Z: 0000011-fix-check-sandbox set to shipped (PR 13 squashed into main).
 - 2026-12-25T14:20:47Z: row 14 outcome adds the sandbox probe at worker start and a check memory cap, which row 13 deferred (S-004).
+- 2026-12-25T14:20:51Z: 0000012-worker-runtime-and-operator-cli set to active (first planned row).
