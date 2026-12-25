@@ -19,11 +19,11 @@ Brief 13 asks every worker to support pause, drain, revoke, and replay from an a
 ## Decision
 
 - Each worker id has one stored control state: running, paused, draining, or revoked. A worker with no stored state counts as running.
-- A pure domain rule, `decideWorkerControl`, maps a state and a command to the next state or a refusal. Revoked is terminal. Paused and draining both refuse new steps.
+- A pure domain rule, `decideWorkerControl`, maps a state and a command to the next state or a refusal. Revoked is terminal. `mayStartStep` lets only a running worker start a step.
 - Only the `human` role sends a control command or a replay. Any other role gets `denied` and a security event.
 - The store writes the new state and its audit event in one transaction. It guards the write by the version it read, not the state, so a pause, resume, and pause race cannot pass unseen.
 - `runWorkerStep` is the one gate for discovery, triage, and fix steps. It reads the state before each step, stores a started checkpoint, runs the step, and stores the outcome kind or the error class.
-- A checkpoint stores the step command as JSON. The gate refuses a repository URL with a user name or password, so no checkpoint stores a credential.
+- A checkpoint stores the step command as JSON. The gate refuses a repository URL with a user name or password, so no checkpoint stores a repository credential. Row 9 checks other URLs in the stored command.
 - `replayCheckpoint` reruns the stored step under a new correlation id and links the new checkpoint to the original.
 - A control takes effect at the next step. A step that is running finishes.
 
@@ -44,4 +44,4 @@ Brief 13 asks every worker to support pause, drain, revoke, and replay from an a
 
 **Negative:**
 - Each step costs one extra read and two extra writes.
-- A worker process must call `runWorkerStep` rather than a use case direct. Row 9 runbooks state this.
+- A worker process must call `runWorkerStep` rather than call a use case directly. Row 9 runbooks state this.

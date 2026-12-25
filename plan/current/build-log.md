@@ -151,3 +151,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Docs edit pass: 2 cycles, 5 fixes, prose-check exit 0. The agent also narrowed ADR-0024 to repository credentials, to match security finding S-006 (2026-12-25T11:02:19Z)

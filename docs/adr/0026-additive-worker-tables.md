@@ -21,7 +21,7 @@ ADR-0024 needs a durable control state, an audit event for each control, and a c
 - Migration 0007 adds `worker_controls` with one row for each worker: its state, a version, and the update time.
 - It adds `worker_control_events`, append-only, with the command, both states, the actor, the role, the reason, the correlation id, and the time.
 - It adds `worker_checkpoints` with the step kind, the step command as `jsonb`, the replay link, the status, the outcome kind, and the error class.
-- Each enumerated column has a check constraint. Events and checkpoints carry a `seq` identity column for a stable order.
+- Check constraints hold the state, command, step kind, and status columns to their listed values. Events and checkpoints carry a `seq` identity column for a stable order.
 - The migration adds and changes nothing else, so the agent decides it here.
 
 ## Alternatives Considered
