@@ -104,3 +104,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: REQ-036 (2026-12-25T11:58:30Z)
 - Tests run: REQ-036: req-036, req-020, req-024, req-027, req-028, req-030, and req-007 files, 295 passed. tsc clean (2026-12-25T11:58:30Z)
 - Done: REQ-036 (code, sonnet, low, 2026-12-25T11:58:30Z)
+- In progress: U4 living docs beside the domain and application mutation runs. U4 writes docs only (2026-12-25T11:58:50Z)
