@@ -70,3 +70,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Version: gitleaks v8.30.1 latest at proxy.golang.org (module github.com/zricethezav/gitleaks/v8) (2026-12-25T11:20:16Z)
+- Consistency check: clean (2026-12-25T11:20:16Z)
