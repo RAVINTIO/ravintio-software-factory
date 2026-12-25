@@ -49,3 +49,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (cross-session continuity): the count reads stored events, so a restart keeps the window [source: agent] (2026-12-25T12:21:46Z)
 - Scope Lock (error path): the 101st event in the window lands nowhere and counts on a metric. A prune under 90 days gets invalid-command, and an unlisted actor gets denied [source: agent] (2026-12-25T12:21:46Z)
 - Scope Lock complete. All four scenario paths captured (2026-12-25T12:21:46Z)
+- Design confirmed: agent (2026-12-25T12:22:47Z)
+- Run speed: standard (2026-12-25T12:22:47Z)
