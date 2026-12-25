@@ -87,3 +87,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- In progress: batch 1 runs the REQ-034, REQ-035, and REQ-036 test-writers in one parallel message. Each writes only new test files (2026-12-25T11:53:19Z)
