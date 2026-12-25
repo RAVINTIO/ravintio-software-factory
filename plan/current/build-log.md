@@ -35,3 +35,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Roadmap: row 10 split. The new rows 11 and 12 take the denial limit, CI pins, ESLint, and resilience tests. Component docs still name the old row numbers until P2 (2026-12-25T11:47:58Z)
