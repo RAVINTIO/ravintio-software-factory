@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-25T12:54:30Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-25T12:59:28Z` |
+| Wall clock | `4` |
+| Wall clock (s) | `298` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -51,3 +51,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Design confirmed: agent (2026-12-25T12:59:03Z)
 - Run speed: standard (2026-12-25T12:59:03Z)
 - Baseline check: 1674 passed, 1 skipped guard, 0 failed on 0158903. Mutation: domain 96.62, application 94.97 (2026-12-25T12:59:28Z)
+- Complete: P0 (2026-12-25T12:59:28Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-25T12:59:28Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
