@@ -91,3 +91,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: REQ-034 (2026-12-25T11:54:49Z)
 - RED: REQ-035 (2026-12-25T11:54:50Z)
 - RED: REQ-036 (2026-12-25T11:54:51Z)
+- In progress: the REQ-034 implementer and the domain part of the REQ-035 implementer run in parallel. Their files do not overlap (2026-12-25T11:55:13Z)
