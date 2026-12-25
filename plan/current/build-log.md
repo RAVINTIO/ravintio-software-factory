@@ -133,3 +133,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U5 (docs, 2026-12-25T10:54:17Z)
 - GREEN: U5 (docs, 2026-12-25T10:54:28Z)
 - Done: U5 (docs, sonnet, low, 2026-12-25T10:54:28Z)
+- In progress: full suite run (2026-12-25T10:54:33Z)
