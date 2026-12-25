@@ -16,8 +16,8 @@ The north star asks for narrow, technically enforced authority and for cost cont
 
 | Feature | User Stories | Priority | Wave |
 |---------|-------------|----------|------|
-| Operator directory | As a security reviewer, I rely on human-only actions to refuse an actor id that no operator directory lists, so that a role claim alone grants nothing | must-have | 1 |
-| Directory file | As an operator, I list operator ids in a JSON file that the system reads and never writes, so that the system cannot change its own permissions | must-have | 1 |
+| Operator directory | As a security reviewer, I rely on human-only actions to refuse an unlisted actor id, so that a role claim alone grants nothing | must-have | 1 |
+| Directory file | As an operator, I list operator ids in a JSON file that the system never writes, so that it cannot change its own permissions | must-have | 1 |
 | Spend limit | As an operator, I set a spend limit over a time window, so that model calls stop before cost runs away | must-have | 1 |
 
 ## Target Architecture

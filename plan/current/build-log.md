@@ -50,3 +50,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (cross-session continuity): the spend sum reads stored calls, so a restart keeps the window [source: agent] (2026-12-25T11:48:40Z)
 - Scope Lock (error path): an unlisted actor gets denied with a reason. A call at the limit gets denied, and a malformed file fails the load [source: agent] (2026-12-25T11:48:40Z)
 - Scope Lock complete. All four scenario paths captured (2026-12-25T11:48:40Z)
+- Design confirmed: agent (2026-12-25T11:49:27Z)
+- Run speed: standard (2026-12-25T11:49:32Z)
