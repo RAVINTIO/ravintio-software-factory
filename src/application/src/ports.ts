@@ -84,6 +84,13 @@ export type SecurityEvent =
       readonly role: Role;
       readonly promptId: string;
       readonly correlationId: string;
+    }
+  | {
+      readonly kind: "denied-checkpoint-prune";
+      readonly occurredAt: string;
+      readonly actorId: string;
+      readonly role: Role;
+      readonly correlationId: string;
     };
 
 export type CommitInput = {
@@ -492,4 +499,8 @@ export type WorkerStore = {
   getCheckpoint(id: string): Promise<Checkpoint | undefined>;
   // Newest first, at most limit.
   checkpoints(workerId: string, limit: number): Promise<readonly Checkpoint[]>;
+  // Removes finished and failed checkpoints whose finishedAt is before `before`.
+  // Keeps any checkpoint that a kept checkpoint names in replayOf, through the whole chain.
+  // Never removes a started checkpoint or a control event. Returns the removed count.
+  pruneCheckpoints(before: string): Promise<number>;
 };

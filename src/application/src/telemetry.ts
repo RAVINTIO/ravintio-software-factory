@@ -1,7 +1,7 @@
 import type { Dependencies, JourneyRequest, RawJourney, SecurityEvent, TelemetryAttributes, TelemetryValue } from "./ports.ts";
 
 export const SPAN_NAMES = Object.freeze([
-  "worker.step", "worker.control", "finding.transition", "model.call", "browser.session",
+  "worker.step", "worker.control", "finding.transition", "model.call", "browser.session", "worker.prune",
 ] as const);
 export type SpanName = (typeof SPAN_NAMES)[number];
 
@@ -14,6 +14,7 @@ export const COUNTER_NAMES = Object.freeze([
   "ravintio.browser.sessions",
   "ravintio.browser.blocked_requests",
   "ravintio.security.events",
+  "ravintio.worker.checkpoints.pruned",
 ] as const);
 export type CounterName = (typeof COUNTER_NAMES)[number];
 

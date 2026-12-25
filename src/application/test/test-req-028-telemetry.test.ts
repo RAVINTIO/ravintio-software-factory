@@ -91,7 +91,7 @@ const merged = (span: { attributes: object; set: object }): Record<string, unkno
 
 describe("req-028-telemetry: names and attribute keys", () => {
   it("lists the span, counter and histogram names", () => {
-    expect([...SPAN_NAMES]).toEqual(["worker.step", "worker.control", "finding.transition", "model.call", "browser.session"]);
+    expect([...SPAN_NAMES]).toEqual(["worker.step", "worker.control", "finding.transition", "model.call", "browser.session", "worker.prune"]);
     expect([...COUNTER_NAMES]).toEqual([
       "ravintio.worker.steps",
       "ravintio.worker.controls",
@@ -101,6 +101,7 @@ describe("req-028-telemetry: names and attribute keys", () => {
       "ravintio.browser.sessions",
       "ravintio.browser.blocked_requests",
       "ravintio.security.events",
+      "ravintio.worker.checkpoints.pruned",
     ]);
     expect([...HISTOGRAM_NAMES]).toEqual(["ravintio.worker.step.duration", "ravintio.model.cost"]);
   });

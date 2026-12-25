@@ -85,10 +85,12 @@ export { fixFinding } from "./fix-finding.ts";
 export type { FixFindingCommand, FixFindingOutcome, FixStage } from "./fix-finding.ts";
 export { COUNTER_NAMES, HISTOGRAM_NAMES, SPAN_NAMES, TELEMETRY_ATTRIBUTE_KEYS, telemetryAttributes } from "./telemetry.ts";
 export type { CounterName, HistogramName, SpanName } from "./telemetry.ts";
-export { controlWorker, replayCheckpoint, runWorkerStep } from "./workers.ts";
+export { controlWorker, pruneCheckpoints, replayCheckpoint, runWorkerStep } from "./workers.ts";
 export type {
   ControlWorkerCommand,
   ControlWorkerOutcome,
+  PruneCheckpointsCommand,
+  PruneCheckpointsOutcome,
   ReplayCheckpointCommand,
   ReplayCheckpointOutcome,
   RunWorkerStepCommand,
