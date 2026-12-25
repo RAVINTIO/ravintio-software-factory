@@ -14,7 +14,9 @@ The test-support component provides deterministic fakes for every application po
 - `FakeFixWorkspaceFactory`: gives workspaces over a file map and answers checks from a queue. `failNext` makes the next `prepare` or `runCheck` throw.
 - `FakePullRequestHost`: keeps pull requests by branch, numbered from 1. `seed` adds an open one, and `failNext` makes the next `findOpen` or `open` throw.
 - `InMemoryModelCallStore`: keeps a copy of each model call and refuses a second call with the same id.
+- `InMemoryWorkerStore`: keeps controls, control events, and checkpoints as copies, and applies a control only at the expected version.
+- `RecordingTelemetry`: keeps each span with its attributes and error class, and each counter and histogram call.
 - `FakeJourneyRunner`: returns a scripted raw journey with one blocked request by default.
 - `exampleCatalogueText()` and `EXAMPLE_CATALOGUE_PATH`: the example catalogue in `fixtures/`.
 - `RecordingSecuritySink`: keeps each security event in `events`.
-- `fakeDependencies()`: all 11 fakes, with the clock starting at `FIXED_TIME`, `2026-01-01T00:00:00.000Z`.
+- `fakeDependencies()`: a fake for every port, with the clock starting at `FIXED_TIME`, `2026-01-01T00:00:00.000Z`.

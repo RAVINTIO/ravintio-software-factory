@@ -23,6 +23,7 @@ import type {
   PullRequestRef,
   WorkspaceSpec,
 } from "./ports.ts";
+import { runJourney } from "./telemetry.ts";
 import { transitionFinding } from "./transition-finding.ts";
 
 const FIXER_ROLE = "fixer";
@@ -162,13 +163,14 @@ async function run(
     correlationId: command.correlationId,
     selectedAt: deps.clock.now(),
   };
-  const raw = await deps.journeys.run({
+  const request = {
     entry,
     viewport: original.viewport,
     browser: original.browser,
     startUrl: original.startUrl,
     timeoutMs: command.journeyTimeoutMs,
-  });
+  };
+  const raw = await runJourney(deps, request, command.correlationId);
   const recorded = await recordObservation(deps, { selection, raw, correlationId: command.correlationId });
   if (recorded.kind !== "recorded") return { kind: "invalid-command", detail: recorded.detail };
   const reproduction = recorded.observation;

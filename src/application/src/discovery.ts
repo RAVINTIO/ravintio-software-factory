@@ -4,6 +4,7 @@ import { selectNextCoverage } from "./coverage.ts";
 import { recordCandidate } from "./record-candidate.ts";
 import { recordObservation } from "./observations.ts";
 import type { CoverageSelection, Dependencies, Observation, RawJourney } from "./ports.ts";
+import { recordSecurityEvent, runJourney } from "./telemetry.ts";
 
 export const DEFAULT_JOURNEY_TIMEOUT_MS = 30_000;
 const MIN_TIMEOUT_MS = 1_000;
@@ -49,7 +50,11 @@ export async function runDiscovery(deps: Dependencies, command: RunDiscoveryComm
 
   const raw =
     selection.browser === "chromium"
-      ? await deps.journeys.run({ entry, viewport: selection.viewport, browser: selection.browser, startUrl, timeoutMs })
+      ? await runJourney(
+          deps,
+          { entry, viewport: selection.viewport, browser: selection.browser, startUrl, timeoutMs },
+          command.correlationId,
+        )
       : unsupportedBrowserJourney(deps, selection, startUrl);
 
   await recordBlockedRequests(deps, raw, selection, command.correlationId);
@@ -136,7 +141,7 @@ async function recordBlockedRequests(
   correlationId: string,
 ): Promise<void> {
   for (const blocked of raw.blockedRequests) {
-    await deps.security.record({
+    await recordSecurityEvent(deps, {
       kind: "blocked-request",
       occurredAt: deps.clock.now(),
       entryId: selection.entryId,

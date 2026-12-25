@@ -122,3 +122,18 @@ export type {
 } from "./fix-policy.ts";
 export { MAX_PULL_REQUEST_BODY, MAX_PULL_REQUEST_TITLE, renderPullRequest } from "./pull-request.ts";
 export type { PullRequestInput, PullRequestText } from "./pull-request.ts";
+export {
+  WORKER_COMMANDS,
+  WORKER_CONTROL_REFUSALS,
+  WORKER_STATES,
+  decideWorkerControl,
+  isWorkerCommand,
+  isWorkerState,
+  mayStartStep,
+} from "./worker-control.ts";
+export type {
+  WorkerCommand,
+  WorkerControlDecision,
+  WorkerControlRefusal,
+  WorkerState,
+} from "./worker-control.ts";

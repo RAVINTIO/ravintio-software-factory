@@ -1,5 +1,6 @@
 import type { Decision, FindingState, ModelMetadata, Role } from "@ravintio/domain";
 import type { Dependencies, FindingStore, Outcome } from "./ports.ts";
+import { recordSecurityEvent, telemetryAttributes } from "./telemetry.ts";
 
 export type DecisionContext = {
   readonly idempotencyKey: string;
@@ -27,9 +28,33 @@ export async function applyDecision(
   decision: Decision,
   context: DecisionContext,
 ): Promise<Outcome> {
+  const attributes = {
+    "finding.id": context.findingId,
+    "finding.to": context.requestedState,
+    "actor.role": context.role,
+    "correlation.id": context.correlationId,
+    // A rejected decision carries no event, so it has no known source state.
+    ...(decision.kind === "rejected" ? {} : { "finding.from": decision.event.fromState }),
+  };
+  return deps.telemetry.span("finding.transition", telemetryAttributes(attributes), async (span) => {
+    const outcome = await commitDecision(deps, decision, context);
+    span.set(telemetryAttributes({ outcome: outcome.kind }));
+    if (outcome.kind === "committed") {
+      const counted = telemetryAttributes({ ...attributes, outcome: outcome.kind });
+      deps.telemetry.count("ravintio.finding.transitions", 1, counted);
+    }
+    return outcome;
+  });
+}
+
+async function commitDecision(
+  deps: Dependencies,
+  decision: Decision,
+  context: DecisionContext,
+): Promise<Outcome> {
   if (decision.kind === "rejected") {
     if (decision.reason === "role-not-authorised") {
-      await deps.security.record({
+      await recordSecurityEvent(deps, {
         kind: "denied-transition",
         occurredAt: context.occurredAt,
         actorId: context.actorId,

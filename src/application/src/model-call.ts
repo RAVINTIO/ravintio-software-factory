@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { checkPromptDefinition, checkOutputPolicy, estimateCost, guardModelRequest } from "@ravintio/domain";
 import type { ModelPricing, OutputValue, PromptDefinition, Role } from "@ravintio/domain";
 import type { Dependencies, ModelCall } from "./ports.ts";
+import { recordSecurityEvent, telemetryAttributes } from "./telemetry.ts";
 
 export type ModelGatewayConfig = { readonly modelId: string; readonly pricing: ModelPricing };
 
@@ -32,6 +33,34 @@ export async function callModel(deps: Dependencies, command: CallModelCommand): 
     return { kind: "invalid-command", detail: `invalid prompt definition: ${JSON.stringify(problems)}` };
   }
 
+  const attributes = {
+    "prompt.id": prompt.id,
+    "prompt.version": prompt.version,
+    "model.provider": deps.models.name,
+    "model.id": config.modelId,
+    "actor.role": command.role,
+    "correlation.id": command.correlationId,
+  };
+  return deps.telemetry.span("model.call", telemetryAttributes(attributes), async (span) => {
+    const result = await performCall(deps, command);
+    const { call } = result;
+    const ended = { outcome: call.outcome, "failure.category": call.failureCategory };
+    span.set(telemetryAttributes(ended));
+    const counted = { ...attributes, ...ended };
+    deps.telemetry.count("ravintio.model.calls", 1, telemetryAttributes(counted));
+    deps.telemetry.count("ravintio.model.tokens", call.inputTokens, telemetryAttributes({ ...counted, "token.kind": "input" }));
+    deps.telemetry.count("ravintio.model.tokens", call.outputTokens, telemetryAttributes({ ...counted, "token.kind": "output" }));
+    deps.telemetry.record("ravintio.model.cost", call.estimatedCostUsd, telemetryAttributes(counted));
+    return result;
+  });
+}
+
+// Runs a validated command; every path stores one ModelCall.
+async function performCall(
+  deps: Dependencies,
+  command: CallModelCommand,
+): Promise<Exclude<CallModelOutcome, { readonly kind: "invalid-command" }>> {
+  const { prompt, config } = command;
   const base = {
     promptId: prompt.id,
     promptVersion: prompt.version,
@@ -53,7 +82,7 @@ export async function callModel(deps: Dependencies, command: CallModelCommand): 
   const guard = guardModelRequest(prompt, command.role, command.untrusted);
   if (guard.kind === "denied") {
     const occurredAt = deps.clock.now();
-    await deps.security.record({
+    await recordSecurityEvent(deps, {
       kind: "denied-model-call",
       occurredAt,
       actorId: command.actorId,

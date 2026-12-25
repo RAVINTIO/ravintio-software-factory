@@ -14,6 +14,9 @@ Import from `@ravintio/application`.
 | `recordObservation(deps, command)` | blank correlation id, timestamps, redaction, `boundEvidence`, screenshot `put`, `record` |
 | `runDiscovery(deps, command)` | timeout range, `selectNextCoverage`, the runner for Chromium only, one security event per blocked request, `recordObservation` |
 | `checkCatalogueText(text)` | JSON parse, then `parseCatalogue`. Returns the exit code and output lines of `pnpm catalogue:check` |
+| `controlWorker(deps, command)` | blank field or unknown command, human role, `decideWorkerControl` on the stored state, guarded `applyControl` |
+| `runWorkerStep(deps, command)` | blank field, credential in a fix remote URL, `mayStartStep`, started checkpoint, the step, finished checkpoint |
+| `replayCheckpoint(deps, command)` | blank field, human role, known checkpoint, then `runWorkerStep` with the stored step |
 
 ## Outcomes
 
@@ -46,9 +49,11 @@ A seen key returns the stored outcome and writes nothing. The store keeps only c
 | `FixWorkspaceFactory` | `prepare(spec)` returns a `FixWorkspace` on a fresh copy of the base branch |
 | `FixWorkspace` | `read` and `write` inside the copy, `runCheck` with exit code and timeout, `commitAndPush(branch, message)`, and `dispose` |
 | `PullRequestHost` | `findOpen(branch)` returns an open pull request or `undefined`. `open(request)` opens one |
+| `WorkerStore` | `getControl`, `applyControl(event, expectedVersion)`, `controlEvents` oldest first, `startCheckpoint`, `finishCheckpoint`, `getCheckpoint`, and `checkpoints(workerId, limit)` newest first. A stale version gives `conflict` and writes nothing |
+| `Telemetry` | `span(name, attributes, run)`, `count(name, value, attributes)`, and `record(name, value, attributes)` |
 | `Clock` | `now()` returns an ISO-8601 time |
 | `IdGenerator` | `next()` returns a new finding id or lease token |
-| `SecurityEventSink` | `record(event)` stores one `denied-transition`, `blocked-request`, or `denied-model-call` event |
+| `SecurityEventSink` | `record(event)` stores one `denied-transition`, `blocked-request`, `denied-model-call`, or `denied-worker-control` event |
 
 ## Demo
 
@@ -95,3 +100,39 @@ The output is a proposal only. `callModel` moves no finding.
 9. The workspace commits and pushes the `fixBranchName` branch. The host opens one pull request with the `renderPullRequest` text. The finding moves to PrOpen with `pr:{url}`.
 
 Blocked moves use the key `fix:{findingId}:blocked`, and PrOpen moves use `fix:{findingId}:pr`. A thrown workspace or host error gives `error` with its stage, and the finding stays in InProgress. The run always disposes of the workspace and releases the lease. `fixFinding` never merges.
+
+## Worker controls
+
+`controlWorker(deps, { workerId, command, actorId, role, reason, correlationId })` changes the control state of one worker.
+
+1. A blank field or an unknown command gives `invalid-command`.
+2. A role other than `human` gives `denied` and records a `denied-worker-control` security event.
+3. A worker with no stored state counts as `running`. A refused command gives `refused` with the domain reason.
+4. The store writes the new state and one audit event together. A lost race gives `conflict`. Otherwise the result is `applied` with the event.
+
+A control takes effect at the next step. A step that is running finishes.
+
+## Worker steps and replay
+
+`runWorkerStep(deps, { workerId, step, correlationId, replayOf? })` is the gate for `discovery`, `triage`, and `fix` steps.
+
+1. A blank id gives `invalid-command`. So does a fix step whose remote URL holds a user name or password.
+2. A worker that is not `running` gives `held` with its state. No checkpoint and no step run.
+3. The store records a `started` checkpoint with the step command.
+4. The step runs `runDiscovery`, `triageFinding`, or `fixFinding`.
+5. The checkpoint finishes with the outcome kind, and the result is `ran`. A thrown error finishes it as `failed` with the error class name, then rethrows.
+
+`replayCheckpoint(deps, { checkpointId, actorId, role, correlationId })` needs the `human` role. Another role gives `denied` with a `denied-worker-control` event, and an unknown id gives `not-found`. It reruns the stored step and sets `replayOf` on the new checkpoint. The use cases keep their idempotency keys.
+
+## Telemetry
+
+`SPAN_NAMES`, `COUNTER_NAMES`, `HISTOGRAM_NAMES`, and `TELEMETRY_ATTRIBUTE_KEYS` list every name a signal may use. `telemetryAttributes(input)` keeps allowlisted keys only. It keeps finite numbers, booleans, and strings of at most 128 id characters. Every attribute passes through it.
+
+| Source | Signals |
+|--------|---------|
+| `runWorkerStep` | span `worker.step`, counter `ravintio.worker.steps`, histogram `ravintio.worker.step.duration` in milliseconds |
+| `controlWorker` | span `worker.control`, counter `ravintio.worker.controls` |
+| Each finding transition | span `finding.transition`, and counter `ravintio.finding.transitions` when it commits |
+| `callModel` | span `model.call`, counters `ravintio.model.calls` and `ravintio.model.tokens`, histogram `ravintio.model.cost` in USD |
+| Each journey run | span `browser.session`, counters `ravintio.browser.sessions` and `ravintio.browser.blocked_requests` |
+| Each security event | counter `ravintio.security.events` |

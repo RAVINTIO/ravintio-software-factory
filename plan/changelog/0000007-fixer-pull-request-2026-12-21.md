@@ -2,7 +2,7 @@
 
 **Feature:** Fixer and pull request
 **Version:** 0.7.0
-**PR:** pending. The north-star skill sets the link in its post-merge commit.
+**PR:** [#7](https://github.com/ravintio/ravintio-software-factory/pull/7). The north-star skill sets the link in its post-merge commit.
 
 ## What changed
 

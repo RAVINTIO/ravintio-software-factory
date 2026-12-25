@@ -10,5 +10,7 @@
 | `test/test-req-017-triage-run.test.ts` | Merge and promotion, rejection, refusals, the dedup key, the triage role, and decision fields |
 | `test/test-req-020-model-call.test.ts` | Each outcome, the security event, the redacted request, the digest, the cost, and the latency |
 | `test/test-req-024-fix-run.test.ts` | Each outcome, a Blocked reason from each stage, idempotency keys, reuse of an open pull request, error stages, and cleanup on every path |
+| `test/test-req-027-worker-controls.test.ts` | Human controls and audit events, role denial, the step gate, checkpoints, failed steps, and replay |
+| `test/test-req-028-telemetry.test.ts` | The attribute filter, the spans and metrics of each use case, and no free text in any signal |
 
-Mutation score: 93.96 (break threshold 80). The survivors sit in demo fixture literals, `catalogue-check.ts`, equivalent guards in `discovery.ts`, unreachable guards in `triage.ts`, detail text in `model-call.ts`, and unreachable fallbacks in `fix-finding.ts`.
+Mutation score: 95.09 (break threshold 80). The survivors sit in demo fixture literals, `catalogue-check.ts`, equivalent guards in `discovery.ts`, unreachable guards in `triage.ts`, detail text in `model-call.ts`, and unreachable fallbacks in `fix-finding.ts`.
