@@ -102,3 +102,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-026: domain project, 990 passed (2026-12-25T10:43:24Z)
 - Done: REQ-026 test-writer (code, haiku, low, 2026-12-25T10:43:24Z)
 - Done: REQ-026 implementer (code, haiku, low, 2026-12-25T10:43:24Z)
+- RED: REQ-028 (2026-12-25T10:43:28Z)
