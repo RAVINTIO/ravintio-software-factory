@@ -73,3 +73,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Deviation: design guards applyControl by the stored version, not the state, so a pause, resume, and pause race cannot pass. ADR-0024 records it (2026-12-25T10:39:28Z)
+- Version: @opentelemetry/api 1.10.0 latest at registry.npmjs.org (2026-12-25T10:41:15Z)
+- Version: @opentelemetry/sdk-trace-base 2.12.0 latest at registry.npmjs.org (2026-12-25T10:41:15Z)
+- Version: @opentelemetry/sdk-metrics 3.2.0 latest at registry.npmjs.org (2026-12-25T10:41:15Z)
+- Consistency check: clean (2026-12-25T10:41:15Z)
+- Deviation: npm marks @opentelemetry/sdk-trace-base 2.12.0 deprecated, and its peer range excludes api 1.10.0. The run uses @opentelemetry/sdk-trace 3.2.0, the latest release (2026-12-25T10:41:38Z)

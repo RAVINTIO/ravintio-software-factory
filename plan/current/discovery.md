@@ -30,7 +30,7 @@ summary: "Raw discovery-pass findings: what the orchestrator knew before coachin
 - Brief 13 asks for dashboards and alerts. Brief 3 says the system must not replace observability platforms.
 - Brief 13 asks every worker to support pause, drain, revoke, and replay from an auditable checkpoint.
 - Brief 7 names OpenTelemetry for traces, metrics, and structured correlation. Brief 8 names `packages/observability` for the conventions.
-- Current stable releases: `@opentelemetry/api` 1.10.0, `@opentelemetry/sdk-trace-base` 2.12.0, and `@opentelemetry/sdk-metrics` 3.2.0. The lock file already holds `@opentelemetry/api` 1.10.0 through Vitest.
+- Current stable releases: `@opentelemetry/api` 1.10.0, `@opentelemetry/sdk-trace` 3.2.0, and `@opentelemetry/sdk-metrics` 3.2.0. The lock file already holds `@opentelemetry/api` 1.10.0 through Vitest.
 - No telemetry collector exists in this environment. Tests use the in-memory exporters of the OpenTelemetry SDK.
 - No repo instructions exist under `ravintio-overrides/instructions/`.
 

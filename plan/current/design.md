@@ -31,7 +31,7 @@
 - Cost boundary: telemetry adds no model call. Replay reruns one step, and the idempotent use cases skip work that already committed
 
 ## Engineering Layer
-- Stack: TypeScript 7 strict on Node.js 26 LTS, pnpm 12, Vitest 5, StrykerJS 10, `pg` 8, and `@opentelemetry/api` 1.10.0. The SDK packages `@opentelemetry/sdk-trace-base` 2.12.0 and `@opentelemetry/sdk-metrics` 3.2.0 are dev only. Build target: local.
+- Stack: TypeScript 7 strict on Node.js 26 LTS, pnpm 12, Vitest 5, StrykerJS 10, `pg` 8, and `@opentelemetry/api` 1.10.0. The SDK packages `@opentelemetry/sdk-trace` 3.2.0 and `@opentelemetry/sdk-metrics` 3.2.0 are dev only. Build target: local.
 - Components:
   - `domain`: adds `WORKER_STATES`, `WORKER_COMMANDS`, `decideWorkerControl`, and `mayStartStep`.
   - `application`: adds the `WorkerStore` and `Telemetry` ports, `controlWorker`, `runWorkerStep`, `replayCheckpoint`, `TELEMETRY_NAMES`, and instrumentation in existing use cases.
@@ -125,7 +125,7 @@
 ## Dependencies
 - Upstream: rows 1 to 7
 - Downstream: row 9 writes the runbooks and the alert rules
-- Approved dependencies: `@opentelemetry/api` 1.10.0 at runtime in observability. `@opentelemetry/sdk-trace-base` 2.12.0 and `@opentelemetry/sdk-metrics` 3.2.0 as dev dependencies of observability.
+- Approved dependencies: `@opentelemetry/api` 1.10.0 at runtime in observability. `@opentelemetry/sdk-trace` 3.2.0 and `@opentelemetry/sdk-metrics` 3.2.0 as dev dependencies of observability.
 
 ## Active Skills
 None

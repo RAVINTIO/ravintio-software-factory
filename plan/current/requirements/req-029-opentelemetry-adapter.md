@@ -16,7 +16,7 @@ As a platform owner, I receive the signals through OpenTelemetry, so that my exi
 
 ## Functional Requirements
 
-`src/observability` is a new component, `@ravintio/observability`, version 0.8.0. It depends on `@ravintio/application` and `@opentelemetry/api` 1.10.0 at runtime. `@opentelemetry/sdk-trace-base` 2.12.0 and `@opentelemetry/sdk-metrics` 3.2.0 are dev dependencies for its tests.
+`src/observability` is a new component, `@ravintio/observability`, version 0.8.0. It depends on `@ravintio/application` and `@opentelemetry/api` 1.10.0 at runtime. `@opentelemetry/sdk-trace` 3.2.0 and `@opentelemetry/sdk-metrics` 3.2.0 are dev dependencies for its tests.
 
 `src/observability/src/opentelemetry-telemetry.ts` exports, through the component index:
 

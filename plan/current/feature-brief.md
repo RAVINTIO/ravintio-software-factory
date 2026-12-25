@@ -47,7 +47,7 @@ The system can discover, triage, and fix defects, but an operator cannot stop a 
 | Language | TypeScript 7 |
 | Runtime | Node.js 26 LTS |
 | Telemetry API | `@opentelemetry/api` 1.10.0 |
-| Telemetry tests | `@opentelemetry/sdk-trace-base` 2.12.0 and `@opentelemetry/sdk-metrics` 3.2.0, dev only |
+| Telemetry tests | `@opentelemetry/sdk-trace` 3.2.0 and `@opentelemetry/sdk-metrics` 3.2.0, dev only |
 | Database | PostgreSQL through `pg`, with an additive migration |
 | Testing | Vitest 5, StrykerJS 10 |
 | Build target | local |
