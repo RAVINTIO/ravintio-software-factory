@@ -18,4 +18,4 @@
 | `test/test-req-023-pull-request-body.test.ts` | Heading order, each section, redaction, broken mentions, the title and body cuts, and frozen output |
 | `test/test-req-026-worker-control-policy.test.ts` | Every state and command pair, the step-start rule, and the two guards |
 
-Mutation score: 96.55 (break threshold 90). The surviving mutants in `catalogue.ts`, `selection.ts`, `triage-policy.ts`, `model-output.ts`, `model-request.ts`, and `fix-policy.ts` change nothing a caller can observe.
+Mutation score: 96.62 (break threshold 90). The surviving mutants in `catalogue.ts`, `selection.ts`, `triage-policy.ts`, `model-output.ts`, `model-request.ts`, and `fix-policy.ts` change nothing a caller can observe.

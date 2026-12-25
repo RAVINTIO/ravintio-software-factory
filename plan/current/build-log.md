@@ -86,14 +86,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-25T10:41:44Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-25T10:58:30Z` |
+| Wall clock | `16` |
+| Wall clock (s) | `1006` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `0` |
+| Agents spawned | `13` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `3` |
 | Notes | `none` |
 - Batch 1: U1 (REQ-026) and U2 (REQ-028) test-writers in one parallel message. Model: haiku for U1, sonnet for U2, because U2 spans six use case files (2026-12-25T10:42:05Z)
 - In progress: REQ-026 and REQ-028 test-writers (2026-12-25T10:42:05Z)
@@ -134,3 +134,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U5 (docs, 2026-12-25T10:54:28Z)
 - Done: U5 (docs, sonnet, low, 2026-12-25T10:54:28Z)
 - In progress: full suite run (2026-12-25T10:54:33Z)
+- Tests run: full suite: 1424 passed, 0 failed, domain mutation 96.62, application mutation 95.09 (2026-12-25T10:58:30Z)
+- Complete: P2 (2026-12-25T10:58:30Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-25T10:58:30Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
