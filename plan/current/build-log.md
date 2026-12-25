@@ -115,3 +115,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-029: observability project, 6 passed (2026-12-25T10:45:52Z)
 - Done: REQ-029 test-writer (code, sonnet, low, 2026-12-25T10:45:52Z)
 - Done: REQ-029 implementer (code, sonnet, low, 2026-12-25T10:45:52Z)
+- RED: REQ-027 (2026-12-25T10:46:08Z)
+- Deviation: REQ-027 now names the worker id in a denied replay event. It is the checkpoint's worker id, or unknown when no checkpoint has the id (2026-12-25T10:46:08Z)

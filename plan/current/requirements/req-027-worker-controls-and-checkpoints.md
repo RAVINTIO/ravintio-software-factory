@@ -117,7 +117,7 @@ export function replayCheckpoint(deps: Dependencies, command: ReplayCheckpointCo
 6. The store finishes the checkpoint with `finished` and the outcome's `kind`.
 7. A thrown error finishes the checkpoint with `failed` and the error's class name, then rethrows.
 
-`replayCheckpoint` gives `invalid-command` for a blank field, and `denied` for a role other than `human` with a `replay` security event. It gives `not-found` for an unknown id. Otherwise it calls `runWorkerStep` with the stored worker id and step, the new correlation id, and `replayOf` set to the checkpoint id.
+`replayCheckpoint` gives `invalid-command` for a blank field, and `denied` for a role other than `human` with a `replay` security event. The denied event names the checkpoint's worker id, or `unknown` when no checkpoint has that id. It gives `not-found` for an unknown id. Otherwise it calls `runWorkerStep` with the stored worker id and step, the new correlation id, and `replayOf` set to the checkpoint id.
 
 ### Stores
 
