@@ -52,3 +52,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (cross-session continuity): a paused worker stays paused across restarts, and a human replays a stored checkpoint [source: agent] (2026-12-25T10:33:35Z)
 - Scope Lock (error path): a paused, draining, or revoked worker starts no step. A failed step records a failed checkpoint [source: agent] (2026-12-25T10:33:35Z)
 - Scope Lock complete. All four scenario paths captured (2026-12-25T10:33:35Z)
+- Baseline: clean clone of 63a77f1 ran the suite with PostgreSQL and Chromium. 1264 passed, 0 failed. Mutation still running (2026-12-25T10:35:02Z)
+- Design confirmed: agent (2026-12-25T10:35:02Z)
+- Run speed: standard (2026-12-25T10:35:02Z)
