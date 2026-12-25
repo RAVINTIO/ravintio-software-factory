@@ -115,3 +115,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U5 (2026-12-25T11:27:04Z)
 - Done: U5 (docs, sonnet, low, 2026-12-25T11:27:04Z)
 - In progress: full suite run (2026-12-25T11:27:04Z)
+- Done: REQ-030 refactor (code, primary, low, 2026-12-25T11:27:13Z)
+- Done: REQ-032 refactor (code, primary, low, 2026-12-25T11:27:13Z)
+- Done: REQ-033 refactor (code, primary, low, 2026-12-25T11:27:13Z)
