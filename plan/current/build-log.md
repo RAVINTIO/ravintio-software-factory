@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-25T10:31:33Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-25T10:36:42Z` |
+| Wall clock | `5` |
+| Wall clock (s) | `309` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -55,3 +55,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Baseline: clean clone of 63a77f1 ran the suite with PostgreSQL and Chromium. 1264 passed, 0 failed. Mutation still running (2026-12-25T10:35:02Z)
 - Design confirmed: agent (2026-12-25T10:35:02Z)
 - Run speed: standard (2026-12-25T10:35:02Z)
+- Baseline: mutation done, domain 96.55, application 93.96. Baseline failures: none (2026-12-25T10:36:34Z)
+- Complete: P0 (2026-12-25T10:36:42Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-25T10:36:42Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
