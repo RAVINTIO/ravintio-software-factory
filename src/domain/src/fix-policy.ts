@@ -128,9 +128,9 @@ export function countChangedLines(before: string, after: string): number {
   if (before === after) return 0;
   const a = toLines(before);
   const b = toLines(after);
-  let previous: number[] = new Array<number>(b.length + 1).fill(0);
+  let previous: number[] = Array.from({ length: b.length + 1 }, () => 0);
   for (let i = 1; i <= a.length; i++) {
-    const current: number[] = new Array<number>(b.length + 1).fill(0);
+    const current: number[] = Array.from({ length: b.length + 1 }, () => 0);
     for (let j = 1; j <= b.length; j++) {
       current[j] =
         a[i - 1] === b[j - 1]

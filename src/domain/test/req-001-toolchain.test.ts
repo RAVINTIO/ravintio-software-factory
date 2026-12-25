@@ -12,9 +12,9 @@ describe("req-001-workspace-and-ci: toolchain guard", () => {
     expect(String(pkg["packageManager"])).toMatch(/^pnpm@12\./);
   });
 
-  it("runs the secret scan, typecheck, test, and mutate in order from one check script", () => {
+  it("runs the secret scan, lint, typecheck, test, and mutate in order from one check script", () => {
     const scripts = readJson("package.json")["scripts"] as Record<string, string>;
-    expect(scripts["check"]).toBe("pnpm secrets && pnpm typecheck && pnpm test && pnpm mutate");
+    expect(scripts["check"]).toBe("pnpm secrets && pnpm lint && pnpm typecheck && pnpm test && pnpm mutate");
   });
 
   it("enables strict compiler options", () => {

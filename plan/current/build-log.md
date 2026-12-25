@@ -91,3 +91,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U2 (code, primary, low, 2026-12-25T13:03:56Z)
 - Tests run: REQ-041: src/application/test/test-req-024-fix-run.test.ts, 57 passed (2026-12-25T13:03:56Z)
 - Deviation: design Component Paths names ./.oxlintrc.json, because the gate-write bare-file pattern skips names that start with a dot (2026-12-25T13:05:39Z)
+- GREEN: U1 (2026-12-25T13:06:27Z)
+- Done: U1 (code, primary, low, 2026-12-25T13:06:27Z)
+- Tests run: REQ-040: test-req-040-lint, req-001-toolchain, test-req-028-telemetry, test-req-024-fix-run, and the fix-policy tests, 142 passed (2026-12-25T13:06:27Z)

@@ -791,12 +791,12 @@ describe("req-024 fix-run: exact details, stages, and vanishing state", () => {
     const seed = await seedFinding(deps);
     readyWorkspace(deps);
     deps.models.queue(completed(proposal()));
-    const original = FakeFixWorkspace.prototype.read;
+    const original = (workspace: FakeFixWorkspace, path: string): Promise<string | undefined> => FakeFixWorkspace.prototype.read.call(workspace, path);
     let calls = 0;
     vi.spyOn(FakeFixWorkspace.prototype, "read").mockImplementation(async function (this: FakeFixWorkspace, path: string) {
       calls += 1;
       if (calls === failAt) throw new Error("read failed");
-      return original.call(this, path);
+      return original(this, path);
     });
 
     const outcome = await fixFinding(deps, command(seed));

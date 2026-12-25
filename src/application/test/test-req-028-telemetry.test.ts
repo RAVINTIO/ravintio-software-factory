@@ -225,7 +225,7 @@ describe("req-028-telemetry: AC-2 use cases emit their signals", () => {
     expect(calls[0]?.attributes).toMatchObject(attributes);
 
     const tokens = deps.telemetry.counts.filter((c) => c.name === "ravintio.model.tokens");
-    expect(tokens.map((c) => [c.attributes["token.kind"], c.value]).sort()).toEqual([
+    expect(tokens.map((c) => [String(c.attributes["token.kind"]), c.value] as const).sort((x, y) => x[0].localeCompare(y[0]))).toEqual([
       ["input", 1234],
       ["output", 567],
     ]);
