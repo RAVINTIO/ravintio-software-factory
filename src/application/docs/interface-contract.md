@@ -67,7 +67,7 @@ A seen key returns the stored outcome and writes nothing. The store keeps only c
 
 `triageFinding(deps, { findingId, catalogue, actorId, correlationId })` triages one Candidate with the `triage` role.
 
-1. A blank finding, actor, or correlation id gives `invalid-command`. A missing finding gives `not-found`, and a missing signal gives `no-signal`. A finding in any state but Candidate gives `not-candidate`.
+1. A blank finding, actor, or correlation id gives `invalid-command`. A missing finding gives `not-found`, and a missing signal gives `no-signal`. A finding in any state but Candidate gives `not-candidate`. The one exception is a Triaging finding with its own `triage:claim:{findingId}` outcome and no decision. Triage resumes that crash case (ADR-0038).
 2. The finding moves to Triaging. The dedup key is the SHA-256 hex of the `dedup/v1` basis.
 3. A policy rejection moves it to Rejected. The key gets no registration.
 4. A finding that is not the primary of its key moves to Duplicate with the reason `duplicate-of:{primaryId}`. A primary still in Triaging gets a new decision with the new sighting count.
@@ -109,6 +109,8 @@ The output is a proposal only. `callModel` moves no finding.
 Blocked moves use the key `fix:{findingId}:blocked`, and PrOpen moves use `fix:{findingId}:pr`. A thrown workspace or host error gives `error` with its stage, and the finding stays in InProgress. The run always disposes of the workspace and releases the lease. `fixFinding` never merges.
 
 A model call that the spend limit denies gives `spend-limited`. The finding stays in InProgress with no Blocked event, so a later run resumes it.
+
+A model call that fails with a category in `TRANSIENT_MODEL_FAILURES` gives `model-unavailable` with that category. The list holds `timeout`, `rate-limited`, `provider-error`, and `network`. The finding stays in InProgress, as for a spend denial. Any other failed category gives Blocked with `model-failed` (ADR-0036).
 
 ## Worker controls
 

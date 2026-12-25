@@ -20,4 +20,4 @@
 | `test/test-req-037-security-event-limit.test.ts` | Events under and at the limit, the suppressed counter, and the subject of each kind |
 | `test/test-req-038-security-event-retention.test.ts` | Pruning, the age limits, denials and their events, and the counter |
 
-Mutation score: 94.97 (break threshold 80). The survivors sit in demo fixture literals, `catalogue-check.ts`, equivalent guards in `discovery.ts`, unreachable guards in `triage.ts`, detail text in `model-call.ts`, and unreachable fallbacks in `fix-finding.ts`.
+Mutation score: 94.90 (break threshold 80). The survivors sit in demo fixture literals, `catalogue-check.ts`, equivalent guards in `discovery.ts`, unreachable guards in `triage.ts`, detail text in `model-call.ts`, and unreachable fallbacks in `fix-finding.ts`.

@@ -33,3 +33,6 @@ export { securityEventStoreContract } from "./security-event-store-contract.ts";
 export { securityEventLimitContract } from "./security-event-limit-contract.ts";
 export { securityEventRetentionContract } from "./security-event-retention-contract.ts";
 export { EXAMPLE_CATALOGUE_PATH, exampleCatalogueText } from "./fixtures.ts";
+export { faultyDependencies } from "./faulty-dependencies.ts";
+export type { Fault, FaultEffect, FaultyDependencies } from "./faulty-dependencies.ts";
+export { HOSTILE_INPUTS } from "./hostile-inputs.ts";

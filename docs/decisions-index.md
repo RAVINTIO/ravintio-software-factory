@@ -40,6 +40,10 @@
 | [ADR-0032](adr/0032-limit-on-stored-security-events.md) | Store at most 100 security events for each subject in 60 minutes | accepted |
 | [ADR-0033](adr/0033-security-event-retention.md) | A human-only prune removes security events at least 90 days old | accepted |
 | [ADR-0034](adr/0034-pinned-gitleaks-and-weekly-mutation.md) | CI checks a pinned gitleaks archive and runs mutation each week | accepted |
+| [ADR-0035](adr/0035-oxlint-with-type-aware-rules.md) | oxlint with type-aware rules runs in the check | accepted |
+| [ADR-0036](adr/0036-transient-model-failures-keep-fix-in-progress.md) | A transient model failure keeps a fix in progress | accepted |
+| [ADR-0037](adr/0037-fault-and-hostile-input-fixtures.md) | Shared fault and hostile-input fixtures test each worker | accepted |
+| [ADR-0038](adr/0038-triage-resumes-its-own-interrupted-claim.md) | Triage resumes its own interrupted claim | accepted |
 
 ## Status key
 

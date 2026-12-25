@@ -2,7 +2,7 @@
 id: "test-support"
 name: "Test support"
 feature: "0000001-walking-skeleton"
-version: "0.11.0"
+version: "0.12.0"
 status: "active"
 type: "component-pack"
 domain: "defect-workflow"
@@ -72,8 +72,7 @@ quality:
     unit: 0
     integration: 0
     e2e: 0
-  techDebt:
-    - "ESLint waits for typescript-eslint support of TypeScript 7, roadmap row 12"
+  techDebt: []
   quirks: []
 
 pipeline:

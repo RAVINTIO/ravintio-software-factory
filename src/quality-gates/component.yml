@@ -2,11 +2,11 @@
 id: "quality-gates"
 name: "Quality gates"
 feature: "0000009-hardening-and-runbooks"
-version: "0.11.0"
+version: "0.12.0"
 status: "active"
 type: "component-pack"
 domain: "repository-quality"
-summary: "Tests the repository secret scan configuration and the pins of the CI workflows."
+summary: "Tests the repository secret scan configuration, the lint set-up, and the pins of the CI workflows."
 systemContext: "pnpm check and CI run gitleaks with .gitleaks.toml at the repository root. This component holds the test that runs the real binary against scratch repositories, and the test that reads ci.yml and mutation.yml."
 
 responsibilities:
@@ -14,6 +14,7 @@ responsibilities:
   - "Check that pnpm check and CI run the scan"
   - "Check that CI verifies the pinned gitleaks archive and that each action pins a commit"
   - "Check that the mutation workflow runs pnpm mutate weekly and on demand"
+  - "Check that pnpm check runs oxlint with type-aware rules, and that the code passes it"
 
 exceptions:
   - "No production code"

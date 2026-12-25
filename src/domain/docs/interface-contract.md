@@ -63,7 +63,8 @@ A granted lease is frozen.
 2. A URL loses its user name and password.
 3. A query or fragment value whose name holds a secret word becomes `[REDACTED]`.
 4. Text loses bearer values, JWTs, known provider keys, and emails. A provider key is a GitHub, Anthropic, OpenAI, AWS, or Slack token format. The URL rule applies to each URL in the text.
-5. Each removal adds 1 to `redactions`. No function changes its input.
+5. A route with no scheme or host loses each secret query value, as rule 3 sets. The route starts the text, or follows white space or a double quote.
+6. Each removal adds 1 to `redactions`. No function changes its input.
 
 ## Credential rule
 
@@ -72,7 +73,7 @@ A granted lease is frozen.
 - A JWT, a bearer value, or a provider key, by the redaction patterns.
 - An `http` or `https` URL with a user name or a password.
 - An `http` or `https` URL with a secret word in a query parameter name.
-- A route with a secret word in a query parameter name. The route starts the text or follows a double quote.
+- A route with a secret word in a query parameter name. The route starts the text, or follows white space or a double quote.
 
 It returns false for an email address and for text with none of these.
 

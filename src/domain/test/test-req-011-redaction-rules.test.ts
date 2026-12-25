@@ -1,6 +1,6 @@
 // REGRESSION-CANDIDATE: covers the pure redaction rules for headers, URLs, and text (name lists, query key substrings, userinfo removal, bearer, JWT, email, embedded URLs, counts, frozen output, no input mutation), tagged for human review
 import { describe, expect, it } from "vitest";
-import { redactHeaders, redactText, redactUrl } from "../src/index.ts";
+import { hasCredential, redactHeaders, redactText, redactUrl } from "../src/index.ts";
 
 const REDACTED = "[REDACTED]";
 
@@ -366,5 +366,32 @@ describe("req-011-redaction-rules", () => {
         redactions: 1,
       });
     });
+  });
+});
+
+describe("req-043 route credentials in free text", () => {
+  it("req-043 redactText redacts a secret query value of a route after a space, and counts it", () => {
+    expect(redactText("GET /checkout?session=test-session-1&step=2 failed")).toEqual({
+      value: `GET /checkout?session=${REDACTED}&step=2 failed`,
+      redactions: 1,
+    });
+  });
+
+  it("req-043 redactText redacts a route at the start and inside quotes", () => {
+    expect(redactText("/cart?token=test-token-2").value).toBe(`/cart?token=${REDACTED}`);
+    expect(redactText('{"path":"/cart?api_key=test-key-3"}').value).toBe(`{"path":"/cart?api_key=${REDACTED}"}`);
+  });
+
+  it("req-043 redactText keeps a route query with no secret name, and an absolute URL is redacted once", () => {
+    expect(redactText("GET /search?q=shoes failed")).toEqual({ value: "GET /search?q=shoes failed", redactions: 0 });
+    expect(redactText("see https://shop.example/a?token=test-token-4 now")).toEqual({
+      value: `see https://shop.example/a?token=${REDACTED} now`,
+      redactions: 1,
+    });
+  });
+
+  it("req-043 hasCredential flags a route credential after a space, and not a plain route", () => {
+    expect(hasCredential("GET /checkout?session=test-session-5 failed")).toBe(true);
+    expect(hasCredential("GET /search?q=shoes failed")).toBe(false);
   });
 });

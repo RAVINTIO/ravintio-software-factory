@@ -11,3 +11,4 @@
 | A caller claims a listed operator id | The directory authenticates nothing. Row 14 binds the id to the operator's session |
 | Calls in flight at the same moment pass the spend limit | Each prompt caps its output tokens, which bounds the cost of each call |
 | A spend denial during a fix strands the finding | `fixFinding` returns `spend-limited` and keeps the finding in InProgress for a later run |
+| A provider outage blocks findings for good | `fixFinding` returns `model-unavailable` for a transient failure and keeps the finding in InProgress |

@@ -1,7 +1,7 @@
 # product.yml: product-level version manifest.
 id: "ravintio-defect-discovery"
 name: "RAVINTIO Defect Discovery"
-version: "0.11.0"
+version: "0.12.0"
 feature: "0000001-walking-skeleton"
 versionPolicy: "max-component-version"
 baselineCommand: "pnpm check"

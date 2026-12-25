@@ -34,4 +34,4 @@ flowchart LR
 - Only adapters imports `pg`. Its tests import test-support for the contract suites.
 - Only adapters reads the operator directory file. It reads with `node:fs/promises` and never writes the file.
 - The domain builds the dedup basis as text. Application hashes it with `node:crypto`, so the domain stays free of Node imports.
-- quality-gates imports no component. Its tests use Node built-ins, Vitest, `git`, and the gitleaks binary. They also read the CI workflow files as text.
+- quality-gates imports no component. Its tests use Node built-ins, Vitest, `git`, and the gitleaks binary. They also read the CI workflow files as text, and run the oxlint binary.

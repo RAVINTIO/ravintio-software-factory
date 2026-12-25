@@ -1,6 +1,6 @@
 // REGRESSION-CANDIDATE: covers fixFinding leasing a Ready finding, reproducing it, proving a model fix, and ending at one pull request or a reasoned block, tagged for human review
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { acquireLease, fixFinding, recordCandidate, transitionFinding } from "../src/index.ts";
+import { TRANSIENT_MODEL_FAILURES, acquireLease, fixFinding, recordCandidate, transitionFinding } from "../src/index.ts";
 import type { FixFindingCommand, FixFindingOutcome } from "../src/index.ts";
 import type { RawJourney } from "../src/index.ts";
 import {
@@ -397,7 +397,7 @@ describe("req-024 fix-run: AC-2 each failure blocks with a reason", () => {
     const deps = makeDeps();
     const seed = await seedFinding(deps);
     readyWorkspace(deps);
-    deps.models.queue({ kind: "failed", category: "rate-limited", detail: "slow down" });
+    deps.models.queue({ kind: "failed", category: "auth", detail: "bad key" });
 
     const outcome = await fixFinding(deps, command(seed));
 
@@ -791,12 +791,12 @@ describe("req-024 fix-run: exact details, stages, and vanishing state", () => {
     const seed = await seedFinding(deps);
     readyWorkspace(deps);
     deps.models.queue(completed(proposal()));
-    const original = FakeFixWorkspace.prototype.read;
+    const original = (workspace: FakeFixWorkspace, path: string): Promise<string | undefined> => FakeFixWorkspace.prototype.read.call(workspace, path);
     let calls = 0;
     vi.spyOn(FakeFixWorkspace.prototype, "read").mockImplementation(async function (this: FakeFixWorkspace, path: string) {
       calls += 1;
       if (calls === failAt) throw new Error("read failed");
-      return original.call(this, path);
+      return original(this, path);
     });
 
     const outcome = await fixFinding(deps, command(seed));
@@ -898,4 +898,71 @@ describe("req-036 fix-run: a spend denial leaves the finding for a retry", () =>
     expect(deps.workspaces.created[0]?.writes).toEqual([]);
     await expectCleanup(deps, seed);
   });
+});
+
+describe("req-041 transient-model-failures", () => {
+  it("req-041 TRANSIENT_MODEL_FAILURES lists the four transient categories and is frozen", () => {
+    expect(TRANSIENT_MODEL_FAILURES).toEqual(["timeout", "rate-limited", "provider-error", "network"]);
+    expect(Object.isFrozen(TRANSIENT_MODEL_FAILURES)).toBe(true);
+  });
+
+  it("req-041 AC-1 a timeout gives model-unavailable, keeps InProgress with no event past it, frees the lease, and stores one failed call", async () => {
+    const deps = makeDeps();
+    const seed = await seedFinding(deps);
+    readyWorkspace(deps);
+    const eventsBefore = deps.store.allEvents().length;
+    deps.models.queue({ kind: "failed", category: "timeout", detail: "no answer in time" });
+
+    const outcome = await fixFinding(deps, command(seed));
+
+    expect(outcome).toEqual({ kind: "model-unavailable", category: "timeout" });
+    await expect(deps.store.get(seed.findingId)).resolves.toMatchObject({ state: "InProgress" });
+    const added = deps.store.allEvents().slice(eventsBefore);
+    expect(added.map((e) => e.toState)).toEqual(["InProgress"]);
+    const calls = await deps.modelCalls.forCorrelation(command(seed).correlationId);
+    expect(calls).toHaveLength(1);
+    expect(calls[0]).toMatchObject({ outcome: "failed", failureCategory: "timeout" });
+    expect(deps.pullRequests.opened).toHaveLength(0);
+    await expectCleanup(deps, seed);
+  });
+
+  it.each(["rate-limited", "provider-error", "network"] as const)(
+    "req-041 AC-2 a %s failure gives model-unavailable, and a later run opens a pull request",
+    async (category) => {
+      const deps = makeDeps();
+      const seed = await seedFinding(deps);
+      readyWorkspace(deps);
+      deps.models.queue({ kind: "failed", category, detail: "try later" });
+
+      const first = await fixFinding(deps, command(seed));
+
+      expect(first).toEqual({ kind: "model-unavailable", category });
+      await expect(deps.store.get(seed.findingId)).resolves.toMatchObject({ state: "InProgress" });
+      await expect(deps.leases.get(seed.findingId)).resolves.toBeUndefined();
+
+      deps.models.queue(completed(proposal()));
+      deps.workspaces.queueCheck(check(1));
+      deps.workspaces.queueCheck(check(0));
+      const second = await fixFinding(deps, command(seed, { correlationId: "corr-retry" }));
+
+      expect(second).toMatchObject({ kind: "pr-open", reused: false });
+      expect(deps.pullRequests.opened).toHaveLength(1);
+      expect(deps.store.allEvents().filter((e) => e.toState === "Blocked")).toEqual([]);
+    },
+  );
+
+  it.each(["auth", "invalid-request", "refusal", "truncated"] as const)(
+    "req-041 AC-3 a %s failure still blocks with model-failed",
+    async (category) => {
+      const deps = makeDeps();
+      const seed = await seedFinding(deps);
+      readyWorkspace(deps);
+      deps.models.queue({ kind: "failed", category, detail: "no" });
+
+      const outcome = await fixFinding(deps, command(seed));
+
+      await expectBlocked(deps, seed, outcome, "model-failed");
+      await expectCleanup(deps, seed);
+    },
+  );
 });
