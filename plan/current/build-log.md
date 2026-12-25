@@ -91,7 +91,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | `none` |
 - In progress: REQ-022, REQ-023, REQ-024, and REQ-025 test-writers in one parallel batch (2026-12-21T12:03:36Z)
 - RED: REQ-022 (2026-12-21T12:05:23Z)
-- RED: REQ-023 (2026-12-21T12:05:23Z)
+- RED: REQ-023 (2026-12-21T12:04Z)
 - RED: REQ-025 (2026-12-21T12:05:23Z)
 - Rework: REQ-022 (test-writer): an LCS expectation and a same-path fixture contradicted the requirement (2026-12-21T12:07:55Z)
 - GREEN: REQ-022 (2026-12-21T12:07:55Z)
@@ -164,6 +164,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | `none` |
 - Self-corrections: 5 (2026-12-21T12:37:39Z)
 - Complete: P4 (2026-12-21T12:37:39Z)
+- Correction: the RED: REQ-023 marker read 12:05:23, the batch log time. The human approved 12:04, the minute its test-writer returned (2026-12-25T09:29:51Z)
 
 ---
 

@@ -27,7 +27,7 @@ Self-corrections: 5.
 ## Stops and rework
 
 - Stop: GitHub push protection refused the push. It flagged a made-up Slack-style token in the provider-key redaction test. The human chose to mark it as a false positive.
-- Stop: `build-log-check.mjs` flagged three `RED:` markers with one time, 12:05:23 (REQ-022, REQ-023, and REQ-025). The agent logged them in one command after the test-writers returned. The human accepted the batch as logged. The log stays unedited, and this report records the breach.
+- Stop: `build-log-check.mjs` flagged three `RED:` markers with one time, 12:05:23 (REQ-022, REQ-023, and REQ-025). The agent logged them in one command after the test-writers returned. The human approved moving the REQ-023 marker to 12:04, the minute its test-writer returned. A `Correction:` line in the log records the change.
 - Rework: REQ-022 (test-writer), REQ-023 (implementer) twice, and REQ-025 (implementer) twice. The build log holds one line for each.
 
 ## Inherited failures
