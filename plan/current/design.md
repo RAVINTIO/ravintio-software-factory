@@ -48,7 +48,7 @@
 - File format: `{ "version": 1, "operators": ["operator-1"] }`.
 - `parseOperatorDirectory` returns `{ kind: "ok", operators }` or `{ kind: "invalid", problems }`. It lists every problem: bad JSON, a version other than 1, no operators, more than 1000, an id that fails `^[a-z0-9][a-z0-9._-]{0,63}$`, or a repeated id.
 - `loadOperatorDirectory(path)` reads the file once with `readFile` and returns an `OperatorDirectory`. An invalid file throws an error that lists each problem.
-- `OperatorDirectory.isOperator(actorId)` returns a boolean.
+- `OperatorDirectory.isOperator(actorId)` resolves to a boolean.
 - `controlWorker`, `replayCheckpoint`, and `pruneCheckpoints` keep their field checks and role check. A `human` actor that the directory does not list gets `denied` and a security event with `reason: "unregistered-operator"`.
 
 ### Spend limit

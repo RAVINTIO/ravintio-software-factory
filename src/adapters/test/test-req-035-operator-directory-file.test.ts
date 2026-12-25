@@ -38,11 +38,11 @@ describe("req-035-operator-directory-file: AC-3 the file loads and stays unchang
 
     const directory = await loadOperatorDirectory(path);
 
-    expect(directory.isOperator("operator-1")).toBe(true);
-    expect(directory.isOperator("op.two_3")).toBe(true);
-    expect(directory.isOperator("operator-2")).toBe(false);
-    expect(directory.isOperator("OPERATOR-1")).toBe(false);
-    expect(directory.isOperator("")).toBe(false);
+    expect(await directory.isOperator("operator-1")).toBe(true);
+    expect(await directory.isOperator("op.two_3")).toBe(true);
+    expect(await directory.isOperator("operator-2")).toBe(false);
+    expect(await directory.isOperator("OPERATOR-1")).toBe(false);
+    expect(await directory.isOperator("")).toBe(false);
     expect(await snapshot(path)).toEqual(before);
   });
 

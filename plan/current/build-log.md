@@ -98,3 +98,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: REQ-034 (code, sonnet, low, 2026-12-25T11:56:37Z)
 - Tests run: REQ-035: domain req-035, 40 passed. operator-directory.ts mutation score 98.88, one equivalent survivor (2026-12-25T11:56:37Z)
 - Deviation: U2 and U3 run in parallel. U3 needs no adapters index change, so the two units share no file (2026-12-25T11:56:59Z)
+- GREEN: REQ-035 (2026-12-25T11:58:29Z)
+- Tests run: REQ-035: domain req-035 40 passed, adapters req-035 3 passed. Design wording: isOperator resolves to a boolean (2026-12-25T11:58:29Z)
+- Done: REQ-035 (code, sonnet, low, 2026-12-25T11:58:29Z)
