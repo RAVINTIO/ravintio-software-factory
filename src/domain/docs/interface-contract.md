@@ -61,7 +61,7 @@ A granted lease is frozen.
 1. A listed credential header keeps its name. Its value becomes `[REDACTED]`.
 2. A URL loses its user name and password.
 3. A query or fragment value whose name holds a secret word becomes `[REDACTED]`.
-4. Text loses bearer values, JWTs, and emails. The URL rule applies to each URL in the text.
+4. Text loses bearer values, JWTs, known provider keys, and emails. A provider key is a GitHub, Anthropic, OpenAI, AWS, or Slack token format. The URL rule applies to each URL in the text.
 5. Each removal adds 1 to `redactions`. No function changes its input.
 
 ## Signal rules
@@ -96,3 +96,37 @@ A granted lease is frozen.
 2. It redacts the text with `redactText` first. Redacted text over `maxInputChars` gives `rejected` with `input-too-large`. The guard never truncates.
 3. `estimateCost(usage, pricing)` takes prices per million tokens and rounds to 6 decimal places.
 4. `checkPromptDefinition(prompt)` lists `blank-field`, `no-roles`, `limit-out-of-range`, `bad-refusal-field`, and `bad-confidence-field` problems with their paths.
+
+## Change policy
+
+`FIX_PROPOSAL_PROMPT` is `fix-proposal` v1 for the `fixer` role. It asks for these fields:
+
+- The path and whole new text of one existing source file.
+- The path and whole text of one test file.
+- A diagnosis, a risk, and an uncertainty.
+- A `refused` flag and a confidence capped at 0.9.
+
+`checkChangeSet(change, originals)` lists every problem with its path:
+
+1. `bad-path` for an empty or absolute path, or a path with a backslash or a NUL character. A path with an empty, `.`, or `..` segment also gives it.
+2. `blocked-path` for a path under `.git/` or `.github/`, or a `package.json` or lock file. A file name that starts with `.env` also gives it.
+3. `not-a-test-path` for a test path without a `.test.ts`, `.test.js`, `.spec.ts`, or `.spec.js` ending. `test-as-source` for a source path with one.
+4. `same-path` when both paths are equal.
+5. `source-missing` when the source file has no text. `no-source-change` when the new source equals the old.
+6. `too-many-changed-lines` when the source and test changes exceed `MAX_CHANGED_LINES`, 300.
+
+`countChangedLines(before, after)` counts added and removed lines by a longest common subsequence.
+
+## Regression proof
+
+`decideRegressionProof(before, after)` gives `proven` only when the test fails without the fix and passes with it. Otherwise it gives `not-proven` with `check-timed-out`, `test-passes-without-fix`, or `test-fails-with-fix`, in that order.
+
+`fixBranchName(findingId)` gives `fix/{findingId}` with each character outside letters, digits, `.`, `_`, and `-` replaced by `-`.
+
+## Pull request text
+
+`renderPullRequest(input)` gives a title of at most 120 characters and a body under eight headings: Finding, Evidence, Diagnosis, Change, Tests, Risk, Uncertainty, and Review.
+
+- It runs `redactText` on the model text and breaks each `@` with a zero-width space, so no mention reaches a person.
+- A body over 60,000 characters ends with the line `(cut at 60000 characters)`.
+- The Review section states that a human must review and merge the pull request.

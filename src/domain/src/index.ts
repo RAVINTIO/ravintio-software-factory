@@ -103,3 +103,22 @@ export type {
 } from "./model-output.ts";
 export { PROMPT_LIMIT_RANGES, checkPromptDefinition, estimateCost, guardModelRequest } from "./model-request.ts";
 export type { GuardResult, ModelPricing, PromptProblem, TokenUsage } from "./model-request.ts";
+export {
+  CHANGE_PROBLEM_CODES,
+  FIX_PROPOSAL_PROMPT,
+  MAX_CHANGED_LINES,
+  checkChangeSet,
+  countChangedLines,
+  decideRegressionProof,
+  fixBranchName,
+} from "./fix-policy.ts";
+export type {
+  ChangeOriginals,
+  ChangeProblem,
+  ChangeProblemCode,
+  ChangeSet,
+  CheckRun,
+  RegressionProof,
+} from "./fix-policy.ts";
+export { MAX_PULL_REQUEST_BODY, MAX_PULL_REQUEST_TITLE, renderPullRequest } from "./pull-request.ts";
+export type { PullRequestInput, PullRequestText } from "./pull-request.ts";

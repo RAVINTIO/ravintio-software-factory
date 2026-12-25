@@ -1,5 +1,6 @@
 import type {
   Browser,
+  CheckRun,
   Catalogue,
   Confidence,
   CoverageEntry,
@@ -159,6 +160,8 @@ export type Dependencies = {
   readonly triage: TriageStore;
   readonly models: ModelProvider;
   readonly modelCalls: ModelCallStore;
+  readonly workspaces: FixWorkspaceFactory;
+  readonly pullRequests: PullRequestHost;
 };
 
 export type RecordCandidateCommand = {
@@ -367,4 +370,35 @@ export type ModelCallStore = {
   get(id: string): Promise<ModelCall | undefined>;
   // startedAt ascending, ties by id.
   forCorrelation(correlationId: string): Promise<readonly ModelCall[]>;
+};
+
+export type WorkspaceSpec = {
+  readonly remoteUrl: string;
+  readonly baseBranch: string;
+  readonly checkCommand: readonly string[]; // argument list, no shell
+  readonly checkTimeoutMs: number;
+};
+
+export type CheckResult = CheckRun & { readonly output: string }; // output cut at 20,000 characters
+
+export type FixWorkspace = {
+  read(path: string): Promise<string | undefined>; // undefined for a missing file
+  write(path: string, text: string): Promise<void>;
+  runCheck(): Promise<CheckResult>;
+  commitAndPush(branch: string, message: string): Promise<void>; // commits only written paths, replaces the remote branch
+  dispose(): Promise<void>;
+};
+
+export type FixWorkspaceFactory = { prepare(spec: WorkspaceSpec): Promise<FixWorkspace> };
+
+export type PullRequestRef = { readonly number: number; readonly url: string };
+export type OpenPullRequest = {
+  readonly branch: string;
+  readonly base: string;
+  readonly title: string;
+  readonly body: string;
+};
+export type PullRequestHost = {
+  findOpen(branch: string): Promise<PullRequestRef | undefined>;
+  open(request: OpenPullRequest): Promise<PullRequestRef>;
 };

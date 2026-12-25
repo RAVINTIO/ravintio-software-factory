@@ -26,6 +26,9 @@
 | [ADR-0018](adr/0018-model-gateway-component-with-claude-sdk.md) | A model-gateway component holds provider adapters behind an application port | accepted |
 | [ADR-0019](adr/0019-model-output-contract.md) | Model output must meet a versioned prompt contract checked by domain code | accepted |
 | [ADR-0020](adr/0020-model-call-records.md) | Store each model call in an additive table owned by application | accepted |
+| [ADR-0021](adr/0021-repository-component-with-git-and-rest.md) | A repository component reaches git through its command line and the host through REST | accepted |
+| [ADR-0022](adr/0022-fix-proposal-and-regression-proof.md) | A fix proposal names one source file and one test, and a regression proof gates it | accepted |
+| [ADR-0023](adr/0023-one-branch-and-pull-request-per-finding.md) | One fix branch and one pull request per finding, checked before any new work | accepted |
 
 ## Status key
 

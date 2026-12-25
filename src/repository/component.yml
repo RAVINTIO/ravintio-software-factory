@@ -1,0 +1,85 @@
+# RAVINTIO Component Manifest
+id: "repository"
+name: "Repository"
+feature: "0000007-fixer-pull-request"
+version: "0.7.0"
+status: "active"
+type: "component-pack"
+domain: "defect-workflow"
+summary: "Implements the FixWorkspaceFactory and PullRequestHost ports with git and the GitHub REST API."
+systemContext: "The fixer worker builds a GitFixWorkspaceFactory and a GitHubPullRequestHost and passes them to fixFinding. It runs git in a temporary clone and calls only the GitHub pulls endpoints."
+
+responsibilities:
+  - "Clone a repository, read and write files inside the clone, run the check command, and push one branch"
+  - "Find and open pull requests through GET and POST on the GitHub pulls endpoint"
+
+exceptions:
+  - "No change policy, proof decision, or pull request text. Domain and fixFinding own them"
+  - "Never merges, approves, or deletes a branch"
+  - "Owns no data"
+
+stack:
+  language: "typescript"
+  runtime: "node"
+  framework: "none"
+  frontend: "none"
+  styling: "none"
+  componentLibrary: "none"
+  database: "none"
+  orm: "none"
+  testing: "vitest"
+  iac: "none"
+  cloud: "none"
+  compute: "none"
+  ci: "github-actions"
+
+contract:
+  apiSpec: ""
+  inputs: []
+  outputs: []
+  consumedBy: []
+  consumes: []
+  breakingChangePolicy: "requires-adr"
+
+data:
+  ownsData: false
+  dataContract: ""
+  tables: []
+  schemaVersion: "none"
+  migrationPath: ""
+
+scope:
+  inScope:
+    - "GitFixWorkspaceFactory behind the FixWorkspaceFactory port"
+    - "GitHubPullRequestHost behind the PullRequestHost port"
+  outOfScope:
+    - "Merge, review, labels, and other code hosts"
+  deferred:
+    - "Traces and metrics for fix runs, roadmap row 8"
+
+risk:
+  level: "medium"
+  items: []
+
+quality:
+  testCoverage:
+    unit: 0
+    integration: 0
+    e2e: 0
+  techDebt:
+    - "ESLint waits for typescript-eslint support of TypeScript 7, roadmap row 9"
+  quirks: []
+
+pipeline:
+  templateVersion: "1.0.0"
+  featureMode: "greenfield"
+  domainKnowledgePath: "plan/current"
+
+metadata:
+  createdAt: "2026-12-21T12:05:49Z"
+  updatedAt: "2026-12-21T12:05:49Z"
+  createdBy: "agent"
+  lastModifiedBy: "agent"
+  skill: "ravintio-implement"
+  tool: "claude-code"
+  model: "primary tier"

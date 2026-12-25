@@ -4,7 +4,7 @@
 
 ## System Summary
 
-The north star is a system that discovers, triages, and prepares fixes for customer-visible web defects. The system holds the workflow core: a finding state machine, the use cases that apply it, and deterministic fakes. A demo walks one finding from Candidate to PrOpen. PostgreSQL adapters keep findings, events, work leases, and coverage selections durable. A versioned coverage catalogue lists the approved journeys and hosts. A scoring rule picks the next journey, viewport, and browser to test. A Chromium runner loads the journey and blocks every host that the catalogue entry does not allow. Application redacts and bounds the evidence, then stores the screenshot by its SHA-256 digest. Discovery records one Candidate for each signal in the evidence. Triage merges repeats under a versioned key and promotes a finding to Ready by a versioned policy. A model gateway checks the caller and the input of each model call, checks the output against a versioned prompt contract, and records the call.
+The north star is a system that discovers, triages, and prepares fixes for customer-visible web defects. The system holds the workflow core: a finding state machine, the use cases that apply it, and deterministic fakes. A demo walks one finding from Candidate to PrOpen. PostgreSQL adapters keep findings, events, work leases, and coverage selections durable. A versioned coverage catalogue lists the approved journeys and hosts. A scoring rule picks the next journey, viewport, and browser to test. A Chromium runner loads the journey and blocks every host that the catalogue entry does not allow. Application redacts and bounds the evidence, then stores the screenshot by its SHA-256 digest. Discovery records one Candidate for each signal in the evidence. Triage merges repeats under a versioned key and promotes a finding to Ready by a versioned policy. A model gateway checks the caller and the input of each model call, checks the output against a versioned prompt contract, and records the call. The fixer reproduces a Ready finding and asks the model for one source change and one test. A fixed policy checks the change. A regression proof runs the test before and after the change. The fixer then pushes one branch and opens one pull request for each finding.
 
 ## Components
 
@@ -16,6 +16,7 @@ The north star is a system that discovers, triages, and prepares fixes for custo
 | adapters | library | PostgreSQL stores, a file evidence store, and schema migrations | active |
 | browser | library | Runs one journey in Playwright Chromium and blocks hosts that the entry does not allow | active |
 | model-gateway | library | Implements the model provider port with the official Claude SDK | active |
+| repository | library | Implements the fix workspace port with git and the pull request host port with the GitHub REST API | active |
 
 ## Communication Patterns
 
@@ -26,6 +27,10 @@ flowchart LR
     A -->|decideLease, selectCoverage, redact, boundEvidence| D
     A -->|extractSignals, dedupBasis, decideTriage| D
     A -->|checkPromptDefinition, guardModelRequest, checkOutputPolicy, estimateCost| D
+    A -->|checkChangeSet, decideRegressionProof, fixBranchName, renderPullRequest| D
+    A -->|FixWorkspaceFactory, PullRequestHost| R[repository]
+    R -->|git clone and push| GR[(target repository)]
+    R -->|pulls REST API| GH[GitHub]
     A -->|ModelProvider| M[model-gateway]
     M -->|Messages API| L[Claude API]
     A -->|JourneyRunner| B[browser]
@@ -54,6 +59,7 @@ flowchart LR
 | PostgreSQL 19 | database, CI service | adapters |
 | `playwright` 1.66 and Chromium | npm, runtime | browser |
 | `@anthropic-ai/sdk` 1.23 and the Claude Messages API | npm and API, runtime | model-gateway |
+| `git` and the GitHub REST API pulls endpoint | program and API, runtime | repository |
 
 Evidence files live in a folder that a worker passes to `FileEvidenceStore`. Application owns them.
 
@@ -61,8 +67,7 @@ Evidence files live in a folder that a worker passes to `FileEvidenceStore`. App
 
 - [ADR-0001](adr/0001-roadmap-split.md): the roadmap ships nine vertical slices.
 - [ADR-0002](adr/0002-typescript-node-toolchain.md): TypeScript 7 runs on Node 26 through type stripping, with pnpm, Vitest, and StrykerJS.
-- [ADR-0003](adr/0003-component-layout.md): brief packages live as components under `src/`.
-- [ADR-0004](adr/0004-finding-data-ownership.md): the application component owns finding state and events.
+- [ADR-0003](adr/0003-component-layout.md) and [ADR-0004](adr/0004-finding-data-ownership.md): brief packages live as components under `src/`. The application component owns finding state and events.
 - [ADR-0006](adr/0006-postgres-with-pg-and-sql-migrations.md) and [ADR-0007](adr/0007-adapters-component.md): an adapters component reaches PostgreSQL through `pg` with plain SQL migrations.
 - [ADR-0008](adr/0008-work-lease-model.md): a work lease with a token and an expiry guards each finding.
 - [ADR-0009](adr/0009-coverage-catalogue-format.md): the catalogue is one JSON file, checked by a domain parser with no schema library.
@@ -71,3 +76,4 @@ Evidence files live in a folder that a worker passes to `FileEvidenceStore`. App
 - [ADR-0013](adr/0013-content-addressed-file-evidence-store.md) and [ADR-0014](adr/0014-redact-and-bound-before-storage.md): evidence passes redaction and bounds, then each artefact lives under its SHA-256 digest.
 - [ADR-0015](adr/0015-discovery-records-one-candidate-per-signal.md), [ADR-0016](adr/0016-versioned-dedup-key.md), and [ADR-0017](adr/0017-triage-policy-v1.md): discovery records one Candidate for each signal. Triage keys repeats by a versioned basis and decides by a versioned policy.
 - [ADR-0018](adr/0018-model-gateway-component-with-claude-sdk.md), [ADR-0019](adr/0019-model-output-contract.md), and [ADR-0020](adr/0020-model-call-records.md): a model-gateway component holds provider adapters behind a port. Domain code checks each output against a versioned prompt contract. Application records each call.
+- [ADR-0021](adr/0021-repository-component-with-git-and-rest.md), [ADR-0022](adr/0022-fix-proposal-and-regression-proof.md), and [ADR-0023](adr/0023-one-branch-and-pull-request-per-finding.md): a repository component reaches git and GitHub. A fix proposal names one source file and one test, and a regression proof gates it. Each finding gets one branch and one pull request.

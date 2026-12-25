@@ -1,4 +1,6 @@
 export { FIXED_TIME, fakeDependencies } from "./fake-dependencies.ts";
+export { FakeFixWorkspace, FakeFixWorkspaceFactory } from "./fake-fix-workspace.ts";
+export { FakePullRequestHost } from "./fake-pull-request-host.ts";
 export { FakeJourneyRunner } from "./fake-journey-runner.ts";
 export { FixedClock } from "./fixed-clock.ts";
 export { InMemoryCoverageSelectionStore } from "./in-memory-coverage-selection-store.ts";

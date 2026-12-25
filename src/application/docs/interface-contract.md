@@ -43,6 +43,9 @@ A seen key returns the stored outcome and writes nothing. The store keeps only c
 | `TriageStore` | `register(key, findingId, observationId, at)` returns the primary and the count of distinct observations. `record` appends a decision. `decisions(findingId)` lists them by time, then by record order |
 | `ModelProvider` | `complete(request)` returns `completed` with text and tokens, or `failed` with one of 8 categories |
 | `ModelCallStore` | `record` refuses a second call with the same id. `get(id)` reads one. `forCorrelation(id)` lists calls by start time, then by id |
+| `FixWorkspaceFactory` | `prepare(spec)` returns a `FixWorkspace` on a fresh copy of the base branch |
+| `FixWorkspace` | `read` and `write` inside the copy, `runCheck` with exit code and timeout, `commitAndPush(branch, message)`, and `dispose` |
+| `PullRequestHost` | `findOpen(branch)` returns an open pull request or `undefined`. `open(request)` opens one |
 | `Clock` | `now()` returns an ISO-8601 time |
 | `IdGenerator` | `next()` returns a new finding id or lease token |
 | `SecurityEventSink` | `record(event)` stores one `denied-transition`, `blocked-request`, or `denied-model-call` event |
@@ -76,3 +79,19 @@ A transition that does not commit throws. Each move carries an idempotency key, 
 6. Each outcome but `invalid-command` records one call. A call that reaches the provider also records latency, tokens, cost, and a SHA-256 digest of the sent text. The record never holds the text.
 
 The output is a proposal only. `callModel` moves no finding.
+
+## Fix run
+
+`fixFinding(deps, command)` turns one Ready finding into one pull request with the `fixer` role.
+
+1. A blank finding id, actor id, or correlation id gives `invalid-command`. A missing finding gives `not-found`. A lease of another holder gives `lease-held`.
+2. Ready moves to InProgress with the key `fix:{findingId}:start`. An InProgress finding continues. Any other state gives `not-ready`.
+3. An open pull request on `fix/{findingId}` moves the finding to PrOpen and gives `pr-open` with `reused: true`. No model call runs.
+4. The journey runs again. No matching signal gives Blocked with `not-reproduced`. A missing stored signal, observation, or catalogue entry gives the same. A reproduction that cannot be recorded gives `invalid-command`.
+5. The workspace clones the base branch and reads each context path. `callModel` asks for one proposal with `fix-proposal` v1.
+6. An `invalid-command` model outcome passes through unchanged. Any outcome other than `accepted` gives Blocked with `model-{kind}`.
+7. `checkChangeSet` checks the change. The first problem gives Blocked with `policy-{code}`.
+8. The workspace writes the test and runs the check, then writes the source and runs it again. `decideRegressionProof` gives Blocked with `proof-{reason}` unless the test fails before and passes after.
+9. The workspace commits and pushes the `fixBranchName` branch. The host opens one pull request with the `renderPullRequest` text. The finding moves to PrOpen with `pr:{url}`.
+
+Blocked moves use the key `fix:{findingId}:blocked`, and PrOpen moves use `fix:{findingId}:pr`. A thrown workspace or host error gives `error` with its stage, and the finding stays in InProgress. The run always disposes of the workspace and releases the lease. `fixFinding` never merges.

@@ -2,7 +2,7 @@
 id: "test-support"
 name: "Test support"
 feature: "0000001-walking-skeleton"
-version: "0.6.0"
+version: "0.7.0"
 status: "active"
 type: "component-pack"
 domain: "defect-workflow"
@@ -17,6 +17,7 @@ responsibilities:
   - "Fake journey runner"
   - "Fixed clock, sequential id generator, and recording security sink"
   - "Store contract suites and the example catalogue"
+  - "Fake fix workspace factory and fake pull request host"
 
 exceptions:
   - "Never used in production code paths"

@@ -9,5 +9,6 @@
 | `test/test-req-016-candidate-signals.test.ts` | One Candidate and one stored signal for each signal, idempotency keys, and evidence references |
 | `test/test-req-017-triage-run.test.ts` | Merge and promotion, rejection, refusals, the dedup key, the triage role, and decision fields |
 | `test/test-req-020-model-call.test.ts` | Each outcome, the security event, the redacted request, the digest, the cost, and the latency |
+| `test/test-req-024-fix-run.test.ts` | Each outcome, a Blocked reason from each stage, idempotency keys, reuse of an open pull request, error stages, and cleanup on every path |
 
-Mutation score: 92.72 (break threshold 80). The survivors sit in demo fixture literals, `catalogue-check.ts`, equivalent guards in `discovery.ts`, unreachable guards in `triage.ts`, and detail text in `model-call.ts`.
+Mutation score: 93.96 (break threshold 80). The survivors sit in demo fixture literals, `catalogue-check.ts`, equivalent guards in `discovery.ts`, unreachable guards in `triage.ts`, detail text in `model-call.ts`, and unreachable fallbacks in `fix-finding.ts`.

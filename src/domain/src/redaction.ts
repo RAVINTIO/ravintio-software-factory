@@ -3,6 +3,7 @@ export type Redacted<T> = { readonly value: T; readonly redactions: number };
 const REDACTED_MARKER = "[REDACTED]";
 const JWT_MARKER = "[REDACTED:jwt]";
 const EMAIL_MARKER = "[REDACTED:email]";
+const KEY_MARKER = "[REDACTED:key]";
 const BEARER_REPLACEMENT = "Bearer [REDACTED]";
 
 // Header names whose whole value is a credential. Compared lower-cased.
@@ -23,7 +24,10 @@ const URL_PATTERN = /https?:\/\/[^\s"'<>]+/gi;
 const JWT_PATTERN = /eyJ[A-Za-z0-9_-]*\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g;
 // The lookahead skips a value that is already redacted, so a second pass does not count it again.
 const BEARER_PATTERN = /\bBearer\s+(?!\[REDACTED\])[A-Za-z0-9._~+/-]+=*/gi;
-const EMAIL_PATTERN = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
+// Known provider key formats: GitHub tokens, Anthropic and OpenAI keys, AWS access key ids, and Slack tokens.
+const KEY_PATTERN =
+  /\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{22,}|sk-(?:ant-)?[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|xox[abprs]-[A-Za-z0-9-]{10,})/g;
+const EMAIL_PATTERN = /(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
 
 const HTTP_PROTOCOLS: ReadonlySet<string> = new Set(["http:", "https:"]);
 
@@ -50,15 +54,16 @@ function safeDecode(part: string): string {
   }
 }
 
-// Plain-text secret rules: JWT, then bearer value, then email. Never applies the URL rule,
+// Plain-text secret rules: JWT, then provider key, then bearer value, then email. Never applies the URL rule,
 // so redactUrl can fall back here without recursing into itself.
 function redactSecretTokens(input: string): Redacted<string> {
   const jwts = replaceAndCount(input, JWT_PATTERN, JWT_MARKER);
-  const bearers = replaceAndCount(jwts.value, BEARER_PATTERN, BEARER_REPLACEMENT);
+  const keys = replaceAndCount(jwts.value, KEY_PATTERN, KEY_MARKER);
+  const bearers = replaceAndCount(keys.value, BEARER_PATTERN, BEARER_REPLACEMENT);
   const emails = replaceAndCount(bearers.value, EMAIL_PATTERN, EMAIL_MARKER);
   return {
     value: emails.value,
-    redactions: jwts.redactions + bearers.redactions + emails.redactions,
+    redactions: jwts.redactions + keys.redactions + bearers.redactions + emails.redactions,
   };
 }
 

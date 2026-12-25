@@ -1,5 +1,7 @@
 import type { Dependencies } from "@ravintio/application";
 import { FakeJourneyRunner } from "./fake-journey-runner.ts";
+import { FakeFixWorkspaceFactory } from "./fake-fix-workspace.ts";
+import { FakePullRequestHost } from "./fake-pull-request-host.ts";
 import { FixedClock } from "./fixed-clock.ts";
 import { InMemoryCoverageSelectionStore } from "./in-memory-coverage-selection-store.ts";
 import { InMemoryEvidenceStore } from "./in-memory-evidence-store.ts";
@@ -28,6 +30,8 @@ export function fakeDependencies(): Dependencies & {
   triage: InMemoryTriageStore;
   models: ScriptedModelProvider;
   modelCalls: InMemoryModelCallStore;
+  workspaces: FakeFixWorkspaceFactory;
+  pullRequests: FakePullRequestHost;
 } {
   return {
     store: new InMemoryFindingStore(),
@@ -43,5 +47,7 @@ export function fakeDependencies(): Dependencies & {
     triage: new InMemoryTriageStore(),
     models: new ScriptedModelProvider(),
     modelCalls: new InMemoryModelCallStore(),
+    workspaces: new FakeFixWorkspaceFactory(),
+    pullRequests: new FakePullRequestHost(),
   };
 }

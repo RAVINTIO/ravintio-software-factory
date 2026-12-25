@@ -2,7 +2,7 @@
 id: "application"
 name: "Application"
 feature: "0000001-walking-skeleton"
-version: "0.6.0"
+version: "0.7.0"
 status: "active"
 type: "component-pack"
 domain: "defect-workflow"
@@ -22,6 +22,7 @@ responsibilities:
   - "Triage Candidates, merge repeats, and record decisions through the TriageStore port"
   - "Check a catalogue file for catalogue:check"
   - "Run the demo walk"
+  - "Run one fix from a Ready finding to an open pull request"
 
 exceptions:
   - "No direct storage, network, or browser access. Only the two command scripts read files or write output"
