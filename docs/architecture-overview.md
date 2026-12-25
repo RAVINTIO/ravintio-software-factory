@@ -11,7 +11,7 @@ The system discovers, triages, and fixes customer-visible web defects around a f
 | Component | Type | Purpose | Status |
 |-----------|------|---------|--------|
 | domain | library | Decides finding transitions, extracts signals, builds dedup keys, and applies the triage policy | active |
-| application | library | Applies domain decisions through ports with concurrency checks | active |
+| application | library | Applies domain decisions through ports with concurrency and idempotency checks | active |
 | test-support | library | Fakes for every application port, contract suites, and fault and hostile-input fixtures | active |
 | adapters | library | PostgreSQL stores, a file evidence store, and schema migrations | active |
 | browser | library | Runs one journey in Playwright Chromium and blocks hosts that the entry does not allow | active |
@@ -86,7 +86,7 @@ Application owns the evidence files in the folder that a worker passes to `FileE
 
 - [ADR-0001](adr/0001-roadmap-split.md) and [ADR-0002](adr/0002-typescript-node-toolchain.md): vertical slices, on TypeScript 7 and Node 26.
 - [ADR-0003](adr/0003-component-layout.md) and [ADR-0004](adr/0004-finding-data-ownership.md): packages are components under `src/`. Application owns finding state and events.
-- [ADR-0006](adr/0006-postgres-with-pg-and-sql-migrations.md) and [ADR-0007](adr/0007-adapters-component.md): adapters use `pg` and SQL migrations. [ADR-0008](adr/0008-work-lease-model.md): a work lease with a token and an expiry guards each finding.
+- [ADR-0006](adr/0006-postgres-with-pg-and-sql-migrations.md) and [ADR-0007](adr/0007-adapters-component.md): adapters use `pg` and SQL migrations. [ADR-0008](adr/0008-work-lease-model.md): a work lease with an expiry guards each finding.
 - [ADR-0009](adr/0009-coverage-catalogue-format.md): a domain parser checks one JSON catalogue. [ADR-0010](adr/0010-coverage-selection-scoring.md) and [ADR-0011](adr/0011-coverage-selection-records.md): selection scores priority and staleness, and application records it.
 - [ADR-0012](adr/0012-browser-component-with-playwright-chromium.md): a browser component runs Playwright Chromium. [ADR-0013](adr/0013-content-addressed-file-evidence-store.md) and [ADR-0014](adr/0014-redact-and-bound-before-storage.md): redacted, bounded artefacts live under SHA-256 digests.
 - [ADR-0015](adr/0015-discovery-records-one-candidate-per-signal.md), [ADR-0016](adr/0016-versioned-dedup-key.md), and [ADR-0017](adr/0017-triage-policy-v1.md): one Candidate for each signal, merged and triaged by versioned rules.
