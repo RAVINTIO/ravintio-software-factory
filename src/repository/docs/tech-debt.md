@@ -1,3 +1,4 @@
 # Repository - tech debt
 
-- The check command runs as the worker user with a reduced environment, not in a container. Roadmap row 13 adds a sandbox.
+- The check can read world-readable host files, because the sandbox gives it no file system view of its own. The runbook asks for a dedicated host.
+- A check that uses up its CPU seconds makes `unshare` exit 1 with `sigprocmask unblock failed`, so the fixer reads it as a failed check.

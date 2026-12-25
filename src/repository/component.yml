@@ -10,7 +10,7 @@ summary: "Implements the FixWorkspaceFactory and PullRequestHost ports with git 
 systemContext: "The fixer worker builds a GitFixWorkspaceFactory and a GitHubPullRequestHost and passes them to fixFinding. It runs git in a temporary clone and calls only the GitHub pulls endpoints."
 
 responsibilities:
-  - "Clone a repository, read and write files inside the clone, run the check command, and push one branch"
+  - "Clone a repository, read and write files inside the clone, run the check command in a sandbox with no network, and push one branch"
   - "Find and open pull requests through GET and POST on the GitHub pulls endpoint"
 
 exceptions:
@@ -52,9 +52,12 @@ scope:
   inScope:
     - "GitFixWorkspaceFactory behind the FixWorkspaceFactory port"
     - "GitHubPullRequestHost behind the PullRequestHost port"
+    - "The check sandbox, its limits, the probe, and the runAs user"
   outOfScope:
     - "Merge, review, labels, and other code hosts"
-  deferred: []
+    - "A container runtime, network access for installs, and a cgroup memory limit"
+  deferred:
+    - "The probe at worker start, roadmap row 14"
 
 risk:
   level: "medium"
@@ -65,7 +68,8 @@ quality:
     unit: 0
     integration: 0
     e2e: 0
-  techDebt: []
+  techDebt:
+    - "The check can read world-readable host files"
   quirks: []
 
 pipeline:

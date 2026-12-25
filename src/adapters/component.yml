@@ -63,7 +63,8 @@ scope:
   outOfScope:
     - "Queues, object storage, and HTTP"
   deferred:
-    - "Connection pool tuning, roadmap row 8"
+    - "Connection pool tuning, roadmap row 14"
+    - "Evidence retention and an S3 adapter, backlog 0000019"
 
 risk:
   level: "low"

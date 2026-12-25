@@ -4,7 +4,11 @@
 |------|-----------|
 | A model-written path escapes the clone | `read` and `write` resolve each path and its links, and reject one outside the clone or inside `.git/`. Tests write `../x` and write through a link |
 | The check command reads a worker secret | `runCheck` passes `PATH`, `HOME`, and `CI` only. A test lists the environment keys |
-| A check command runs for ever | `runCheck` stops it with `SIGKILL` at `checkTimeoutMs` |
+| A check command runs for ever | `runCheck` stops it with `SIGKILL` at `checkTimeoutMs`. The PID namespace ends its children, and a CPU limit caps its CPU time |
+| A hostile check reaches the network | The check runs in a network namespace with no interface up. A test connects to loopback and a public address |
+| A hostile check forks or writes without end | `prlimit` caps processes, file size, and open files. A test forks 300 times |
+| A root worker runs the check as root | The check needs `runAs`, and `setpriv` drops to it with no capabilities. A test checks the user id |
+| A sandbox that cannot start reads as a failed check | `runCheck` probes first and throws, so the finding stays InProgress |
 | A shell expands a model-written argument | Every program runs through `execFile` with no shell. A test passes `$HOME;echo` literally |
 | A host error carries the token into a record | The error names the method and the status only. A test checks a 422 |
 | The fixer merges or deletes a branch | The host calls only the pulls list and create endpoints |

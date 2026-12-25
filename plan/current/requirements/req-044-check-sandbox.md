@@ -26,8 +26,9 @@ As a security reviewer, I rely on a fix check with no network and with resource 
   - Then it runs `prlimit --cpu=N --nproc=N --fsize=N --nofile=N`, and `--as=N` only when set, then `--`, the command, and its arguments.
   - Each argument passes as one list item. No shell runs.
   - A limit that is not a positive whole number throws `invalid check limit {name}`.
-- `GitFixWorkspace.runCheck` runs the result of `sandboxCommand`. The timeout, the environment, and the output cut stay as before.
-- `probeCheckSandbox(options)` runs `true` in the sandbox in a scratch folder and removes the folder. It returns `{ kind: "ready" }`, or `{ kind: "unavailable", reason }` with the exit code and the first 200 characters of output.
+- `GitFixWorkspace.runCheck` runs `probeCheckSandbox` first. An `unavailable` probe throws `check sandbox unavailable: {reason}`, so a sandbox that cannot start never reads as a failed check.
+- `runCheck` then runs the result of `sandboxCommand`. The timeout, the environment, and the output cut stay as before.
+- `probeCheckSandbox(options)` runs `true` in the sandbox in a scratch folder and removes the folder. It returns `{ kind: "ready" }`, or `{ kind: "unavailable", reason }` with the exit code and the first 200 characters of output. A program that cannot start gives its error message instead.
 
 `src/repository/test/test-req-044-check-sandbox.test.ts` tests the builder and the sandbox. A sandbox case fails when `REQUIRE_SANDBOX=1` and the probe reports `unavailable`. Otherwise it skips with the reason.
 

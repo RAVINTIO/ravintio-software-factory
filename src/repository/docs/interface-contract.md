@@ -4,13 +4,18 @@ Import from `@ravintio/repository`.
 
 | Export | Contract |
 |--------|----------|
-| `GitFixWorkspaceFactory({ workRoot? })` | Implements `FixWorkspaceFactory`. `prepare` runs a shallow clone of the base branch into a new folder under `workRoot` |
+| `GitFixWorkspaceFactory({ workRoot?, sandbox? })` | Implements `FixWorkspaceFactory`. `prepare` runs a shallow clone of the base branch into a new folder under `workRoot`. `sandbox` holds the `CheckSandboxOptions` of each check |
+| `sandboxCommand(command, args, { timeoutMs, uid, options })` | Pure. Returns `{ file, args }` that run the check in its own namespaces and inside its limits (ADR-0039) |
+| `probeCheckSandbox(options)` | Runs `true` in the sandbox and returns `{ kind: "ready" }` or `{ kind: "unavailable", reason }` |
+| `DEFAULT_CHECK_LIMITS`, `ROOT_REFUSAL` | The frozen default limits, and the text of the root refusal |
 | `GitHubPullRequestHost({ owner, repo, token, baseURL? })` | Implements `PullRequestHost`. It calls only `GET` and `POST` on `/repos/{owner}/{repo}/pulls` |
 
 The workspace follows these rules:
 
 - `read` and `write` reject a path outside the clone or inside `.git/`. They also reject a path that leaves the clone through a symbolic link. A missing file reads as `undefined`.
-- `runCheck` runs the check command with an environment of `PATH`, `HOME` set to the clone, and `CI=1` only. A timeout stops the process with `SIGKILL` and gives `timedOut: true`. Output keeps its first 20,000 characters.
+- `runCheck` probes the sandbox first, and an unavailable probe throws `check sandbox unavailable: {reason}`. It then runs the check command in the sandbox, with an environment of `PATH`, `HOME` set to the clone, and `CI=1` only. A timeout stops the process with `SIGKILL` and gives `timedOut: true`. Output keeps its first 20,000 characters.
+- The sandbox runs `unshare` with user, network, PID, IPC, and UTS namespaces, then `prlimit` with the CPU, process, file size, and open file limits. A root worker first drops to `runAs` through `setpriv`, and gives the clone to that user before each check (ADR-0040). A root worker with no `runAs` throws `check sandbox refuses to run as root without runAs`.
+- Each git command passes `-c safe.directory={clone}`.
 - `commitAndPush` creates or resets the branch at the clone's head, adds only the written paths, commits as `ravintio-fixer`, and force-pushes that branch (ADR-0023).
 - `dispose` removes the clone. A second call does nothing.
 
