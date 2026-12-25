@@ -130,3 +130,21 @@ A granted lease is frozen.
 - It runs `redactText` on the model text and breaks each `@` with a zero-width space, so no mention reaches a person.
 - A body over 60,000 characters ends with the line `(cut at 60000 characters)`.
 - The Review section states that a human must review and merge the pull request.
+
+## Worker control
+
+| Export | Contract |
+|--------|----------|
+| `WORKER_STATES`, `WORKER_COMMANDS`, `WORKER_CONTROL_REFUSALS` | The names of the states, commands, and refusal reasons |
+| `decideWorkerControl(state, command)` | Returns `applied` with `from` and `to`, or `refused` with a reason |
+| `mayStartStep(state)` | True for `running` only |
+| `isWorkerState`, `isWorkerCommand` | Accept only the listed names |
+
+`decideWorkerControl` follows this table:
+
+| From | pause | resume | drain | revoke |
+|------|-------|--------|-------|--------|
+| running | paused | refused `already-running` | draining | revoked |
+| paused | refused `already-paused` | running | draining | revoked |
+| draining | refused `draining` | running | refused `already-draining` | revoked |
+| revoked | refused `revoked` | refused `revoked` | refused `revoked` | refused `revoked` |

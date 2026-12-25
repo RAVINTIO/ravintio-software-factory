@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: "domain"
 name: "Domain"
-feature: "0000001-walking-skeleton"
-version: "0.7.0"
+feature: "0000008-operations-and-observability"
+version: "0.8.0"
 status: "active"
 type: "component-pack"
 domain: "defect-workflow"
@@ -20,6 +20,7 @@ responsibilities:
   - "Classify signals and decide triage by a versioned policy"
   - "Check model output against a prompt contract and guard each model request"
   - "Check a proposed fix by the change policy, decide the regression proof, and render the pull request text"
+  - "Decide worker control commands and whether a worker may start a step"
 
 exceptions:
   - "No storage, file, network, browser, model, or clock access"
@@ -83,7 +84,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-12-21T08:22:14Z"
-  updatedAt: "2026-12-21T08:40:20Z"
+  updatedAt: "2026-12-25T10:53:38Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-implement"

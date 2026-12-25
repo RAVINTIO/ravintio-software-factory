@@ -2,7 +2,7 @@
 id: "application"
 name: "Application"
 feature: "0000001-walking-skeleton"
-version: "0.7.0"
+version: "0.8.0"
 status: "active"
 type: "component-pack"
 domain: "defect-workflow"
@@ -23,6 +23,8 @@ responsibilities:
   - "Check a catalogue file for catalogue:check"
   - "Run the demo walk"
   - "Run one fix from a Ready finding to an open pull request"
+  - "Control workers, gate and checkpoint each step, and replay a checkpoint through the WorkerStore port"
+  - "Emit spans and metrics with allowlisted attributes through the Telemetry port"
 
 exceptions:
   - "No direct storage, network, or browser access. Only the two command scripts read files or write output"
@@ -54,8 +56,8 @@ contract:
 data:
   ownsData: true
   dataContract: "src/application/docs/data-contract.md"
-  tables: ["findings", "transition_events", "idempotency_records", "work_leases", "coverage_selections"]
-  schemaVersion: "0.3.0"
+  tables: ["findings", "transition_events", "idempotency_records", "work_leases", "coverage_selections", "worker_controls", "worker_control_events", "worker_checkpoints"]
+  schemaVersion: "0.8.0"
   migrationPath: "src/application/docs/migrations/"
 
 scope:
@@ -87,7 +89,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-12-21T08:22:14Z"
-  updatedAt: "2026-12-21T09:10:08Z"
+  updatedAt: "2026-12-25T10:53:38Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-implement"

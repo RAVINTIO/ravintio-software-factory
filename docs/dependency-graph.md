@@ -19,6 +19,7 @@ flowchart LR
     browser -.tests only.-> test-support
     model-gateway --> application
     repository --> application
+    observability --> application
 ```
 
 ## Rules
@@ -28,5 +29,6 @@ flowchart LR
 - Only browser imports `playwright`. No other component launches a browser.
 - Only model-gateway imports `@anthropic-ai/sdk`. No other component sends a request to a model API.
 - Only repository runs `git` or calls the GitHub API. It runs each program through `execFile` with no shell.
+- Only observability calls the OpenTelemetry API. Application reaches it through the `Telemetry` port.
 - Only adapters imports `pg`. Its tests import test-support for the contract suites.
 - The domain builds the dedup basis as text. Application hashes it with `node:crypto`, so the domain stays free of Node imports.

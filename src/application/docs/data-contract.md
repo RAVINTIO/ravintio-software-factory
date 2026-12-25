@@ -1,15 +1,15 @@
 ---
 title: "Data Contract: Application"
-summary: "Defines the shape of the findings, events, idempotency records, leases, and coverage selections that application owns."
+summary: "Defines the shape of the findings, events, idempotency records, leases, coverage selections, and worker records that application owns."
 status: "active"
-version: "0.6.0"
+version: "0.8.0"
 ---
 # Data Contract - Application
 
 **Component:** application
-**Feature:** 0000006-model-gateway
+**Feature:** 0000008-operations-and-observability
 **Owner:** application
-**Schema Version:** 0.6.0
+**Schema Version:** 0.8.0
 
 > `src/adapters/migrations/` holds the PostgreSQL schema. The in-memory stores in `@ravintio/test-support` keep the same shape.
 
@@ -146,6 +146,38 @@ Each artefact lives under its SHA-256 digest in the evidence store. The digest i
 | failureCategory | string | yes | null | set only for a failed call |
 | output | JSON | yes | null | set only for an accepted call |
 
+### worker_controls
+
+| Column | Type | Nullable | Default | Constraints |
+|--------|------|----------|---------|------------|
+| workerId | string | no | none | PK |
+| state | WorkerState | no | none | running, paused, draining, or revoked |
+| version | integer | no | none | rises by 1 per control |
+| updatedAt | ISO-8601 string | no | none | none |
+
+### worker_control_events
+
+| Column | Type | Nullable | Default | Constraints |
+|--------|------|----------|---------|------------|
+| id | string | no | none | PK |
+| workerId, actorId, role, reason, correlationId | string | no | none | none |
+| command | WorkerCommand | no | none | pause, resume, drain, or revoke |
+| from, to | WorkerState | no | none | one of the four worker states |
+| occurredAt | ISO-8601 string | no | none | none |
+
+### worker_checkpoints
+
+| Column | Type | Nullable | Default | Constraints |
+|--------|------|----------|---------|------------|
+| id | string | no | none | PK |
+| workerId, correlationId | string | no | none | none |
+| step | JSON | no | none | the step command. PostgreSQL also copies its kind to `step_kind` |
+| replayOf | string | yes | null | a worker_checkpoints id |
+| startedAt | ISO-8601 string | no | none | none |
+| finishedAt | ISO-8601 string | yes | null | set when the step ends |
+| status | string | no | none | started, finished, or failed |
+| outcomeKind, errorType | string | yes | null | the outcome kind, or the error class name |
+
 **Relationships:**
 - one to many from findings to transition_events via findingId
 - one to zero or one from findings to work_leases via findingId
@@ -160,6 +192,8 @@ Each artefact lives under its SHA-256 digest in the evidence store. The digest i
 - Only the discovery role creates a Candidate, and only the triage role decides it.
 - An artefact digest equals the SHA-256 of its stored bytes.
 - A model call record keeps a digest of the sent text, never the text.
+- A control write succeeds only when the stored version equals the version the writer read. The state and its event commit together.
+- Control events are append-only. A checkpoint changes once, when its step ends.
 - A lease write succeeds only when the stored token equals the token the writer read, or no lease row exists.
 
 ## Migration History
@@ -173,3 +207,4 @@ Each artefact lives under its SHA-256 digest in the evidence store. The digest i
 | M-005 | 0.5.0 | Finding signals (`src/adapters/migrations/0004-finding-signals.sql`) | applied | no |
 | M-006 | 0.5.0 | Dedup keys, sightings, and triage decisions (`src/adapters/migrations/0005-triage.sql`) | applied | no |
 | M-007 | 0.6.0 | Model calls (`src/adapters/migrations/0006-model-calls.sql`) | applied | no |
+| M-008 | 0.8.0 | Worker controls, control events, and checkpoints (`src/adapters/migrations/0007-workers.sql`) | applied | no |

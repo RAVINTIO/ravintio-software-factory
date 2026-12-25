@@ -9,5 +9,6 @@ The adapters component implements the application store ports against PostgreSQL
 - `PostgresFindingSignalStore`: one row for each finding. A second row for the same finding fails on the primary key.
 - `PostgresTriageStore`: `register` runs in one transaction under an advisory lock on the key. It inserts the key and the sighting with `ON CONFLICT DO NOTHING`, then reads the primary and the count. Decisions list by time, then by sequence.
 - `PostgresModelCallStore`: appends each model call. It reads the cost back as a number and lists the calls of a correlation id by start time, then by id.
+- `PostgresWorkerStore`: `applyControl` writes the state and its event in one transaction, guarded by the version. It orders events and checkpoints by sequence.
 - `FileEvidenceStore`: writes each artefact once under its SHA-256 digest. It checks the digest before it builds a path.
 - `migrate(pool)`: in one transaction under an advisory lock, applies each unrecorded SQL file in `migrations/` in name order. It records each file in `schema_migrations`.

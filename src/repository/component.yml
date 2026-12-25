@@ -54,8 +54,7 @@ scope:
     - "GitHubPullRequestHost behind the PullRequestHost port"
   outOfScope:
     - "Merge, review, labels, and other code hosts"
-  deferred:
-    - "Traces and metrics for fix runs, roadmap row 8"
+  deferred: []
 
 risk:
   level: "medium"

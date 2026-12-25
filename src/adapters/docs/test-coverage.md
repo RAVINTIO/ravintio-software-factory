@@ -5,3 +5,5 @@
 The database suites run when the environment holds `DATABASE_URL`. Each run creates and drops its own schema. In CI, `REQUIRE_DATABASE=1` makes a guard test fail if the database is absent.
 
 This component has no mutation run (ADR-0007). The contract suites and race tests check its behaviour.
+
+`test/test-req-027-worker-store-postgres.test.ts` runs the worker store contract on PostgreSQL.

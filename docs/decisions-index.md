@@ -29,6 +29,9 @@
 | [ADR-0021](adr/0021-repository-component-with-git-and-rest.md) | A repository component reaches git through its command line and the host through REST | accepted |
 | [ADR-0022](adr/0022-fix-proposal-and-regression-proof.md) | A fix proposal names one source file and one test, and a regression proof gates it | accepted |
 | [ADR-0023](adr/0023-one-branch-and-pull-request-per-finding.md) | One fix branch and one pull request per finding, checked before any new work | accepted |
+| [ADR-0024](adr/0024-worker-controls-and-step-checkpoints.md) | Control workers by a stored state and gate every step with a checkpoint | proposed |
+| [ADR-0025](adr/0025-telemetry-port-on-the-opentelemetry-api.md) | Emit telemetry through a port with an attribute allowlist, on the OpenTelemetry API | proposed |
+| [ADR-0026](adr/0026-additive-worker-tables.md) | Store worker controls and checkpoints in three additive tables owned by application | proposed |
 
 ## Status key
 
