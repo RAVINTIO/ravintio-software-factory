@@ -90,6 +90,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2 (2026-12-25T13:03:56Z)
 - Done: U2 (code, primary, low, 2026-12-25T13:03:56Z)
 - Tests run: REQ-041: src/application/test/test-req-024-fix-run.test.ts, 57 passed (2026-12-25T13:03:56Z)
+- RED: U1 (2026-12-25T13:05:05Z)
 - Deviation: design Component Paths names ./.oxlintrc.json, because the gate-write bare-file pattern skips names that start with a dot (2026-12-25T13:05:39Z)
 - GREEN: U1 (2026-12-25T13:06:27Z)
 - Done: U1 (code, primary, low, 2026-12-25T13:06:27Z)
@@ -136,12 +137,31 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-25T13:26:59Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-25T13:27:25Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `26` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Self-corrections: 11 (2026-12-25T13:27:25Z)
+- Complete: P4 (2026-12-25T13:27:25Z)
+
+---
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `32` |
+| Total wall clock (s) | `1975` |
+| Total agents spawned | `2` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `1` |
+| Primary tier agent calls | `2` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `11` |
+| Phases skipped | `none` |

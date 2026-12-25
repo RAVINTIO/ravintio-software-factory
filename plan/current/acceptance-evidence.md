@@ -24,7 +24,7 @@
 | REQ-042 worker resilience suite | `src/application/test/test-req-042-worker-resilience.test.ts:196` to `:438` |
 | REQ-043 worker security suite | `src/application/test/test-req-043-worker-security.test.ts:92` to `:444`, four `req-043` cases in `src/domain/test/test-req-011-redaction-rules.test.ts` |
 
-Self-corrections: 10.
+Self-corrections: 11.
 
 - The agent edited the wrong line of `design.md` and restored it in the next commit.
 - `baseline-failures.md` first named the previous feature. The agent fixed the name.
@@ -36,6 +36,7 @@ Self-corrections: 10.
 - The disable-comment search matched its own test file. The search now skips that file.
 - A mutant on the Triaging check survived. A reject-crash test now pins it.
 - Equivalent mutants on the failed-kind check survived. `isTransient` now takes a null category.
+- The build log missed the RED marker for U1. The agent added it with the time of the failing run from the session record.
 
 ## Security
 
