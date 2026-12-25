@@ -102,3 +102,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Improve: REQ-037 and REQ-038: cycle 1: security-events.ts 100, security-retention.ts 96.15, telemetry.ts 100. Two survivors dropped telemetry attributes. A new test pins them (2026-12-25T12:31:53Z)
 - Done: REQ-037 refactor (code, primary, low, 2026-12-25T12:31:53Z)
 - Done: REQ-038 refactor (code, primary, low, 2026-12-25T12:31:53Z)
+- RED: U4 (2026-12-25T12:33:33Z)

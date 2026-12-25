@@ -13,11 +13,13 @@ A model gateway serves the fixer. It refuses a caller outside the prompt's role 
 
 Each discovery, triage, and fix step can run through one worker gate. A human pauses, drains, revokes, or resumes a worker, and each control leaves an audit event. A control takes effect at the next step. A human also needs an id that the operator directory lists. That directory is a JSON file that a human edits, and the system only reads it. The gate stores a checkpoint for each step it runs, and a human can replay it.
 
-The gate refuses a step whose command holds a credential, so no checkpoint stores one. A human prunes old finished and failed checkpoints, and the store keeps each replay chain whole. The PostgreSQL adapter can store each security event, such as a denied action or a blocked request.
+The gate refuses a step whose command holds a credential, so no checkpoint stores one. A human prunes old finished and failed checkpoints, and the store keeps each replay chain whole. The PostgreSQL adapter can store each security event, such as a denied action or a blocked request. Each actor or catalogue entry gets at most 100 stored events in 60 minutes, and a counter records the rest. A listed human operator can prune events older than 90 days or more.
 
 The use cases emit spans and metrics through a telemetry port, with allowlisted attributes only. The OpenTelemetry adapter needs an SDK and an exporter that the operator registers.
 
 No step merges, deploys, or releases code. The fixer stops at an open pull request.
+
+CI downloads the gitleaks release archive and checks its SHA-256 before use. A second workflow runs `pnpm mutate` each Monday and on demand.
 
 ## Requirements
 

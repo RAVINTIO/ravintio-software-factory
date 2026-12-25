@@ -4,7 +4,7 @@
 
 ## System Summary
 
-The system discovers, triages, and prepares fixes for customer-visible web defects. Its core is a finding state machine. PostgreSQL keeps data durable. A versioned catalogue lists the approved journeys and hosts. A scoring rule picks the next journey, viewport, and browser to test. Chromium loads the journey and blocks hosts outside its catalogue entry. Application redacts and bounds evidence before storage. Discovery records one Candidate for each signal. Triage merges repeats under a versioned key and promotes a finding to Ready by a versioned policy. A model gateway checks each model call and its output, then records the call. A spend limit denies calls once estimated spend reaches it. The fixer reproduces a Ready finding and asks the model for one source change and one test. A fixed policy and a regression proof check the change. The fixer then opens one pull request for each finding. A human whose id the operator directory lists controls each worker, and a worker gate checkpoints each step it runs. The gate refuses a step whose command holds a credential. Use cases emit spans and metrics to OpenTelemetry.
+The system discovers, triages, and fixes customer-visible web defects around a finding state machine. PostgreSQL keeps data. A versioned catalogue lists approved journeys and hosts, and a scoring rule picks the next test. Chromium loads the journey and blocks hosts outside its catalogue entry. Application redacts and bounds evidence before storage. Discovery records one Candidate for each signal. Triage merges repeats and promotes a finding to Ready, both by versioned rules. A model gateway checks and records each model call, within a spend limit. The fixer reproduces a Ready finding and asks the model for one source change and one test. A fixed policy and a regression proof check the change. The fixer then opens one pull request for each finding. A human whose id the operator directory lists controls each worker, and a worker gate checkpoints each step it runs. The gate refuses a step whose command holds a credential. Application limits stored security events, and a human prunes old ones. Use cases emit spans and metrics to OpenTelemetry.
 
 ## Components
 
@@ -18,21 +18,21 @@ The system discovers, triages, and prepares fixes for customer-visible web defec
 | model-gateway | library | Implements the model provider port with the official Claude SDK | active |
 | repository | library | Implements the fix workspace port with git and the pull request host port with the GitHub REST API | active |
 | observability | library | Implements the telemetry port on the OpenTelemetry API | active |
-| quality-gates | tests only | Tests the secret scan | active |
+| quality-gates | tests only | Tests the secret scan and the CI workflows | active |
 
 ## Communication Patterns
 
 ```mermaid
 flowchart LR
     W[worker or demo] -->|use case call| A[application]
-    H[human operator] -->|controlWorker, replayCheckpoint, pruneCheckpoints| A
+    H[human operator] -->|controlWorker, replayCheckpoint, pruneCheckpoints, pruneSecurityEvents| A
     A -->|decideWorkerControl, mayStartStep, hasCredential| D
     A -->|WorkerStore, pruneCheckpoints| P
     A -->|OperatorDirectory| P
     H -->|edits| OD[(operator directory JSON)]
     G -->|reads once| OD
     A -->|checkSpendLimit, decideSpend| D
-    A -->|record security events| ES[SecurityEventStore]
+    A -->|record, countSince, pruneBefore| ES[SecurityEventStore]
     T -.implements.-> ES
     G -.implements.-> ES
     A -->|Telemetry| O[observability]
@@ -79,7 +79,7 @@ flowchart LR
 | `@opentelemetry/api` 1.10 | npm, runtime | observability |
 | gitleaks 8 | program, local and CI | quality-gates |
 
-Evidence files live in a folder that a worker passes to `FileEvidenceStore`. Application owns them.
+Application owns the evidence files in the folder that a worker passes to `FileEvidenceStore`.
 
 ## Key Architectural Decisions
 
@@ -94,4 +94,4 @@ Evidence files live in a folder that a worker passes to `FileEvidenceStore`. App
 - [ADR-0018](adr/0018-model-gateway-component-with-claude-sdk.md), [ADR-0019](adr/0019-model-output-contract.md), and [ADR-0020](adr/0020-model-call-records.md): a gateway holds providers, domain checks output, application records calls.
 - [ADR-0021](adr/0021-repository-component-with-git-and-rest.md), [ADR-0022](adr/0022-fix-proposal-and-regression-proof.md), and [ADR-0023](adr/0023-one-branch-and-pull-request-per-finding.md): a repository component reaches git and GitHub. A fix proposal names one source file and one test, and a regression proof gates it. Each finding gets one branch and one pull request.
 - [ADR-0024](adr/0024-worker-controls-and-step-checkpoints.md), [ADR-0025](adr/0025-telemetry-port-on-the-opentelemetry-api.md), and [ADR-0026](adr/0026-additive-worker-tables.md): a stored state controls each worker, and a gate checkpoints every step. Telemetry passes an attribute allowlist on the OpenTelemetry API. Application owns three additive tables.
-- [ADR-0027](adr/0027-gitleaks-secret-scan.md), [ADR-0028](adr/0028-refuse-credentials-in-steps-and-prune-checkpoints.md), and [ADR-0029](adr/0029-durable-security-events.md): scan history, refuse credentials, and keep security events. [ADR-0030](adr/0030-read-only-operator-directory.md) and [ADR-0031](adr/0031-spend-limit-on-model-calls.md): a read-only directory binds the human role, and a spend limit denies model calls.
+- [ADR-0027](adr/0027-gitleaks-secret-scan.md), [ADR-0028](adr/0028-refuse-credentials-in-steps-and-prune-checkpoints.md), and [ADR-0029](adr/0029-durable-security-events.md): scan history, refuse credentials, and keep security events. [ADR-0030](adr/0030-read-only-operator-directory.md) and [ADR-0031](adr/0031-spend-limit-on-model-calls.md): a read-only directory binds the human role, and a spend limit denies model calls. [ADR-0032](adr/0032-limit-on-stored-security-events.md), [ADR-0033](adr/0033-security-event-retention.md), and [ADR-0034](adr/0034-pinned-gitleaks-and-weekly-mutation.md): event limits, human pruning, and pinned CI.

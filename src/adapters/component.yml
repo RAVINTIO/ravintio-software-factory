@@ -17,7 +17,7 @@ responsibilities:
   - "Store model call records in PostgreSQL through ModelCallStore"
   - "Store worker controls, control events, and checkpoints in PostgreSQL through WorkerStore"
   - "Prune old checkpoints in PostgreSQL through WorkerStore"
-  - "Store security events in PostgreSQL through SecurityEventStore"
+  - "Store, count, and prune security events in PostgreSQL through SecurityEventStore"
   - "Store evidence files by SHA-256 digest through EvidenceStore"
   - "Apply schema migrations under an advisory lock"
   - "Sum model call spend from a start time in PostgreSQL"
@@ -85,7 +85,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-12-21T08:56:00Z"
-  updatedAt: "2026-12-25T11:59:38Z"
+  updatedAt: "2026-12-25T12:32:15Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-implement"

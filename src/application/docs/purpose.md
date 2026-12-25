@@ -15,7 +15,9 @@ The application component applies domain decisions to stored findings. It is the
 - `controlWorker` pauses, drains, revokes, or resumes a worker for a human, with an audit event.
 - `runWorkerStep` gates each step by the worker state and stores a checkpoint. `replayCheckpoint` reruns one for a human. The gate refuses a command that holds a credential.
 - `pruneCheckpoints` removes old finished and failed checkpoints for a human, and keeps replay chains whole.
-- The three human-only actions also need an actor id that the `OperatorDirectory` port lists.
+- It stores at most 100 security events for each subject in 60 minutes, and counts the rest.
+- `pruneSecurityEvents` removes security events older than 90 days or more for a human.
+- The human-only actions also need an actor id that the `OperatorDirectory` port lists.
 - The use cases emit spans and metrics through the `Telemetry` port, with allowlisted attributes only.
 - `checkCatalogueText` and `pnpm catalogue:check` report every error in a catalogue file.
 - `runDemoWalk` and `src/demo.ts` walk one finding from Candidate to PrOpen.

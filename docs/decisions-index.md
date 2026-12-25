@@ -37,6 +37,9 @@
 | [ADR-0029](adr/0029-durable-security-events.md) | Store security events in an additive PostgreSQL table owned by application | accepted |
 | [ADR-0030](adr/0030-read-only-operator-directory.md) | Bind the human role to a read-only operator directory | accepted |
 | [ADR-0031](adr/0031-spend-limit-on-model-calls.md) | Deny model calls once spend in a window reaches a limit | accepted |
+| [ADR-0032](adr/0032-limit-on-stored-security-events.md) | Store at most 100 security events for each subject in 60 minutes | proposed |
+| [ADR-0033](adr/0033-security-event-retention.md) | A human-only prune removes security events older than 90 days or more | proposed |
+| [ADR-0034](adr/0034-pinned-gitleaks-and-weekly-mutation.md) | CI checks a pinned gitleaks archive and runs mutation each week | proposed |
 
 ## Status key
 
