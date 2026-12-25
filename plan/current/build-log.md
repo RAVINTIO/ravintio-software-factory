@@ -106,3 +106,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Deviation: sdk-trace 3.2.0 names its provider TracerProvider, and sdk-metrics 3.2.0 has no manual reader. REQ-029 now names TracerProvider and a periodic reader with forceFlush (2026-12-25T10:44:10Z)
 - Batch departure: the observability package and its locked dependencies land now, while U2 runs. U4 writes only src/observability and the lock file, so no unit shares a file (2026-12-25T10:44:10Z)
 - In progress: REQ-027 and REQ-029 test-writers start while the REQ-028 implementer runs. Each writes only its own new test files (2026-12-25T10:44:20Z)
+- GREEN: REQ-028 (2026-12-25T10:44:55Z)
+- Tests run: REQ-028: application and test-support projects, 253 passed. Adapters project, 58 passed (2026-12-25T10:44:55Z)
+- Done: REQ-028 test-writer (code, sonnet, low, 2026-12-25T10:44:55Z)
+- Done: REQ-028 implementer (code, sonnet, low, 2026-12-25T10:44:55Z)

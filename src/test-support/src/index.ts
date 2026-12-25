@@ -13,6 +13,7 @@ export { ScriptedModelProvider } from "./scripted-model-provider.ts";
 export { InMemoryObservationStore } from "./in-memory-observation-store.ts";
 export { InMemoryTriageStore } from "./in-memory-triage-store.ts";
 export { RecordingSecuritySink } from "./recording-security-sink.ts";
+export { RecordingTelemetry } from "./recording-telemetry.ts";
 export { SequentialIds } from "./sequential-ids.ts";
 export {
   coverageSelectionStoreContract,

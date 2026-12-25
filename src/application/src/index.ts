@@ -46,6 +46,10 @@ export type {
   ReleaseOutcome,
   SecurityEvent,
   SecurityEventSink,
+  SpanHandle,
+  Telemetry,
+  TelemetryAttributes,
+  TelemetryValue,
   TransitionFindingCommand,
   TriageDecision,
   TriageDecisionRecordKind,
@@ -70,3 +74,5 @@ export { callModel } from "./model-call.ts";
 export type { CallModelCommand, CallModelOutcome, ModelGatewayConfig } from "./model-call.ts";
 export { fixFinding } from "./fix-finding.ts";
 export type { FixFindingCommand, FixFindingOutcome, FixStage } from "./fix-finding.ts";
+export { COUNTER_NAMES, HISTOGRAM_NAMES, SPAN_NAMES, TELEMETRY_ATTRIBUTE_KEYS, telemetryAttributes } from "./telemetry.ts";
+export type { CounterName, HistogramName, SpanName } from "./telemetry.ts";

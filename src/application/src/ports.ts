@@ -24,6 +24,17 @@ import type {
   TransitionEvent,
   Viewport,
 } from "@ravintio/domain";
+import type { CounterName, HistogramName, SpanName } from "./telemetry.ts";
+
+export type TelemetryValue = string | number | boolean;
+export type TelemetryAttributes = Readonly<Record<string, TelemetryValue>>;
+export type SpanHandle = { set(attributes: TelemetryAttributes): void };
+export type Telemetry = {
+  // Runs `run` inside a span. A thrown error marks the span as an error with the class name only, then rethrows.
+  span<T>(name: SpanName, attributes: TelemetryAttributes, run: (span: SpanHandle) => Promise<T>): Promise<T>;
+  count(name: CounterName, value: number, attributes: TelemetryAttributes): void;
+  record(name: HistogramName, value: number, attributes: TelemetryAttributes): void;
+};
 
 export type Outcome =
   | { readonly kind: "committed"; readonly finding: Finding; readonly event: TransitionEvent }
@@ -162,6 +173,7 @@ export type Dependencies = {
   readonly modelCalls: ModelCallStore;
   readonly workspaces: FixWorkspaceFactory;
   readonly pullRequests: PullRequestHost;
+  readonly telemetry: Telemetry;
 };
 
 export type RecordCandidateCommand = {
