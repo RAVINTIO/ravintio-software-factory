@@ -37,14 +37,14 @@ export const INSTRUMENTATION_SCOPE = "ravintio";
 ## Acceptance Criteria
 
 - [ ] AC-1: spans reach the exporter
-  - Given a `BasicTracerProvider` with an `InMemorySpanExporter` and a `SimpleSpanProcessor`
+  - Given a `TracerProvider` from `@opentelemetry/sdk-trace` with an `InMemorySpanExporter` and a `SimpleSpanProcessor`
   - When a span runs to success, and another throws an error with a message
   - Then the exporter holds both spans with their attributes, and the first has status `OK`
   - And the second has status `ERROR` and `error.type`, with no event that holds the message
 - [ ] AC-2: metrics reach the reader
-  - Given a `MeterProvider` with an in-memory metric exporter and a manual reader
+  - Given a `MeterProvider` with a `PeriodicExportingMetricReader` over an `InMemoryMetricExporter`
   - When the adapter counts twice on one counter and records on a histogram
-  - Then the collected data holds the summed counter and the histogram with its unit and attributes
+  - Then a `forceFlush` exports data that holds the summed counter and the histogram with its unit and attributes
 - [ ] AC-3: no SDK means no failure
   - Given no tracer or meter options and no registered SDK
   - When a span, a count, and a record run
