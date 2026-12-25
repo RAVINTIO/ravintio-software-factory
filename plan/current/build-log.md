@@ -112,3 +112,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Improve: REQ-031 and REQ-032: cycle 1: workers.ts mutation score 96.41, telemetry.ts 100, application run 97.08. No change worth making (2026-12-25T11:27:02Z)
 - Done: REQ-031 refactor (code, primary, low, 2026-12-25T11:27:03Z)
 - RED: U5 (2026-12-25T11:27:03Z)
+- GREEN: U5 (2026-12-25T11:27:04Z)
+- Done: U5 (docs, sonnet, low, 2026-12-25T11:27:04Z)
+- In progress: full suite run (2026-12-25T11:27:04Z)
