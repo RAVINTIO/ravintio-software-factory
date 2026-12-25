@@ -36,3 +36,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Roadmap: row 10 split. The new rows 11 and 12 take the denial limit, CI pins, ESLint, and resilience tests. Component docs still name the old row numbers until P2 (2026-12-25T11:47:58Z)
+- Baseline: clean clone of ce58bd4 started, output at the scratchpad baseline-10.log (2026-12-25T11:48:39Z)
+- Adoption mode: standard-iterative (signal: plan/_archive/0000009-hardening-and-runbooks-2026-12-25 exists). Version 0.10.0 (2026-12-25T11:48:40Z)
+- Backlog pickup: 0 entries (2026-12-25T11:48:40Z)
+- P0 exchange (problem): Q: what does this row deliver? / A: an operator directory for human-only actions and a spend limit on model calls (source: roadmap row 10) (2026-12-25T11:48:40Z)
+- P0 exchange (directory): Q: where do operator ids live? / A: a JSON file that a human edits. The system reads it and never writes it (source: north-star limit on permissions) (2026-12-25T11:48:40Z)
+- P0 exchange (identity): Q: does the directory authenticate the actor? / A: no. It binds the human role to known ids. The row 14 CLI supplies the id (2026-12-25T11:48:40Z)
+- P0 exchange (spend limit): Q: what does the limit cover? / A: the sum of estimated cost over all model calls in one time window (2026-12-25T11:48:40Z)
+- P0 exchange (over limit): Q: how does a call over the limit end? / A: a denied model call with a reason, and no provider request. No schema change (2026-12-25T11:48:40Z)
+- P0 exchange (nfr): Q: measurable targets? / A: domain mutation 90, application mutation 80, and an exact spend sum to 6 decimal places (2026-12-25T11:48:40Z)
+- Scope Lock (happy path): a listed operator pauses a worker, and a model call under the limit reaches the provider [source: agent] (2026-12-25T11:48:40Z)
+- Scope Lock (first-run path): an empty model call table sums to 0, and a directory file with one operator loads [source: agent] (2026-12-25T11:48:40Z)
+- Scope Lock (cross-session continuity): the spend sum reads stored calls, so a restart keeps the window [source: agent] (2026-12-25T11:48:40Z)
+- Scope Lock (error path): an unlisted actor gets denied with a reason. A call at the limit gets denied, and a malformed file fails the load [source: agent] (2026-12-25T11:48:40Z)
+- Scope Lock complete. All four scenario paths captured (2026-12-25T11:48:40Z)
