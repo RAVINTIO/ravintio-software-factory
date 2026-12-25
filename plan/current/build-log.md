@@ -96,3 +96,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-034: req-034 application and test-support, req-027, req-028, req-031, req-032 files, 109 passed (2026-12-25T11:56:37Z)
 - Rework: REQ-034 (U1): the AC-1 prune case needed a second old checkpoint, because retention keeps a replayed one (2026-12-25T11:56:37Z)
 - Done: REQ-034 (code, sonnet, low, 2026-12-25T11:56:37Z)
+- Tests run: REQ-035: domain req-035, 40 passed. operator-directory.ts mutation score 98.88, one equivalent survivor (2026-12-25T11:56:37Z)
