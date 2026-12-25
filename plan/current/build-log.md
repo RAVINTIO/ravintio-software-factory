@@ -35,3 +35,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Baseline: clean clone of 0158903 started, output at the scratchpad base-16.log (2026-12-25T12:59:03Z)
+- Adoption mode: standard-iterative (signal: plan/_archive/0000015-denial-limits-and-ci-pins-2026-12-25 exists). Version 0.12.0 (2026-12-25T12:59:03Z)
+- Backlog pickup: 0 entries. 0000017 stays open, because the budget is full (2026-12-25T12:59:03Z)
+- P0 exchange (problem): Q: what does this row deliver? / A: a linter in the check, and resilience and security tests for each worker (source: roadmap row 12) (2026-12-25T12:59:03Z)
+- P0 exchange (lint): Q: which linter? / A: oxlint with oxlint-tsgolint, because typescript-eslint 8.77.0 declares typescript below 6.1.0 (source: npm registry) (2026-12-25T12:59:03Z)
+- P0 exchange (resilience): Q: what gap do the faults expose? / A: a transient model failure blocks a fix for good, so it now keeps InProgress like a spend denial (source: ADR-0031) (2026-12-25T12:59:03Z)
+- P0 exchange (security): Q: what do the security tests cover? / A: prompt injection, credential leakage, forged roles, and transition bypass for each worker (source: brief section 12) (2026-12-25T12:59:03Z)
+- P0 exchange (nfr): Q: measurable targets? / A: lint under 10 seconds with 0 findings, and mutation 90 for domain and 80 for application (2026-12-25T12:59:03Z)
+- Scope Lock (happy path): pnpm check runs the secret scan, then oxlint with 0 findings, then the tests and mutation [source: agent] (2026-12-25T12:59:03Z)
+- Scope Lock (first-run path): a fresh clone installs the oxlint binaries from the lockfile [source: agent] (2026-12-25T12:59:03Z)
+- Scope Lock (cross-session continuity): a finding that a transient failure left InProgress stays fixable on the next run [source: agent] (2026-12-25T12:59:03Z)
+- Scope Lock (error path): a floating promise fails the lint, and a model timeout gives model-unavailable with the lease free [source: agent] (2026-12-25T12:59:03Z)
+- Scope Lock complete. All four scenario paths captured (2026-12-25T12:59:03Z)
+- Design confirmed: agent (2026-12-25T12:59:03Z)
+- Run speed: standard (2026-12-25T12:59:03Z)
