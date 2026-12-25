@@ -10,7 +10,7 @@ import {
 } from "@ravintio/domain";
 import { runDiscovery, type RunDiscoveryOutcome } from "./discovery.ts";
 import { fixFinding, type FixFindingOutcome } from "./fix-finding.ts";
-import type { Dependencies, WorkerControlEvent, WorkerStep } from "./ports.ts";
+import type { Dependencies, SpanHandle, WorkerControlEvent, WorkerStep, WorkerStepKind } from "./ports.ts";
 import { recordSecurityEvent, telemetryAttributes } from "./telemetry.ts";
 import { triageFinding, type TriageFindingOutcome } from "./triage.ts";
 
@@ -141,6 +141,72 @@ function perform(deps: Dependencies, step: WorkerStep): Promise<WorkerStepOutcom
   }
 }
 
+// Returns a function that emits the step signals once and returns the end time.
+function stepEnder(deps: Dependencies, span: SpanHandle, stepKind: WorkerStepKind, startedAt: string) {
+  return (outcome: string): string => {
+    const finishedAt = deps.clock.now();
+    const counted = telemetryAttributes({ "worker.step": stepKind, outcome });
+    span.set(telemetryAttributes({ outcome }));
+    deps.telemetry.count("ravintio.worker.steps", 1, counted);
+    deps.telemetry.record("ravintio.worker.step.duration", Date.parse(finishedAt) - Date.parse(startedAt), counted);
+    return finishedAt;
+  };
+}
+
+async function startCheckpoint(deps: Dependencies, command: RunWorkerStepCommand, startedAt: string): Promise<string> {
+  const id = deps.ids.next();
+  await deps.workers.startCheckpoint({
+    id,
+    workerId: command.workerId,
+    step: command.step,
+    replayOf: command.replayOf ?? null,
+    correlationId: command.correlationId,
+    startedAt,
+    finishedAt: null,
+    status: "started",
+    outcomeKind: null,
+    errorType: null,
+  });
+  return id;
+}
+
+async function runGatedStep(deps: Dependencies, command: RunWorkerStepCommand, span: SpanHandle): Promise<RunWorkerStepOutcome> {
+  const { workerId, step } = command;
+  const startedAt = deps.clock.now();
+  const end = stepEnder(deps, span, step.kind, startedAt);
+
+  let checkpointId: string | undefined;
+  let outcome: WorkerStepOutcome;
+  try {
+    const state = (await deps.workers.getControl(workerId))?.state ?? "running";
+    if (!mayStartStep(state)) {
+      end("held");
+      return { kind: "held", state };
+    }
+    checkpointId = await startCheckpoint(deps, command, startedAt);
+    span.set(telemetryAttributes({ "checkpoint.id": checkpointId }));
+    outcome = await perform(deps, step);
+  } catch (error) {
+    const finishedAt = end("failed");
+    if (checkpointId !== undefined) {
+      const errorType = error instanceof Error ? error.constructor.name : "Error";
+      // A failing write must not mask the error that stopped the step.
+      await deps.workers
+        .finishCheckpoint(checkpointId, { status: "failed", finishedAt, outcomeKind: null, errorType })
+        .catch(() => undefined);
+    }
+    throw error;
+  }
+  const finishedAt = end(outcome.kind);
+  await deps.workers.finishCheckpoint(checkpointId, {
+    status: "finished",
+    finishedAt,
+    outcomeKind: outcome.kind,
+    errorType: null,
+  });
+  return { kind: "ran", checkpointId, outcome };
+}
+
 export async function runWorkerStep(deps: Dependencies, command: RunWorkerStepCommand): Promise<RunWorkerStepOutcome> {
   const { workerId, step, correlationId, replayOf } = command;
   const blank = blankField({ workerId, correlationId, ...(replayOf === undefined ? {} : { replayOf }) });
@@ -153,62 +219,7 @@ export async function runWorkerStep(deps: Dependencies, command: RunWorkerStepCo
     "correlation.id": correlationId,
     "replay.of": replayOf,
   };
-  return deps.telemetry.span("worker.step", telemetryAttributes(attributes), async (span) => {
-    const startedAt = deps.clock.now();
-    // Emits the step signals once and returns the end time.
-    const end = (outcome: string): string => {
-      const finishedAt = deps.clock.now();
-      const counted = telemetryAttributes({ "worker.step": step.kind, outcome });
-      span.set(telemetryAttributes({ outcome }));
-      deps.telemetry.count("ravintio.worker.steps", 1, counted);
-      deps.telemetry.record("ravintio.worker.step.duration", Date.parse(finishedAt) - Date.parse(startedAt), counted);
-      return finishedAt;
-    };
-
-    let checkpointId: string | undefined;
-    let outcome: WorkerStepOutcome;
-    try {
-      const state = (await deps.workers.getControl(workerId))?.state ?? "running";
-      if (!mayStartStep(state)) {
-        end("held");
-        return { kind: "held", state };
-      }
-      const id = deps.ids.next();
-      await deps.workers.startCheckpoint({
-        id,
-        workerId,
-        step,
-        replayOf: replayOf ?? null,
-        correlationId,
-        startedAt,
-        finishedAt: null,
-        status: "started",
-        outcomeKind: null,
-        errorType: null,
-      });
-      checkpointId = id;
-      span.set(telemetryAttributes({ "checkpoint.id": id }));
-      outcome = await perform(deps, step);
-    } catch (error) {
-      const finishedAt = end("failed");
-      if (checkpointId !== undefined) {
-        const errorType = error instanceof Error ? error.constructor.name : "Error";
-        // A failing write must not mask the error that stopped the step.
-        await deps.workers
-          .finishCheckpoint(checkpointId, { status: "failed", finishedAt, outcomeKind: null, errorType })
-          .catch(() => undefined);
-      }
-      throw error;
-    }
-    const finishedAt = end(outcome.kind);
-    await deps.workers.finishCheckpoint(checkpointId, {
-      status: "finished",
-      finishedAt,
-      outcomeKind: outcome.kind,
-      errorType: null,
-    });
-    return { kind: "ran", checkpointId, outcome };
-  });
+  return deps.telemetry.span("worker.step", telemetryAttributes(attributes), (span) => runGatedStep(deps, command, span));
 }
 
 export async function replayCheckpoint(

@@ -470,3 +470,59 @@ describe("req-027-worker-controls-and-checkpoints: AC-3 replay", () => {
     },
   );
 });
+
+describe("req-027-worker-controls-and-checkpoints: refusal details and failure edges", () => {
+  it.each(["workerId", "actorId", "reason", "correlationId"] as const)("req-027 a blank %s is named in the control detail", async (field) => {
+    await expect(controlWorker(fakeDependencies(), control("pause", { [field]: " " }))).resolves.toEqual({
+      kind: "invalid-command",
+      detail: `${field} must not be blank`,
+    });
+  });
+
+  it("req-027 an unknown command, a blank step field, a blank replay field and a credential URL say why", async () => {
+    const deps = fakeDependencies();
+
+    await expect(controlWorker(deps, control("halt" as WorkerCommand))).resolves.toEqual({
+      kind: "invalid-command",
+      detail: "unknown worker command",
+    });
+    await expect(run(deps, triageStep("finding-1"), " ")).resolves.toEqual({
+      kind: "invalid-command",
+      detail: "correlationId must not be blank",
+    });
+    await expect(replay(deps, " ")).resolves.toEqual({ kind: "invalid-command", detail: "checkpointId must not be blank" });
+    await expect(run(deps, fixStep("https://user:secret@git.example/repo.git"))).resolves.toEqual({
+      kind: "invalid-command",
+      detail: "workspace.remoteUrl must not carry a user name or password",
+    });
+  });
+
+  it("req-027 a denied replay of an unknown checkpoint names the worker unknown", async () => {
+    const deps = fakeDependencies();
+
+    await expect(replay(deps, "checkpoint-missing", { role: "triage" })).resolves.toEqual({ kind: "denied" });
+
+    expect(deps.security.events).toMatchObject([{ kind: "denied-worker-control", workerId: "unknown", action: "replay" }]);
+  });
+
+  it("req-027 an error before the checkpoint starts finishes no checkpoint", async () => {
+    const deps = fakeDependencies();
+    const error = new Error("store down");
+    vi.spyOn(deps.workers, "getControl").mockRejectedValue(error);
+    const finish = vi.spyOn(deps.workers, "finishCheckpoint");
+
+    await expect(run(deps, triageStep("finding-1"))).rejects.toBe(error);
+
+    expect(finish).not.toHaveBeenCalled();
+  });
+
+  it("req-027 a thrown value that is no Error is stored with the error type Error", async () => {
+    const deps = fakeDependencies();
+    const findingId = await seedCandidate(deps);
+    vi.spyOn(deps.store, "get").mockRejectedValue("boom");
+
+    await expect(run(deps, triageStep(findingId))).rejects.toBe("boom");
+
+    await expect(deps.workers.checkpoints(WORKER, 1)).resolves.toMatchObject([{ status: "failed", errorType: "Error" }]);
+  });
+});

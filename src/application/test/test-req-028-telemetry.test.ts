@@ -6,19 +6,22 @@
 //              errorType: string | null }[]                       // thrown error class name, else null
 //   counts:  { name: string; value: number; attributes: Record<string, string | number | boolean> }[]
 //   records: { name: string; value: number; attributes: Record<string, string | number | boolean> }[]
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   COUNTER_NAMES,
   HISTOGRAM_NAMES,
   SPAN_NAMES,
   TELEMETRY_ATTRIBUTE_KEYS,
   callModel,
+  controlWorker,
   recordCandidate,
+  replayCheckpoint,
   runDiscovery,
+  runWorkerStep,
   telemetryAttributes,
   transitionFinding,
 } from "../src/index.ts";
-import type { JourneyRequest, RawJourney } from "../src/index.ts";
+import type { ControlWorkerCommand, JourneyRequest, RawJourney, WorkerStep } from "../src/index.ts";
 import { VIEWPORT_SIZES, parseCatalogue, type Catalogue, type PromptDefinition } from "@ravintio/domain";
 import { FakeJourneyRunner, RecordingTelemetry, exampleCatalogueText, fakeDependencies } from "@ravintio/test-support";
 
@@ -259,6 +262,116 @@ describe("req-028-telemetry: AC-2 use cases emit their signals", () => {
   });
 });
 
+const WORKER = "worker-1";
+
+const discoveryStep = (): WorkerStep => ({ kind: "discovery", command: { catalogue: catalogue(), correlationId: "corr-1" } });
+
+const runStep = (deps: Deps) => runWorkerStep(deps, { workerId: WORKER, step: discoveryStep(), correlationId: "corr-1" });
+
+const controlCommand = (overrides: Partial<ControlWorkerCommand> = {}): ControlWorkerCommand => ({
+  workerId: WORKER,
+  command: "pause",
+  actorId: "operator-1",
+  role: "human",
+  reason: SENTENCE,
+  correlationId: "corr-1",
+  ...overrides,
+});
+
+// The one worker.step span, its steps count and its duration record.
+function stepSignals(deps: Deps) {
+  const spans = deps.telemetry.spans.filter((s) => s.name === "worker.step");
+  const counts = deps.telemetry.counts.filter((c) => c.name === "ravintio.worker.steps");
+  const records = deps.telemetry.records.filter((r) => r.name === "ravintio.worker.step.duration");
+  expect([spans.length, counts.length, records.length]).toEqual([1, 1, 1]);
+  return { span: spans[0]!, count: counts[0]!, record: records[0]! };
+}
+
+describe("req-028-telemetry: AC-2 worker steps emit their signals", () => {
+  it("a step that runs gives a worker.step span, a steps count and a duration with the outcome", async () => {
+    const deps = fakeDependencies();
+    const result = await runStep(deps);
+    if (result.kind !== "ran") throw new Error("expected ran");
+
+    const { span, count, record } = stepSignals(deps);
+    expect(merged(span)).toEqual({
+      "worker.id": WORKER,
+      "worker.step": "discovery",
+      "correlation.id": "corr-1",
+      "checkpoint.id": result.checkpointId,
+      outcome: "observed",
+    });
+    expect(span.errorType).toBeNull();
+    const counted = { "worker.step": "discovery", outcome: "observed" };
+    expect(count).toEqual({ name: "ravintio.worker.steps", value: 1, attributes: counted });
+
+    const checkpoint = await deps.workers.getCheckpoint(result.checkpointId);
+    const elapsed = Date.parse(checkpoint!.finishedAt!) - Date.parse(checkpoint!.startedAt);
+    expect(elapsed).toBeGreaterThan(0);
+    expect(record).toEqual({ name: "ravintio.worker.step.duration", value: elapsed, attributes: counted });
+  });
+
+  it("a replayed step carries the replayed checkpoint id on its span", async () => {
+    const deps = fakeDependencies();
+    const first = await runStep(deps);
+    if (first.kind !== "ran") throw new Error("expected ran");
+    await replayCheckpoint(deps, { checkpointId: first.checkpointId, actorId: "operator-1", role: "human", correlationId: "corr-2" });
+
+    const replayed = deps.telemetry.spans.filter((s) => s.name === "worker.step")[1]!;
+    expect(merged(replayed)).toMatchObject({ "replay.of": first.checkpointId, "correlation.id": "corr-2" });
+  });
+
+  it("a held step gives outcome held and no checkpoint id", async () => {
+    const deps = fakeDependencies();
+    await controlWorker(deps, controlCommand());
+    await runStep(deps);
+
+    const { span, count, record } = stepSignals(deps);
+    expect(merged(span)).toEqual({ "worker.id": WORKER, "worker.step": "discovery", "correlation.id": "corr-1", outcome: "held" });
+    const counted = { "worker.step": "discovery", outcome: "held" };
+    expect(count).toEqual({ name: "ravintio.worker.steps", value: 1, attributes: counted });
+    expect(record).toEqual({ name: "ravintio.worker.step.duration", value: 1000, attributes: counted });
+  });
+
+  it("a step that throws gives outcome failed and the error class on the span", async () => {
+    const deps = fakeDependencies();
+    const error = new RangeError(SENTENCE);
+    vi.spyOn(deps.journeys, "run").mockRejectedValue(error);
+
+    await expect(runStep(deps)).rejects.toBe(error);
+
+    const { span, count, record } = stepSignals(deps);
+    expect(merged(span)).toMatchObject({ "checkpoint.id": expect.any(String), outcome: "failed" });
+    expect(span.errorType).toBe("RangeError");
+    expect(count.attributes).toEqual({ "worker.step": "discovery", outcome: "failed" });
+    expect(record.attributes).toEqual({ "worker.step": "discovery", outcome: "failed" });
+  });
+});
+
+describe("req-028-telemetry: AC-2 worker controls emit their signals", () => {
+  it.each([
+    ["applied", controlCommand()],
+    ["denied", controlCommand({ role: "triage" })],
+    ["refused", controlCommand({ command: "resume" })],
+  ] as const)("a %s control gives a worker.control span and a controls count", async (outcome, command) => {
+    const deps = fakeDependencies();
+    await expect(controlWorker(deps, command)).resolves.toMatchObject({ kind: outcome });
+
+    const attributes = {
+      "worker.id": WORKER,
+      "worker.command": command.command,
+      "actor.role": command.role,
+      "correlation.id": "corr-1",
+    };
+    const spans = deps.telemetry.spans.filter((s) => s.name === "worker.control");
+    expect(spans).toHaveLength(1);
+    expect(merged(spans[0]!)).toEqual({ ...attributes, outcome });
+    expect(deps.telemetry.counts.filter((c) => c.name === "ravintio.worker.controls")).toEqual([
+      { name: "ravintio.worker.controls", value: 1, attributes: { ...attributes, outcome } },
+    ]);
+  });
+});
+
 describe("req-028-telemetry: AC-3 no free text in any signal", () => {
   function noisyJourney(request: JourneyRequest): RawJourney {
     return {
@@ -286,6 +399,9 @@ describe("req-028-telemetry: AC-3 no free text in any signal", () => {
     expect(outcome.kind).toBe("observed");
     deps.models.queue(completedReply);
     await callModel(deps, modelCommand(`${SENTENCE} ${EMAIL}`));
+    await controlWorker(deps, controlCommand({ actorId: EMAIL }));
+    await controlWorker(deps, controlCommand({ command: "resume", actorId: EMAIL }));
+    await expect(runStep(deps)).resolves.toMatchObject({ kind: "ran" });
 
     const { spans, counts, records } = deps.telemetry;
     expect(spans.length).toBeGreaterThan(0);
