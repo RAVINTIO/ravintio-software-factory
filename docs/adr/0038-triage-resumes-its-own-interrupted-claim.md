@@ -36,4 +36,5 @@ version: "0.12.0"
 - A replay after a crash ends with one decision and one claim event.
 
 **Negative:**
+- A crash after a Rejected, Duplicate, or Ready move still leaves that finding with no decision. The state is right, but the decision log misses one row.
 - Two triage runs on one interrupted finding at the same moment can each record a decision. The work lease of the row 14 runtime guards this, as the application tech debt notes.

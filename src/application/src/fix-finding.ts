@@ -43,8 +43,9 @@ export type FixFindingCommand = {
 
 export const TRANSIENT_MODEL_FAILURES = Object.freeze(["timeout", "rate-limited", "provider-error", "network"] as const);
 
-function isTransient(category: ModelFailureCategory): boolean {
-  return (TRANSIENT_MODEL_FAILURES as readonly ModelFailureCategory[]).includes(category);
+// Only a failed call carries a category, so a null category is never transient.
+function isTransient(category: ModelFailureCategory | null): category is ModelFailureCategory {
+  return (TRANSIENT_MODEL_FAILURES as readonly (ModelFailureCategory | null)[]).includes(category);
 }
 
 export type FixStage = "workspace" | "host";
@@ -214,7 +215,7 @@ async function run(
   if (called.kind === "denied" && called.call.reason === SPEND_LIMIT_REASON) return { kind: "spend-limited" };
   // A transient provider failure is not the finding's fault either, so a later run retries.
   const category = called.call.failureCategory;
-  if (called.kind === "failed" && category !== null && isTransient(category)) return { kind: "model-unavailable", category };
+  if (isTransient(category)) return { kind: "model-unavailable", category };
   if (called.kind !== "accepted") return block(deps, command, `model-${called.kind}`);
 
   const out = called.output;

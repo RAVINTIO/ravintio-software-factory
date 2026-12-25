@@ -344,6 +344,41 @@ describe("req-042 worker-resilience: AC-3 triage loses no work", () => {
     expect(after.filter((e) => e.toState === "Triaging")).toEqual(claims);
   });
 
+  it("req-042 AC-3 a crash after a reject move leaves the finding Rejected, and a replay does not resume it", async () => {
+    const base = baseDeps();
+    const catalogue = exampleCatalogue();
+    const outcome = await recordCandidate(base, {
+      idempotencyKey: "candidate:obs-9:0",
+      actorId: "discovery-worker",
+      role: "discovery",
+      correlationId: "corr-seed",
+      reason: "page-error signal from observation obs-9",
+      evidenceRefs: ["observation:obs-9"],
+    });
+    if (outcome.kind !== "committed") throw new Error("expected a committed candidate");
+    const findingId = outcome.finding.id;
+    await base.signals.record({
+      findingId,
+      observationId: "obs-9",
+      entryId: "test-missing-entry",
+      viewport: "desktop",
+      browser: "chromium",
+      category: "page-error",
+      message: PAGE_ERROR,
+      url: "https://shop.example/",
+      recordedAt: "2026-01-01T00:00:00.000Z",
+    });
+    const error = new Error("test-crash");
+    const faulty = faultyDependencies(base, [{ port: "triage", method: "record", onCall: 1, effect: { throws: error } }]);
+
+    await expect(run(faulty.deps, triageStep(findingId, catalogue))).rejects.toBe(error);
+    const replayed = await replay(faulty.deps, await lastCheckpointId(base));
+
+    expect(replayed).toMatchObject({ kind: "ran", outcome: { kind: "not-candidate", state: "Rejected" } });
+    expect(faulty.calls("triage", "record")).toBe(1);
+    await expect(base.triage.decisions(findingId)).resolves.toEqual([]);
+  });
+
   it("req-042 AC-3 a second triage run after a recorded decision changes nothing", async () => {
     const base = baseDeps();
     const catalogue = exampleCatalogue();
