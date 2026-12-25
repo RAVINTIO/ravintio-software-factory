@@ -109,3 +109,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Deviation: the docs hook needs a manifest for each doc, so the runbook manifest is docs/manifest/runbooks/fix-check-sandbox.md.yml, not a folder manifest (2026-12-25T13:51:05Z) (2026-12-25T13:51:05Z)
 - Deviation: ADR-0013 keeps its text and gains a Revision section, because docs-check refuses a rewritten ADR (2026-12-25T13:51:05Z) (2026-12-25T13:51:05Z)
 - Backlog: 0000019 filed for evidence retention and an S3 adapter, the two row 8 items no row holds (2026-12-25T13:51:05Z) (2026-12-25T13:51:05Z)
+- Tests run: full suite: 1764 passed, 0 failed, 1 skipped guard, with REQUIRE_SANDBOX=1. Mutation: domain 96.45, application 94.90 (2026-12-25T13:55:14Z) (2026-12-25T13:55:15Z)
