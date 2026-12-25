@@ -176,6 +176,7 @@ describe("req-027-worker-controls-and-checkpoints: AC-1 human controls with an a
           role,
           workerId: WORKER,
           action: "pause",
+          reason: "role",
           correlationId: "corr-control",
         },
       ]);
@@ -444,6 +445,7 @@ describe("req-027-worker-controls-and-checkpoints: AC-3 replay", () => {
         role: "triage",
         workerId: expect.any(String),
         action: "replay",
+        reason: "role",
         correlationId: "corr-replay",
       },
     ]);

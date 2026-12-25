@@ -25,9 +25,9 @@ function spyDeps() {
   return { deps: fakeDependencies({ operators }), asked };
 }
 
-async function seed(deps: Deps): Promise<void> {
+async function seed(deps: Deps, id = "checkpoint-1"): Promise<void> {
   await deps.workers.startCheckpoint({
-    id: "checkpoint-1",
+    id,
     workerId: "worker-1",
     step: {
       kind: "triage",
@@ -41,7 +41,7 @@ async function seed(deps: Deps): Promise<void> {
     outcomeKind: null,
     errorType: null,
   });
-  await deps.workers.finishCheckpoint("checkpoint-1", {
+  await deps.workers.finishCheckpoint(id, {
     status: "finished",
     finishedAt: OLD,
     outcomeKind: "triaged",
@@ -79,6 +79,8 @@ describe("req-034-operator-directory-check: AC-1 a listed operator acts", () => 
   it("pauses, replays and prunes with no security event", async () => {
     const deps = listedDeps();
     await seed(deps);
+    // The replay keeps checkpoint-1 from pruning, so a second old checkpoint is the one to go.
+    await seed(deps, "checkpoint-2");
 
     await expect(pause(deps, listed)).resolves.toMatchObject({ kind: "applied" });
     await expect(replay(deps, listed)).resolves.toMatchObject({ kind: "ran" });

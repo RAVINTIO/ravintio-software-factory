@@ -26,6 +26,8 @@ export type {
   ModelRequest,
   ModelResponse,
   Observation,
+  DenialReason,
+  OperatorDirectory,
   ObservationEnvironment,
   ObservationStore,
   RawJourney,
@@ -79,7 +81,7 @@ export { DEFAULT_JOURNEY_TIMEOUT_MS, runDiscovery } from "./discovery.ts";
 export type { RunDiscoveryCommand, RunDiscoveryOutcome } from "./discovery.ts";
 export { triageFinding } from "./triage.ts";
 export type { TriageFindingCommand, TriageFindingOutcome } from "./triage.ts";
-export { MODEL_FAILURE_CATEGORIES, SECURITY_EVENT_KINDS } from "./ports.ts";
+export { DENIAL_REASONS, MODEL_FAILURE_CATEGORIES, SECURITY_EVENT_KINDS } from "./ports.ts";
 export { callModel } from "./model-call.ts";
 export type { CallModelCommand, CallModelOutcome, ModelGatewayConfig } from "./model-call.ts";
 export { fixFinding } from "./fix-finding.ts";

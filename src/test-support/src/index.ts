@@ -11,6 +11,7 @@ export { InMemoryLeaseStore } from "./in-memory-lease-store.ts";
 export { InMemoryModelCallStore } from "./in-memory-model-call-store.ts";
 export { ScriptedModelProvider } from "./scripted-model-provider.ts";
 export { InMemoryObservationStore } from "./in-memory-observation-store.ts";
+export { InMemoryOperatorDirectory } from "./in-memory-operator-directory.ts";
 export { InMemoryTriageStore } from "./in-memory-triage-store.ts";
 export { InMemoryWorkerStore } from "./in-memory-worker-store.ts";
 export { RecordingSecuritySink } from "./recording-security-sink.ts";

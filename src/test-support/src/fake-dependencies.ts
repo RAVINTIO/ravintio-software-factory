@@ -1,4 +1,4 @@
-import type { Dependencies } from "@ravintio/application";
+import type { Dependencies, OperatorDirectory } from "@ravintio/application";
 import { FakeJourneyRunner } from "./fake-journey-runner.ts";
 import { FakeFixWorkspaceFactory } from "./fake-fix-workspace.ts";
 import { FakePullRequestHost } from "./fake-pull-request-host.ts";
@@ -10,6 +10,7 @@ import { InMemoryFindingStore } from "./in-memory-finding-store.ts";
 import { InMemoryLeaseStore } from "./in-memory-lease-store.ts";
 import { InMemoryModelCallStore } from "./in-memory-model-call-store.ts";
 import { InMemoryObservationStore } from "./in-memory-observation-store.ts";
+import { InMemoryOperatorDirectory } from "./in-memory-operator-directory.ts";
 import { InMemoryTriageStore } from "./in-memory-triage-store.ts";
 import { InMemoryWorkerStore } from "./in-memory-worker-store.ts";
 import { RecordingSecuritySink } from "./recording-security-sink.ts";
@@ -19,7 +20,7 @@ import { SequentialIds } from "./sequential-ids.ts";
 
 export const FIXED_TIME = "2026-01-01T00:00:00.000Z";
 
-export function fakeDependencies(): Dependencies & {
+export function fakeDependencies(overrides: { operators?: OperatorDirectory } = {}): Dependencies & {
   store: InMemoryFindingStore;
   ids: SequentialIds;
   security: RecordingSecuritySink;
@@ -55,5 +56,6 @@ export function fakeDependencies(): Dependencies & {
     pullRequests: new FakePullRequestHost(),
     telemetry: new RecordingTelemetry(),
     workers: new InMemoryWorkerStore(),
+    operators: overrides.operators ?? new InMemoryOperatorDirectory(["operator-1"]),
   };
 }

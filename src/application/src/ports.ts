@@ -52,6 +52,14 @@ export const SECURITY_EVENT_KINDS = [
   "denied-worker-control", "denied-transition", "blocked-request", "denied-model-call", "denied-checkpoint-prune",
 ] as const;
 
+export const DENIAL_REASONS = ["role", "unregistered-operator"] as const;
+export type DenialReason = (typeof DENIAL_REASONS)[number];
+
+export type OperatorDirectory = {
+  // True when the directory lists this exact actor id.
+  isOperator(actorId: string): Promise<boolean>;
+};
+
 export type SecurityEvent =
   | {
       readonly kind: "denied-worker-control";
@@ -60,6 +68,7 @@ export type SecurityEvent =
       readonly role: Role;
       readonly workerId: string;
       readonly action: WorkerCommand | "replay";
+      readonly reason: DenialReason;
       readonly correlationId: string;
     }
   | {
@@ -94,6 +103,7 @@ export type SecurityEvent =
       readonly occurredAt: string;
       readonly actorId: string;
       readonly role: Role;
+      readonly reason: DenialReason;
       readonly correlationId: string;
     };
 
@@ -205,6 +215,7 @@ export type Dependencies = {
   readonly pullRequests: PullRequestHost;
   readonly telemetry: Telemetry;
   readonly workers: WorkerStore;
+  readonly operators: OperatorDirectory;
 };
 
 export type RecordCandidateCommand = {
