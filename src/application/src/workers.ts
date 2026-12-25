@@ -1,6 +1,7 @@
 // req-027: human worker controls, the step gate with checkpoints, and checkpoint replay.
 import {
   decideWorkerControl,
+  hasCredential,
   isWorkerCommand,
   mayStartStep,
   type Role,
@@ -212,6 +213,7 @@ export async function runWorkerStep(deps: Dependencies, command: RunWorkerStepCo
   const blank = blankField({ workerId, correlationId, ...(replayOf === undefined ? {} : { replayOf }) });
   if (blank !== undefined) return invalid(`${blank} must not be blank`);
   if (carriesCredential(step)) return invalid("workspace.remoteUrl must not carry a user name or password");
+  if (hasCredential(JSON.stringify(step.command))) return invalid("the step command holds a credential");
 
   const attributes = {
     "worker.id": workerId,

@@ -39,7 +39,7 @@ export type {
   LatestSelection,
   SelectionRationale,
 } from "./selection.ts";
-export { redactHeaders, redactText, redactUrl } from "./redaction.ts";
+export { hasCredential, redactHeaders, redactText, redactUrl } from "./redaction.ts";
 export type { Redacted } from "./redaction.ts";
 export {
   DEFAULT_EVIDENCE_LIMITS,

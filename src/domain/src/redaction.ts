@@ -29,6 +29,9 @@ const KEY_PATTERN =
   /\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{22,}|sk-(?:ant-)?[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|xox[abprs]-[A-Za-z0-9-]{10,})/g;
 const EMAIL_PATTERN = /(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
 
+// A route with a query, at the start of the text or after a double quote, as inside JSON. Captures the query.
+const ROUTE_QUERY_PATTERN = /(?<=^|")\/[^\s"'<>?#]*(\?[^\s"'<>#]*)/g;
+
 const HTTP_PROTOCOLS: ReadonlySet<string> = new Set(["http:", "https:"]);
 
 // Replaces every match of pattern with a fixed replacement and returns the count.
@@ -142,6 +145,25 @@ export function redactText(input: string): Redacted<string> {
   });
   const rest = redactSecretTokens(withUrlsRedacted);
   return { value: rest.value, redactions: urlRedactions + rest.redactions };
+}
+
+function hasSecretQueryName(search: string): boolean {
+  return splitQueryPairs(search).some((pair) => redactQueryPair(pair).redacted);
+}
+
+function isCredentialUrl(input: string): boolean {
+  if (!URL.canParse(input)) return false;
+  const url = new URL(input);
+  return hasUserInfo(url) || hasSecretQueryName(url.search);
+}
+
+// Detection rule. String search ignores the global flag, so no match position carries over between calls.
+export function hasCredential(input: string): boolean {
+  return (
+    [JWT_PATTERN, KEY_PATTERN, BEARER_PATTERN].some((pattern) => input.search(pattern) !== -1) ||
+    (input.match(URL_PATTERN) ?? []).some(isCredentialUrl) ||
+    [...input.matchAll(ROUTE_QUERY_PATTERN)].some((match) => hasSecretQueryName(match[1] ?? ""))
+  );
 }
 
 // Header rule. Redacts the value of each listed header name and runs the other values through redactText.
