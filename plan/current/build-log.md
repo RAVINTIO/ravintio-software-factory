@@ -52,3 +52,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (cross-session continuity): security events and kept checkpoints survive a restart. Retention keeps a checkpoint that a newer replay names [source: agent] (2026-12-25T11:15:40Z)
 - Scope Lock (error path): a planted key fails the scan. A step with a credential gets invalid-command, and a non-human prune gets denied [source: agent] (2026-12-25T11:15:40Z)
 - Scope Lock complete. All four scenario paths captured (2026-12-25T11:15:40Z)
+- Design confirmed: agent (2026-12-25T11:17:12Z)
+- Run speed: standard (2026-12-25T11:17:12Z)
