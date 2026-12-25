@@ -35,3 +35,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Baseline: clean clone of 63a77f1 started, output at the scratchpad baseline-8.log (2026-12-25T10:32:00Z)
+- Baseline: restarted after PostgreSQL came back up, same output path (2026-12-25T10:32:13Z)
