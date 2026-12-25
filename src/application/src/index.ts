@@ -87,7 +87,7 @@ export { SECURITY_EVENT_LIMIT, securityEventSubject } from "./security-events.ts
 export { SECURITY_EVENT_RETENTION_DAYS, pruneSecurityEvents } from "./security-retention.ts";
 export type { PruneSecurityEventsCommand, PruneSecurityEventsOutcome } from "./security-retention.ts";
 export type { CallModelCommand, CallModelOutcome, ModelGatewayConfig } from "./model-call.ts";
-export { fixFinding } from "./fix-finding.ts";
+export { TRANSIENT_MODEL_FAILURES, fixFinding } from "./fix-finding.ts";
 export type { FixFindingCommand, FixFindingOutcome, FixStage } from "./fix-finding.ts";
 export { COUNTER_NAMES, HISTOGRAM_NAMES, SPAN_NAMES, TELEMETRY_ATTRIBUTE_KEYS, telemetryAttributes } from "./telemetry.ts";
 export type { CounterName, HistogramName, SpanName } from "./telemetry.ts";

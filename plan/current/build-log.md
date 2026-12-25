@@ -86,3 +86,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U2 (2026-12-25T13:03:26Z)
+- GREEN: U2 (2026-12-25T13:03:56Z)
+- Done: U2 (code, primary, low, 2026-12-25T13:03:56Z)
+- Tests run: REQ-041: src/application/test/test-req-024-fix-run.test.ts, 57 passed (2026-12-25T13:03:56Z)
