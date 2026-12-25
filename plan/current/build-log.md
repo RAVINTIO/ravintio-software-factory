@@ -51,3 +51,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock complete. All four scenario paths captured (2026-12-25T12:21:46Z)
 - Design confirmed: agent (2026-12-25T12:22:47Z)
 - Run speed: standard (2026-12-25T12:22:47Z)
+- Baseline check: 1612 passed, 1 skipped guard, 0 failed on 75971aa. Mutation: domain 96.62, application 94.67 (2026-12-25T12:22:56Z)
+- Complete: P0 (2026-12-25T12:22:56Z)
