@@ -1,11 +1,11 @@
 ---
-title: "ADR 0033: A human-only prune removes security events older than 90 days or more"
+title: "ADR 0033: A human-only prune removes security events at least 90 days old"
 summary: "pruneSecurityEvents needs the human role and a listed operator, keeps every event younger than 90 days, and widens the kind check for its denial event."
 status: "proposed"
 component: "application"
 version: "0.11.0"
 ---
-# ADR-0033 - A human-only prune removes security events older than 90 days or more
+# ADR-0033 - A human-only prune removes security events at least 90 days old
 
 **Feature:** 0000015-denial-limits-and-ci-pins
 **Component:** application

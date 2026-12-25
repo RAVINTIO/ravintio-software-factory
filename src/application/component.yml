@@ -31,7 +31,7 @@ responsibilities:
   - "Deny a human actor that the OperatorDirectory port does not list"
   - "Deny a model call once spend in the window reaches the limit"
   - "Store at most 100 security events for each subject in 60 minutes, and count the rest"
-  - "Prune security events older than 90 days or more for a listed human operator"
+  - "Let a listed human operator prune security events older than a set age of 90 to 3650 days"
 
 exceptions:
   - "No direct storage, network, or browser access. Only the two command scripts read files or write output"

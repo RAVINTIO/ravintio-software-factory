@@ -31,7 +31,7 @@ ADR-0027 installs gitleaks in CI with `go install`. The runner image sets the Go
 | Pin Go with `actions/setup-go` | Keeps `go install` | One more action to pin, and a build on each run | The archive check is shorter and pins the exact bytes |
 | Pin the toolchain with `GOTOOLCHAIN` | One variable | Still builds from source on each run | Same as above |
 | Make the pull request run incremental and the weekly run full | Faster pull requests | Needs a cached incremental file | The full run fits in the 10-minute job today |
-| Mutate every component weekly | Wider coverage | The adapter and browser tests need PostgreSQL and Chromium in the mutant runs | The north star asks for mutation of workflow, policy, and dedup logic, which domain and application hold |
+| Mutate every component weekly | Wider coverage | The adapter and browser tests need PostgreSQL and Chromium in the mutant runs | Brief section 12 asks for mutation of workflow, policy, and dedup logic, which domain and application hold |
 
 ## Consequences
 
@@ -41,4 +41,4 @@ ADR-0027 installs gitleaks in CI with `go install`. The runner image sets the Go
 
 **Negative:**
 - A gitleaks upgrade needs a new version and a new checksum together.
-- A failed scheduled run reports only to the repository owners.
+- GitHub reports a failed scheduled run only to the person who last changed the schedule.

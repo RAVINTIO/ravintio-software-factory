@@ -20,5 +20,5 @@ version: "0.11.0"
 | R-048 | technical | Concurrent events for one subject each pass the count | medium | low | The overshoot equals the events in flight. A test pins the limit for serial writes | open |
 | R-049 | technical | The kind check replacement fails on a stored row | low | medium | The new check allows every old kind. The migration test runs on PostgreSQL | open |
 | R-050 | security | A replaced gitleaks archive runs in CI | low | high | CI checks the archive against the SHA-256 from the release checksums file | open |
-| R-051 | operational | The weekly campaign fails and nobody looks | medium | low | GitHub reports the failed scheduled run to the repository owners | open |
+| R-051 | operational | The weekly campaign fails and nobody looks | medium | low | GitHub tells the person who last changed the schedule. Row 15 alert rules can watch the run | open |
 | R-052 | compliance | gitleaks `v8.30.1` falls behind the current release | medium | low | Assumption A-009. A later row bumps the pin with a new checksum | open |

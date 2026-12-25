@@ -37,7 +37,7 @@ No critical or high finding is open. The run closes feature 9 findings S-001 and
 | R-048 concurrent events pass the count | mitigated, as S-002 |
 | R-049 the kind check replacement fails | mitigated. The migration ran on a stored row |
 | R-050 a replaced gitleaks archive | mitigated, as S-005 |
-| R-051 the weekly campaign fails unseen | open. GitHub reports it to the owners |
+| R-051 the weekly campaign fails unseen | open. GitHub tells the person who last changed the schedule |
 | R-052 the gitleaks pin falls behind | open, as assumption A-009 |
 
 ## Top actions before production
