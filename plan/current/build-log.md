@@ -100,3 +100,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: REQ-033 (2026-12-25T11:23:45Z)
 - Tests run: REQ-033: quality-gates, 5 passed and 1 skipped guard. Domain req-001 toolchain passed. pnpm secrets: no leaks (2026-12-25T11:23:45Z)
 - Done: REQ-033 (code, inline, low, 2026-12-25T11:23:45Z)
+- Deviation: six items that docs deferred to row 9 now sit on rows 10, 13, and 14. The component docs name the new rows (2026-12-25T11:24:20Z)
