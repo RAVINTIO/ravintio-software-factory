@@ -101,3 +101,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: REQ-035 (2026-12-25T11:58:29Z)
 - Tests run: REQ-035: domain req-035 40 passed, adapters req-035 3 passed. Design wording: isOperator resolves to a boolean (2026-12-25T11:58:29Z)
 - Done: REQ-035 (code, sonnet, low, 2026-12-25T11:58:29Z)
+- GREEN: REQ-036 (2026-12-25T11:58:30Z)
+- Tests run: REQ-036: req-036, req-020, req-024, req-027, req-028, req-030, and req-007 files, 295 passed. tsc clean (2026-12-25T11:58:30Z)
+- Done: REQ-036 (code, sonnet, low, 2026-12-25T11:58:30Z)

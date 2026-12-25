@@ -424,6 +424,8 @@ export type ModelCallStore = {
   get(id: string): Promise<ModelCall | undefined>;
   // startedAt ascending, ties by id.
   forCorrelation(correlationId: string): Promise<readonly ModelCall[]>;
+  // Sum of estimatedCostUsd for calls whose startedAt is at or after `since`, rounded to 6 decimal places.
+  spentSince(since: string): Promise<number>;
 };
 
 export type WorkspaceSpec = {

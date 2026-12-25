@@ -100,4 +100,12 @@ export class PostgresModelCallStore implements ModelCallStore {
     );
     return result.rows.map(toModelCall);
   }
+
+  async spentSince(since: string): Promise<number> {
+    const result = await this.pool.query<{ spent: string }>(
+      "SELECT round(coalesce(sum(estimated_cost_usd), 0), 6)::text AS spent FROM model_calls WHERE started_at >= $1",
+      [since],
+    );
+    return Number(result.rows[0]?.spent);
+  }
 }

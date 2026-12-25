@@ -56,7 +56,7 @@ const modelCommand = (untrusted: string) => ({
   actorId: "worker-fixer",
   role: "fixer" as const,
   correlationId: "corr-1",
-  config: { modelId: "test-model", pricing: { inputPerMillionUsd: 4, outputPerMillionUsd: 20 } },
+  config: { modelId: "test-model", pricing: { inputPerMillionUsd: 4, outputPerMillionUsd: 20 }, spendLimit: { limitUsd: 100, windowHours: 24 } },
 });
 
 const completedReply = { kind: "completed" as const, text: JSON.stringify({ summary: SENTENCE, refused: false }), inputTokens: 1234, outputTokens: 567 };
@@ -98,6 +98,7 @@ describe("req-028-telemetry: names and attribute keys", () => {
       "ravintio.finding.transitions",
       "ravintio.model.calls",
       "ravintio.model.tokens",
+      "ravintio.model.spend_denials",
       "ravintio.browser.sessions",
       "ravintio.browser.blocked_requests",
       "ravintio.security.events",
