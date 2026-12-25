@@ -100,3 +100,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U4 (code, sonnet, low, 2026-12-25T13:12:41Z)
 - Deviation: REQ-043 found that redactText missed a route credential after white space. redaction.ts now redacts it, and HOSTILE_INPUTS holds one (2026-12-25T13:12:41Z)
 - Tests run: REQ-043: test-req-043-worker-security, test-req-011-redaction-rules, 54 passed (2026-12-25T13:12:41Z)
+- GREEN: U3 (2026-12-25T13:12:41Z)
+- Done: U3 (code, sonnet, low, 2026-12-25T13:12:41Z)
+- Deviation: REQ-042 found that a crash after the triage claim left the finding stuck. triageFinding now resumes its own claim (ADR-0038) (2026-12-25T13:12:41Z)
+- Tests run: REQ-042: test-req-042-worker-resilience and the application suite, 365 passed (2026-12-25T13:12:41Z)

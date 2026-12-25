@@ -43,6 +43,7 @@
 | [ADR-0035](adr/0035-oxlint-with-type-aware-rules.md) | oxlint with type-aware rules runs in the check | proposed |
 | [ADR-0036](adr/0036-transient-model-failures-keep-fix-in-progress.md) | A transient model failure keeps a fix in progress | proposed |
 | [ADR-0037](adr/0037-fault-and-hostile-input-fixtures.md) | Shared fault and hostile-input fixtures test each worker | proposed |
+| [ADR-0038](adr/0038-triage-resumes-its-own-interrupted-claim.md) | Triage resumes its own interrupted claim | proposed |
 
 ## Status key
 

@@ -38,7 +38,12 @@ export async function triageFinding(deps: Dependencies, command: TriageFindingCo
   if (finding === undefined) return { kind: "not-found", findingId };
   const signal = await deps.signals.get(findingId);
   if (signal === undefined) return { kind: "no-signal", findingId };
-  if (finding.state !== "Candidate") return { kind: "not-candidate", findingId, state: finding.state };
+  // Every triage path records a decision. Its own claim with no decision means a crash after the claim.
+  const interrupted =
+    finding.state === "Triaging" &&
+    (await deps.store.outcomeFor(`triage:claim:${findingId}`)) !== undefined &&
+    (await deps.triage.decisions(findingId)).length === 0;
+  if (finding.state !== "Candidate" && !interrupted) return { kind: "not-candidate", findingId, state: finding.state };
 
   const normalised = normaliseSignal(signal);
   const entry = entryOf(command.catalogue, signal.entryId);

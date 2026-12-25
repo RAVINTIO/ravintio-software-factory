@@ -28,15 +28,16 @@ As a maintainer, I rely on fault tests for each worker, so crashes, duplicates, 
 `src/application/test/test-req-042-worker-resilience.test.ts` covers each worker:
 
 - Discovery: a journey timeout records the partial observation, and a store write that throws on the first call leaves no half-made finding.
-- Triage: a duplicate delivery of one step makes one decision, and a crash after the transition gives the same state on replay.
+- Triage: a duplicate delivery of one step makes one decision. A crash after its own claim resumes on replay and records one decision.
+- `triageFinding` resumes a Triaging finding when the store holds its `triage:claim:{findingId}` outcome and no decision exists (ADR-0038).
 - Fix: a model timeout keeps InProgress, a pull request create that throws frees the lease, and a replay reuses the open pull request.
 
 ## Acceptance Criteria
 
 - [ ] AC-1: a fault fires once on its call
-  - Given `faultyDependencies` with a `throws` fault on `store.append` at call 2
-  - When the caller calls `store.append` three times
-  - Then the first and third calls reach the base store, the second throws, and `calls("store", "append")` gives 3
+  - Given `faultyDependencies` with a `throws` fault on `store.commit` at call 2
+  - When the caller calls `store.commit` three times
+  - Then the first and third calls reach the base store, the second throws, and `calls("store", "commit")` gives 3
 - [ ] AC-2: a bad target fails at build
   - Given a fault on port `store` and method `missing`
   - When `faultyDependencies` builds
