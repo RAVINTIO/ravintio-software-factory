@@ -30,4 +30,5 @@ export {
 } from "./contracts.ts";
 export { modelCallSpendContract } from "./spend-contract.ts";
 export { securityEventStoreContract } from "./security-event-store-contract.ts";
+export { securityEventLimitContract } from "./security-event-limit-contract.ts";
 export { EXAMPLE_CATALOGUE_PATH, exampleCatalogueText } from "./fixtures.ts";

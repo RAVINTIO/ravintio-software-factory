@@ -102,6 +102,7 @@ describe("req-028-telemetry: names and attribute keys", () => {
       "ravintio.browser.sessions",
       "ravintio.browser.blocked_requests",
       "ravintio.security.events",
+      "ravintio.security.suppressed_events",
       "ravintio.worker.checkpoints.pruned",
     ]);
     expect([...HISTOGRAM_NAMES]).toEqual(["ravintio.worker.step.duration", "ravintio.model.cost"]);

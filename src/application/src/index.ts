@@ -83,6 +83,7 @@ export { triageFinding } from "./triage.ts";
 export type { TriageFindingCommand, TriageFindingOutcome } from "./triage.ts";
 export { DENIAL_REASONS, MODEL_FAILURE_CATEGORIES, SECURITY_EVENT_KINDS } from "./ports.ts";
 export { callModel, SPEND_LIMIT_REASON } from "./model-call.ts";
+export { SECURITY_EVENT_LIMIT, securityEventSubject } from "./security-events.ts";
 export type { CallModelCommand, CallModelOutcome, ModelGatewayConfig } from "./model-call.ts";
 export { fixFinding } from "./fix-finding.ts";
 export type { FixFindingCommand, FixFindingOutcome, FixStage } from "./fix-finding.ts";

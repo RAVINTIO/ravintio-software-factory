@@ -1,4 +1,5 @@
 import { redactUrl } from "@ravintio/domain";
+import { SECURITY_EVENT_LIMIT, securityEventSubject } from "./security-events.ts";
 import type { Dependencies, JourneyRequest, RawJourney, SecurityEvent, TelemetryAttributes, TelemetryValue } from "./ports.ts";
 
 export const SPAN_NAMES = Object.freeze([
@@ -16,6 +17,7 @@ export const COUNTER_NAMES = Object.freeze([
   "ravintio.browser.sessions",
   "ravintio.browser.blocked_requests",
   "ravintio.security.events",
+  "ravintio.security.suppressed_events",
   "ravintio.worker.checkpoints.pruned",
 ] as const);
 export type CounterName = (typeof COUNTER_NAMES)[number];
@@ -50,10 +52,20 @@ export function telemetryAttributes(input: Readonly<Record<string, unknown>>): T
   return kept;
 }
 
+const MINUTE_MS = 60_000;
+
+// Stores the event unless its subject already holds the limit in the window. A dropped event still counts.
 export async function recordSecurityEvent(deps: Dependencies, event: SecurityEvent): Promise<void> {
   const safe = event.kind === "blocked-request" ? { ...event, url: redactUrl(event.url).value } : event;
-  await deps.security.record(safe);
-  deps.telemetry.count("ravintio.security.events", 1, telemetryAttributes({ "security.kind": event.kind }));
+  const subject = securityEventSubject(safe);
+  const since = new Date(Date.parse(deps.clock.now()) - SECURITY_EVENT_LIMIT.windowMinutes * MINUTE_MS).toISOString();
+  const attributes = telemetryAttributes({ "security.kind": event.kind });
+  if ((await deps.security.countSince(subject, since)) >= SECURITY_EVENT_LIMIT.maxPerSubject) {
+    deps.telemetry.count("ravintio.security.suppressed_events", 1, attributes);
+    return;
+  }
+  await deps.security.record(safe, subject);
+  deps.telemetry.count("ravintio.security.events", 1, attributes);
 }
 
 export async function runJourney(deps: Dependencies, request: JourneyRequest, correlationId: string): Promise<RawJourney> {

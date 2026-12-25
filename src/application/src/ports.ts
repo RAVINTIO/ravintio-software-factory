@@ -135,7 +135,9 @@ export type IdGenerator = {
 };
 
 export type SecurityEventSink = {
-  record(event: SecurityEvent): Promise<void>;
+  record(event: SecurityEvent, subject: string): Promise<void>;
+  // Events with this subject whose occurredAt is at or after `since`.
+  countSince(subject: string, since: string): Promise<number>;
 };
 
 export type SecurityEventStore = SecurityEventSink & {
