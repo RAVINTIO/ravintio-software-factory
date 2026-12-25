@@ -16,9 +16,9 @@ The north star asks for an audit trail that a hostile input cannot flood. Today 
 
 | Feature | User Stories | Priority | Wave |
 |---------|-------------|----------|------|
-| Denial record limit | As a security reviewer, I rely on a limit of stored events for each subject, so that a flood of denials cannot fill the store | must-have | 1 |
+| Denial record limit | As a security reviewer, I rely on a limit of stored events for each subject, so a flood cannot fill the store | must-have | 1 |
 | Event retention | As an operator, I prune security events older than a set age, so that the store stops growing | must-have | 1 |
-| CI pins and campaign | As a maintainer, I rely on CI to check the gitleaks archive and run mutation weekly, so that the gates stay trustworthy | must-have | 1 |
+| CI pins and campaign | As a maintainer, I rely on CI to check the gitleaks archive and run mutation weekly, so the gates stay sound | must-have | 1 |
 
 ## Target Architecture
 
