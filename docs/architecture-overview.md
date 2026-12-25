@@ -4,7 +4,7 @@
 
 ## System Summary
 
-The system discovers, triages, and prepares fixes for customer-visible web defects. Its core is a finding state machine and the use cases that apply it. PostgreSQL adapters keep workflow data durable. A versioned catalogue lists the approved journeys and hosts. A scoring rule picks the next journey, viewport, and browser to test. A Chromium runner loads the journey and blocks every host that the catalogue entry does not allow. Application redacts and bounds the evidence before it stores it. Discovery records one Candidate for each signal in the evidence. Triage merges repeats under a versioned key and promotes a finding to Ready by a versioned policy. A model gateway checks the caller and the input of each model call, checks the output against a versioned prompt contract, and records the call. The fixer reproduces a Ready finding and asks the model for one source change and one test. A fixed policy and a regression proof check the change. The fixer then opens one pull request for each finding. A human controls each worker, and a worker gate checkpoints each step it runs. Use cases emit spans and metrics to OpenTelemetry.
+The system discovers, triages, and prepares fixes for customer-visible web defects. Its core is a finding state machine. PostgreSQL keeps data durable. A versioned catalogue lists the approved journeys and hosts. A scoring rule picks the next journey, viewport, and browser to test. Chromium loads the journey and blocks hosts outside its catalogue entry. Application redacts and bounds evidence before storage. Discovery records one Candidate for each signal. Triage merges repeats under a versioned key and promotes a finding to Ready by a versioned policy. A model gateway checks each model call and its output, then records the call. The fixer reproduces a Ready finding and asks the model for one source change and one test. A fixed policy and a regression proof check the change. The fixer then opens one pull request for each finding. A human controls each worker, and a worker gate checkpoints each step it runs. The gate refuses a step whose command holds a credential. Use cases emit spans and metrics to OpenTelemetry.
 
 ## Components
 
@@ -18,15 +18,19 @@ The system discovers, triages, and prepares fixes for customer-visible web defec
 | model-gateway | library | Implements the model provider port with the official Claude SDK | active |
 | repository | library | Implements the fix workspace port with git and the pull request host port with the GitHub REST API | active |
 | observability | library | Implements the telemetry port on the OpenTelemetry API | active |
+| quality-gates | tests only | Tests the secret scan | active |
 
 ## Communication Patterns
 
 ```mermaid
 flowchart LR
     W[worker or demo] -->|use case call| A[application]
-    H[human operator] -->|controlWorker, replayCheckpoint| A
-    A -->|decideWorkerControl, mayStartStep| D
-    A -->|WorkerStore| P
+    H[human operator] -->|controlWorker, replayCheckpoint, pruneCheckpoints| A
+    A -->|decideWorkerControl, mayStartStep, hasCredential| D
+    A -->|WorkerStore, pruneCheckpoints| P
+    A -->|record security events| ES[SecurityEventStore]
+    T -.implements.-> ES
+    G -.implements.-> ES
     A -->|Telemetry| O[observability]
     O -->|OpenTelemetry API| SDK[operator's SDK and exporter]
     A -->|decideTransition, createCandidate| D[domain]
@@ -42,7 +46,7 @@ flowchart LR
     A -->|JourneyRunner| B[browser]
     B -->|Chromium, allowed hosts only| S[staging site]
     C[coverage catalogue JSON] -->|parseCatalogue| D
-    A -->|FindingStore, LeaseStore, CoverageSelectionStore, ObservationStore, EvidenceStore, FindingSignalStore, TriageStore, ModelCallStore, Clock, IdGenerator, SecurityEventSink| P[port adapters]
+    A -->|FindingStore, LeaseStore, CoverageSelectionStore, ObservationStore, EvidenceStore, FindingSignalStore, TriageStore, ModelCallStore, Clock, IdGenerator| P[port adapters]
     T[test-support] -.implements.-> P
     G[adapters] -.implements.-> P
     G -->|SQL| DB[(PostgreSQL)]
@@ -53,7 +57,7 @@ flowchart LR
 
 | Data Store | Owner | Consumers |
 |------------|-------|-----------|
-| Findings, transition events, idempotency records, work leases, coverage selections, observations, finding signals, dedup keys, triage decisions, model calls, worker controls, control events, worker checkpoints | application | adapters stores them through the ports |
+| Findings, events, idempotency records, work leases, coverage selections, observations, finding signals, dedup keys, triage decisions, model calls, worker controls, control events, worker checkpoints, security events | application | adapters stores them through the ports |
 
 ## External Dependencies
 
@@ -67,20 +71,21 @@ flowchart LR
 | `@anthropic-ai/sdk` 1.23 and the Claude Messages API | npm and API, runtime | model-gateway |
 | `git` and the GitHub REST API pulls endpoint | program and API, runtime | repository |
 | `@opentelemetry/api` 1.10 | npm, runtime | observability |
+| gitleaks 8 | program, local and CI | quality-gates |
 
 Evidence files live in a folder that a worker passes to `FileEvidenceStore`. Application owns them.
 
 ## Key Architectural Decisions
 
-- [ADR-0001](adr/0001-roadmap-split.md): the roadmap ships nine vertical slices.
-- [ADR-0002](adr/0002-typescript-node-toolchain.md): TypeScript 7 runs on Node 26 through type stripping, with pnpm, Vitest, and StrykerJS.
-- [ADR-0003](adr/0003-component-layout.md) and [ADR-0004](adr/0004-finding-data-ownership.md): brief packages live as components under `src/`. The application component owns finding state and events.
-- [ADR-0006](adr/0006-postgres-with-pg-and-sql-migrations.md) and [ADR-0007](adr/0007-adapters-component.md): an adapters component reaches PostgreSQL through `pg` with plain SQL migrations.
+- [ADR-0001](adr/0001-roadmap-split.md) and [ADR-0002](adr/0002-typescript-node-toolchain.md): vertical slices, on TypeScript 7 and Node 26.
+- [ADR-0003](adr/0003-component-layout.md) and [ADR-0004](adr/0004-finding-data-ownership.md): packages are components under `src/`. Application owns finding state and events.
+- [ADR-0006](adr/0006-postgres-with-pg-and-sql-migrations.md) and [ADR-0007](adr/0007-adapters-component.md): adapters use `pg` and SQL migrations.
 - [ADR-0008](adr/0008-work-lease-model.md): a work lease with a token and an expiry guards each finding.
-- [ADR-0009](adr/0009-coverage-catalogue-format.md): the catalogue is one JSON file, checked by a domain parser with no schema library. [ADR-0010](adr/0010-coverage-selection-scoring.md) and [ADR-0011](adr/0011-coverage-selection-records.md): selection scores each combination by priority and staleness. Application records each selection.
+- [ADR-0009](adr/0009-coverage-catalogue-format.md): a domain parser checks one JSON catalogue. [ADR-0010](adr/0010-coverage-selection-scoring.md) and [ADR-0011](adr/0011-coverage-selection-records.md): selection scores priority and staleness, and application records it.
 - [ADR-0012](adr/0012-browser-component-with-playwright-chromium.md): a browser component runs Playwright Chromium.
-- [ADR-0013](adr/0013-content-addressed-file-evidence-store.md) and [ADR-0014](adr/0014-redact-and-bound-before-storage.md): evidence passes redaction and bounds, then each artefact lives under its SHA-256 digest.
-- [ADR-0015](adr/0015-discovery-records-one-candidate-per-signal.md), [ADR-0016](adr/0016-versioned-dedup-key.md), and [ADR-0017](adr/0017-triage-policy-v1.md): discovery records one Candidate for each signal. Triage keys repeats by a versioned basis and decides by a versioned policy.
-- [ADR-0018](adr/0018-model-gateway-component-with-claude-sdk.md), [ADR-0019](adr/0019-model-output-contract.md), and [ADR-0020](adr/0020-model-call-records.md): a model-gateway component holds provider adapters behind a port. Domain code checks each output against a versioned prompt contract. Application records each call.
+- [ADR-0013](adr/0013-content-addressed-file-evidence-store.md) and [ADR-0014](adr/0014-redact-and-bound-before-storage.md): redacted, bounded artefacts live under SHA-256 digests.
+- [ADR-0015](adr/0015-discovery-records-one-candidate-per-signal.md), [ADR-0016](adr/0016-versioned-dedup-key.md), and [ADR-0017](adr/0017-triage-policy-v1.md): one Candidate for each signal, merged and triaged by versioned rules.
+- [ADR-0018](adr/0018-model-gateway-component-with-claude-sdk.md), [ADR-0019](adr/0019-model-output-contract.md), and [ADR-0020](adr/0020-model-call-records.md): a gateway holds providers, domain checks output, application records calls.
 - [ADR-0021](adr/0021-repository-component-with-git-and-rest.md), [ADR-0022](adr/0022-fix-proposal-and-regression-proof.md), and [ADR-0023](adr/0023-one-branch-and-pull-request-per-finding.md): a repository component reaches git and GitHub. A fix proposal names one source file and one test, and a regression proof gates it. Each finding gets one branch and one pull request.
 - [ADR-0024](adr/0024-worker-controls-and-step-checkpoints.md), [ADR-0025](adr/0025-telemetry-port-on-the-opentelemetry-api.md), and [ADR-0026](adr/0026-additive-worker-tables.md): a stored state controls each worker, and a gate checkpoints every step. Telemetry passes an attribute allowlist on the OpenTelemetry API. Application owns three additive tables.
+- [ADR-0027](adr/0027-gitleaks-secret-scan.md), [ADR-0028](adr/0028-refuse-credentials-in-steps-and-prune-checkpoints.md), and [ADR-0029](adr/0029-durable-security-events.md): scan history, refuse credentials, and keep security events.

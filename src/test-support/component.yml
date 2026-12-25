@@ -2,7 +2,7 @@
 id: "test-support"
 name: "Test support"
 feature: "0000001-walking-skeleton"
-version: "0.8.0"
+version: "0.9.0"
 status: "active"
 type: "component-pack"
 domain: "defect-workflow"
@@ -19,6 +19,7 @@ responsibilities:
   - "Store contract suites and the example catalogue"
   - "Fake fix workspace factory and fake pull request host"
   - "In-memory WorkerStore and recording telemetry"
+  - "Security event store contract suite, met by the recording security sink"
 
 exceptions:
   - "Never used in production code paths"
@@ -71,7 +72,7 @@ quality:
     integration: 0
     e2e: 0
   techDebt:
-    - "ESLint waits for typescript-eslint support of TypeScript 7, roadmap row 9"
+    - "ESLint waits for typescript-eslint support of TypeScript 7, roadmap row 10"
   quirks: []
 
 pipeline:
@@ -81,7 +82,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-12-21T08:22:14Z"
-  updatedAt: "2026-12-25T10:53:38Z"
+  updatedAt: "2026-12-25T11:26:18Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-implement"

@@ -15,8 +15,9 @@ Import from `@ravintio/application`.
 | `runDiscovery(deps, command)` | timeout range, `selectNextCoverage`, the runner for Chromium only, one security event per blocked request, `recordObservation` |
 | `checkCatalogueText(text)` | JSON parse, then `parseCatalogue`. Returns the exit code and output lines of `pnpm catalogue:check` |
 | `controlWorker(deps, command)` | blank field or unknown command, human role, `decideWorkerControl` on the stored state, guarded `applyControl` |
-| `runWorkerStep(deps, command)` | blank field, credential in a fix remote URL, `mayStartStep`, started checkpoint, the step, finished checkpoint |
+| `runWorkerStep(deps, command)` | blank field, credential in a fix remote URL, credential in the step command, `mayStartStep`, started checkpoint, the step, finished checkpoint |
 | `replayCheckpoint(deps, command)` | blank field, human role, known checkpoint, then `runWorkerStep` with the stored step |
+| `pruneCheckpoints(deps, command)` | blank field, days from 1 to 3650, human role, `pruneCheckpoints` on the store |
 
 ## Outcomes
 
@@ -49,11 +50,12 @@ A seen key returns the stored outcome and writes nothing. The store keeps only c
 | `FixWorkspaceFactory` | `prepare(spec)` returns a `FixWorkspace` on a fresh copy of the base branch |
 | `FixWorkspace` | `read` and `write` inside the copy, `runCheck` with exit code and timeout, `commitAndPush(branch, message)`, and `dispose` |
 | `PullRequestHost` | `findOpen(branch)` returns an open pull request or `undefined`. `open(request)` opens one |
-| `WorkerStore` | `getControl`, `applyControl(event, expectedVersion)`, `controlEvents` oldest first, `startCheckpoint`, `finishCheckpoint`, `getCheckpoint`, and `checkpoints(workerId, limit)` newest first. A stale version gives `conflict` and writes nothing |
+| `WorkerStore` | `getControl`, `applyControl(event, expectedVersion)`, `controlEvents` oldest first, `startCheckpoint`, `finishCheckpoint`, `getCheckpoint`, `checkpoints(workerId, limit)` newest first, and `pruneCheckpoints(before)`, which returns the removed count. A stale version gives `conflict` and writes nothing |
 | `Telemetry` | `span(name, attributes, run)`, `count(name, value, attributes)`, and `record(name, value, attributes)` |
 | `Clock` | `now()` returns an ISO-8601 time |
 | `IdGenerator` | `next()` returns a new finding id or lease token |
-| `SecurityEventSink` | `record(event)` stores one `denied-transition`, `blocked-request`, `denied-model-call`, or `denied-worker-control` event |
+| `SecurityEventSink` | `record(event)` stores one `denied-transition`, `blocked-request`, `denied-model-call`, `denied-worker-control`, or `denied-checkpoint-prune` event |
+| `SecurityEventStore` | A `SecurityEventSink` with `recent(limit)`, newest first by insertion order. `SECURITY_EVENT_KINDS` lists the five kinds |
 
 ## Demo
 
@@ -116,13 +118,27 @@ A control takes effect at the next step. A step that is running finishes.
 
 `runWorkerStep(deps, { workerId, step, correlationId, replayOf? })` is the gate for `discovery`, `triage`, and `fix` steps.
 
-1. A blank id gives `invalid-command`. So does a fix step whose remote URL holds a user name or password.
+1. A blank id gives `invalid-command`. So does a fix step whose remote URL holds a user name or password. So does a step whose command holds a credential, with `the step command holds a credential`. The gate never redacts a command.
 2. A worker that is not `running` gives `held` with its state. No checkpoint and no step run.
 3. The store records a `started` checkpoint with the step command.
 4. The step runs `runDiscovery`, `triageFinding`, or `fixFinding`.
 5. The checkpoint finishes with the outcome kind, and the result is `ran`. A thrown error finishes it as `failed` with the error class name, then rethrows.
 
 `replayCheckpoint(deps, { checkpointId, actorId, role, correlationId })` needs the `human` role. Another role gives `denied` with a `denied-worker-control` event, and an unknown id gives `not-found`. It reruns the stored step and sets `replayOf` on the new checkpoint. The use cases keep their idempotency keys.
+
+## Checkpoint retention
+
+`pruneCheckpoints(deps, { olderThanDays, actorId, role, correlationId })` removes old checkpoints.
+
+1. A blank actor or correlation id gives `invalid-command`. So does `olderThanDays` that is not a whole number from 1 to 3650.
+2. A role other than `human` gives `denied` and records a `denied-checkpoint-prune` security event.
+3. The cutoff is the clock time minus the days. The store removes `finished` and `failed` checkpoints that finished before it.
+4. The store keeps each checkpoint that a kept checkpoint names in `replayOf`, through the whole chain. It never removes a `started` checkpoint or a control event.
+5. The result is `pruned` with `removed` and `before`.
+
+## Security events
+
+Application redacts the URL of a `blocked-request` event before the sink records it. Other kinds pass unchanged.
 
 ## Telemetry
 
@@ -132,6 +148,7 @@ A control takes effect at the next step. A step that is running finishes.
 |--------|---------|
 | `runWorkerStep` | span `worker.step`, counter `ravintio.worker.steps`, histogram `ravintio.worker.step.duration` in milliseconds |
 | `controlWorker` | span `worker.control`, counter `ravintio.worker.controls` |
+| `pruneCheckpoints` | span `worker.prune`, counter `ravintio.worker.checkpoints.pruned` |
 | Each finding transition | span `finding.transition`, and counter `ravintio.finding.transitions` when it commits |
 | `callModel` | span `model.call`, counters `ravintio.model.calls` and `ravintio.model.tokens`, histogram `ravintio.model.cost` in USD |
 | Each journey run | span `browser.session`, counters `ravintio.browser.sessions` and `ravintio.browser.blocked_requests` |

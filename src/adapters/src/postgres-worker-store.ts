@@ -193,4 +193,18 @@ export class PostgresWorkerStore implements WorkerStore {
     );
     return result.rows.map(toCheckpoint);
   }
+
+  async pruneCheckpoints(before: string): Promise<number> {
+    // One statement, so PostgreSQL checks the replay_of foreign key after the whole chain goes.
+    const result = await this.pool.query(
+      `WITH RECURSIVE kept AS (
+         SELECT id, replay_of FROM worker_checkpoints WHERE status = 'started' OR finished_at >= $1
+         UNION
+         SELECT c.id, c.replay_of FROM worker_checkpoints c JOIN kept k ON c.id = k.replay_of
+       )
+       DELETE FROM worker_checkpoints WHERE id NOT IN (SELECT id FROM kept)`,
+      [before],
+    );
+    return result.rowCount ?? 0;
+  }
 }

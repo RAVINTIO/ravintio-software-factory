@@ -1,6 +1,7 @@
 // req-027: human worker controls, the step gate with checkpoints, and checkpoint replay.
 import {
   decideWorkerControl,
+  hasCredential,
   isWorkerCommand,
   mayStartStep,
   type Role,
@@ -212,6 +213,7 @@ export async function runWorkerStep(deps: Dependencies, command: RunWorkerStepCo
   const blank = blankField({ workerId, correlationId, ...(replayOf === undefined ? {} : { replayOf }) });
   if (blank !== undefined) return invalid(`${blank} must not be blank`);
   if (carriesCredential(step)) return invalid("workspace.remoteUrl must not carry a user name or password");
+  if (hasCredential(JSON.stringify(step.command))) return invalid("the step command holds a credential");
 
   const attributes = {
     "worker.id": workerId,
@@ -239,5 +241,53 @@ export async function replayCheckpoint(
     step: checkpoint.step,
     correlationId,
     replayOf: checkpoint.id,
+  });
+}
+
+export type PruneCheckpointsCommand = {
+  readonly olderThanDays: number;
+  readonly actorId: string;
+  readonly role: Role;
+  readonly correlationId: string;
+};
+
+export type PruneCheckpointsOutcome =
+  | { readonly kind: "pruned"; readonly removed: number; readonly before: string }
+  | { readonly kind: "denied" }
+  | { readonly kind: "invalid-command"; readonly detail: string };
+
+const MAX_RETENTION_DAYS = 3650;
+const DAY_MS = 86_400_000;
+
+async function checkAndPrune(deps: Dependencies, command: PruneCheckpointsCommand): Promise<PruneCheckpointsOutcome> {
+  const { olderThanDays, actorId, role, correlationId } = command;
+  const blank = blankField({ actorId, correlationId });
+  if (blank !== undefined) return invalid(`${blank} must not be blank`);
+  if (!Number.isInteger(olderThanDays) || olderThanDays < 1 || olderThanDays > MAX_RETENTION_DAYS) {
+    return invalid(`olderThanDays must be a whole number from 1 to ${MAX_RETENTION_DAYS}`);
+  }
+  if (role !== "human") {
+    await recordSecurityEvent(deps, {
+      kind: "denied-checkpoint-prune",
+      occurredAt: deps.clock.now(),
+      actorId,
+      role,
+      correlationId,
+    });
+    return { kind: "denied" };
+  }
+
+  const before = new Date(Date.parse(deps.clock.now()) - olderThanDays * DAY_MS).toISOString();
+  const removed = await deps.workers.pruneCheckpoints(before);
+  deps.telemetry.count("ravintio.worker.checkpoints.pruned", removed, telemetryAttributes({ "correlation.id": correlationId }));
+  return { kind: "pruned", removed, before };
+}
+
+export async function pruneCheckpoints(deps: Dependencies, command: PruneCheckpointsCommand): Promise<PruneCheckpointsOutcome> {
+  const attributes = { "actor.role": command.role, "correlation.id": command.correlationId };
+  return deps.telemetry.span("worker.prune", telemetryAttributes(attributes), async (span) => {
+    const result = await checkAndPrune(deps, command);
+    span.set(telemetryAttributes({ outcome: result.kind }));
+    return result;
   });
 }

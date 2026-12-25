@@ -1,0 +1,83 @@
+# RAVINTIO Component Manifest
+id: "quality-gates"
+name: "Quality gates"
+feature: "0000009-hardening-and-runbooks"
+version: "0.9.0"
+status: "active"
+type: "component-pack"
+domain: "repository-quality"
+summary: "Proves that the repository secret scan configuration catches a planted key and passes test fixtures."
+systemContext: "pnpm check and CI run gitleaks with .gitleaks.toml at the repository root. This component holds the test that runs the real binary against scratch repositories."
+
+responsibilities:
+  - "Run gitleaks with the repository configuration against scratch repositories"
+  - "Check that pnpm check and CI run the scan"
+
+exceptions:
+  - "No production code"
+  - "No mutation run"
+  - "Owns no data"
+
+stack:
+  language: "typescript"
+  runtime: "node"
+  framework: "none"
+  frontend: "none"
+  styling: "none"
+  componentLibrary: "none"
+  database: "none"
+  orm: "none"
+  testing: "vitest"
+  iac: "none"
+  cloud: "none"
+  compute: "none"
+  ci: "github-actions"
+
+contract:
+  apiSpec: ""
+  inputs: []
+  outputs: []
+  consumedBy: []
+  consumes: []
+  breakingChangePolicy: "requires-adr"
+
+data:
+  ownsData: false
+  dataContract: ""
+  tables: []
+  schemaVersion: "none"
+  migrationPath: ""
+
+scope:
+  inScope:
+    - "The secret scan test"
+  outOfScope:
+    - "A pre-commit hook, which the pack owns"
+  deferred:
+    - "A weekly mutation campaign, roadmap row 10"
+
+risk:
+  level: "low"
+  items: []
+
+quality:
+  testCoverage:
+    unit: 0
+    integration: 0
+    e2e: 0
+  techDebt: []
+  quirks: []
+
+pipeline:
+  templateVersion: "1.0.0"
+  featureMode: "greenfield"
+  domainKnowledgePath: "plan/current"
+
+metadata:
+  createdAt: "2026-12-25T11:21:43Z"
+  updatedAt: "2026-12-25T11:21:43Z"
+  createdBy: "agent"
+  lastModifiedBy: "agent"
+  skill: "ravintio-implement"
+  tool: "claude-code"
+  model: "primary tier"

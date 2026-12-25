@@ -20,6 +20,7 @@ flowchart LR
     model-gateway --> application
     repository --> application
     observability --> application
+    quality-gates
 ```
 
 ## Rules
@@ -32,3 +33,4 @@ flowchart LR
 - Only observability calls the OpenTelemetry API. Application reaches it through the `Telemetry` port.
 - Only adapters imports `pg`. Its tests import test-support for the contract suites.
 - The domain builds the dedup basis as text. Application hashes it with `node:crypto`, so the domain stays free of Node imports.
+- quality-gates imports no component. Its tests use Node built-ins, Vitest, `git`, and the gitleaks binary.

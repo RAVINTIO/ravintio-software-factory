@@ -48,6 +48,10 @@ export type Outcome =
   | { readonly kind: "not-found"; readonly findingId: string }
   | { readonly kind: "invalid-command"; readonly detail: string };
 
+export const SECURITY_EVENT_KINDS = [
+  "denied-worker-control", "denied-transition", "blocked-request", "denied-model-call", "denied-checkpoint-prune",
+] as const;
+
 export type SecurityEvent =
   | {
       readonly kind: "denied-worker-control";
@@ -84,6 +88,13 @@ export type SecurityEvent =
       readonly role: Role;
       readonly promptId: string;
       readonly correlationId: string;
+    }
+  | {
+      readonly kind: "denied-checkpoint-prune";
+      readonly occurredAt: string;
+      readonly actorId: string;
+      readonly role: Role;
+      readonly correlationId: string;
     };
 
 export type CommitInput = {
@@ -115,6 +126,11 @@ export type IdGenerator = {
 
 export type SecurityEventSink = {
   record(event: SecurityEvent): Promise<void>;
+};
+
+export type SecurityEventStore = SecurityEventSink & {
+  // Newest first by insertion order, at most limit.
+  recent(limit: number): Promise<readonly SecurityEvent[]>;
 };
 
 export type LeasePutResult = { readonly kind: "ok" } | { readonly kind: "conflict" };
@@ -492,4 +508,8 @@ export type WorkerStore = {
   getCheckpoint(id: string): Promise<Checkpoint | undefined>;
   // Newest first, at most limit.
   checkpoints(workerId: string, limit: number): Promise<readonly Checkpoint[]>;
+  // Removes finished and failed checkpoints whose finishedAt is before `before`.
+  // Keeps any checkpoint that a kept checkpoint names in replayOf, through the whole chain.
+  // Never removes a started checkpoint or a control event. Returns the removed count.
+  pruneCheckpoints(before: string): Promise<number>;
 };

@@ -57,4 +57,20 @@ export class InMemoryWorkerStore implements WorkerStore {
       .slice(0, limit)
       .map(copy);
   }
+
+  async pruneCheckpoints(before: string): Promise<number> {
+    const cutoff = Date.parse(before);
+    const kept = new Set<string>();
+    for (const checkpoint of this.records.values()) {
+      if (checkpoint.finishedAt !== null && Date.parse(checkpoint.finishedAt) < cutoff) continue;
+      let next: Checkpoint | undefined = checkpoint;
+      while (next !== undefined && !kept.has(next.id)) {
+        kept.add(next.id);
+        next = next.replayOf === null ? undefined : this.records.get(next.replayOf);
+      }
+    }
+    const removed = [...this.records.keys()].filter((id) => !kept.has(id));
+    for (const id of removed) this.records.delete(id);
+    return removed.length;
+  }
 }

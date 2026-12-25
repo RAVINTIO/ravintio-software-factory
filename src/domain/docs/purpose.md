@@ -10,6 +10,7 @@ The domain component decides whether a finding may move to a requested state. It
 - `parseCatalogue` checks a coverage catalogue and returns every error with its path.
 - `selectCoverage` scores each live catalogue combination and picks the next one to test.
 - `redactText`, `redactUrl`, and `redactHeaders` remove secrets and emails from evidence.
+- `hasCredential` tells whether a text holds a credential. It does not count emails.
 - `boundEvidence` cuts evidence to its size limits.
 - `extractSignals`, `normaliseSignal`, and `dedupBasis` turn evidence into signals and the basis of a dedup key.
 - `decideTriage` classifies a signal and promotes, defers, or rejects it by `triage-policy/v1`.

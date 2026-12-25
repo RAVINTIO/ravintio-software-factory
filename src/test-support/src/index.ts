@@ -27,4 +27,5 @@ export {
   triageStoreContract,
   workerStoreContract,
 } from "./contracts.ts";
+export { securityEventStoreContract } from "./security-event-store-contract.ts";
 export { EXAMPLE_CATALOGUE_PATH, exampleCatalogueText } from "./fixtures.ts";

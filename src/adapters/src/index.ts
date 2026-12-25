@@ -6,5 +6,6 @@ export { PostgresFindingStore } from "./postgres-finding-store.ts";
 export { PostgresLeaseStore } from "./postgres-lease-store.ts";
 export { PostgresModelCallStore } from "./postgres-model-call-store.ts";
 export { PostgresObservationStore } from "./postgres-observation-store.ts";
+export { PostgresSecurityEventStore } from "./postgres-security-event-store.ts";
 export { PostgresTriageStore } from "./postgres-triage-store.ts";
 export { PostgresWorkerStore } from "./postgres-worker-store.ts";
