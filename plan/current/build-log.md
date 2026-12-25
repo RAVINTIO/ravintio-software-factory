@@ -97,3 +97,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U3 (2026-12-25T13:45:39Z)
 - Done: U3 (code, primary, low, 2026-12-25T13:45:39Z)
 - Tests run: REQ-046: test-req-046-sandbox-in-ci, test-req-039-ci-pins, test-req-033-secret-scan, req-001-toolchain, 25 passed, 4 gitleaks guards skipped (2026-12-25T13:45:39Z) (2026-12-25T13:45:39Z)
+- RED: U2 (2026-12-25T13:46:12Z)
+- GREEN: U2 (2026-12-25T13:46:44Z)
+- Done: U2 (code, primary, low, 2026-12-25T13:46:44Z)
+- Tests run: REQ-045: the repository project with REQUIRE_SANDBOX=1, test-req-025, test-req-044, test-req-045, and the GitHub host tests, 50 passed (2026-12-25T13:46:44Z) (2026-12-25T13:46:44Z)

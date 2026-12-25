@@ -3,6 +3,7 @@ import { promises as fs } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import type { CheckResult, FixWorkspace, FixWorkspaceFactory, WorkspaceSpec } from "@ravintio/application";
+import { type CheckSandboxOptions, sandboxCommand } from "./check-sandbox.ts";
 
 const OUTPUT_LIMIT = 20_000;
 const MAX_BUFFER = 64 * 1024 * 1024;
@@ -33,8 +34,9 @@ function run(
   });
 }
 
+// The clone may belong to the run-as user, so git trusts it by name (ADR-0040).
 async function git(cwd: string | undefined, args: readonly string[]): Promise<void> {
-  const out = await run("git", args, cwd === undefined ? {} : { cwd });
+  const out = await run("git", cwd === undefined ? args : ["-c", `safe.directory=${cwd}`, ...args], cwd === undefined ? {} : { cwd });
   if (out.code !== 0) {
     throw new Error(`git ${args[0] ?? ""} failed with exit code ${out.code ?? "none"}`);
   }
@@ -43,11 +45,13 @@ async function git(cwd: string | undefined, args: readonly string[]): Promise<vo
 class GitFixWorkspace implements FixWorkspace {
   private readonly root: string;
   private readonly spec: WorkspaceSpec;
+  private readonly sandbox: CheckSandboxOptions;
   private readonly written = new Set<string>();
 
-  constructor(root: string, spec: WorkspaceSpec) {
+  constructor(root: string, spec: WorkspaceSpec, sandbox: CheckSandboxOptions) {
     this.root = root;
     this.spec = spec;
+    this.sandbox = sandbox;
   }
 
   private resolve(file: string): string {
@@ -104,7 +108,11 @@ class GitFixWorkspace implements FixWorkspace {
   async runCheck(): Promise<CheckResult> {
     const [command, ...args] = this.spec.checkCommand;
     if (command === undefined) throw new Error("check command is empty");
-    const out = await run(command, args, {
+    const uid = process.getuid?.() ?? 0;
+    const sandboxed = sandboxCommand(command, args, { timeoutMs: this.spec.checkTimeoutMs, uid, options: this.sandbox });
+    const runAs = this.sandbox.runAs;
+    if (uid === 0 && runAs !== undefined) await chownTree(this.root, runAs.uid, runAs.gid);
+    const out = await run(sandboxed.file, sandboxed.args, {
       cwd: this.root,
       env: { PATH: process.env["PATH"] ?? "", HOME: this.root, CI: "1" },
       timeout: this.spec.checkTimeoutMs,
@@ -129,13 +137,25 @@ class GitFixWorkspace implements FixWorkspace {
   }
 }
 
-export type GitFixWorkspaceFactoryOptions = { readonly workRoot?: string };
+// Gives every path under root to one user, links included, without following a link.
+async function chownTree(root: string, uid: number, gid: number): Promise<void> {
+  await fs.lchown(root, uid, gid);
+  for (const entry of await fs.readdir(root, { withFileTypes: true })) {
+    const full = path.join(root, entry.name);
+    if (entry.isDirectory()) await chownTree(full, uid, gid);
+    else await fs.lchown(full, uid, gid);
+  }
+}
+
+export type GitFixWorkspaceFactoryOptions = { readonly workRoot?: string; readonly sandbox?: CheckSandboxOptions };
 
 export class GitFixWorkspaceFactory implements FixWorkspaceFactory {
   private readonly workRoot: string;
+  private readonly sandbox: CheckSandboxOptions;
 
   constructor(options: GitFixWorkspaceFactoryOptions = {}) {
     this.workRoot = options.workRoot ?? os.tmpdir();
+    this.sandbox = options.sandbox ?? {};
   }
 
   async prepare(spec: WorkspaceSpec): Promise<FixWorkspace> {
@@ -149,6 +169,6 @@ export class GitFixWorkspaceFactory implements FixWorkspaceFactory {
       await fs.rm(base, { recursive: true, force: true });
       throw e;
     }
-    return new GitFixWorkspace(dir, spec);
+    return new GitFixWorkspace(dir, spec, this.sandbox);
   }
 }
