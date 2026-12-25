@@ -59,9 +59,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-25T11:49:37Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-25T11:52:43Z` |
+| Wall clock | `3` |
+| Wall clock (s) | `186` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
@@ -69,3 +69,21 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Baseline: clean clone of ce58bd4 ran 1493 tests, 0 failed, 1 skipped guard. Mutation: domain 96.59, application 94.85. Baseline failures: none (2026-12-25T11:50:09Z)
+- Deviation: the agent wrote the requirement files before the story map. The story map found no new gap, so the requirements stand (2026-12-25T11:52:43Z)
+- Consistency check: clean. Dependency check: no new package (2026-12-25T11:52:43Z)
+- Complete: P1 (2026-12-25T11:52:43Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-25T11:52:43Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
