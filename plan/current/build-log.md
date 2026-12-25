@@ -78,14 +78,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-25T13:43:20Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-25T13:55:15Z` |
+| Wall clock | `11` |
+| Wall clock (s) | `715` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `2` |
 | Notes | `none` |
 - OS gap: the session folder /tmp/claude-0 had mode 700, so user 65534 could not run Node. The agent set mode 711 on this host only (2026-12-25T13:43:30Z)
 - RED: U1 (2026-12-25T13:44:09Z)
@@ -110,3 +110,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Deviation: ADR-0013 keeps its text and gains a Revision section, because docs-check refuses a rewritten ADR (2026-12-25T13:51:05Z) (2026-12-25T13:51:05Z)
 - Backlog: 0000019 filed for evidence retention and an S3 adapter, the two row 8 items no row holds (2026-12-25T13:51:05Z) (2026-12-25T13:51:05Z)
 - Tests run: full suite: 1764 passed, 0 failed, 1 skipped guard, with REQUIRE_SANDBOX=1. Mutation: domain 96.45, application 94.90 (2026-12-25T13:55:14Z) (2026-12-25T13:55:15Z)
+- Complete: P2 (2026-12-25T13:55:15Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-25T13:55:15Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
