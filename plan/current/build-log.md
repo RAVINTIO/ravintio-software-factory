@@ -103,3 +103,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: REQ-037 refactor (code, primary, low, 2026-12-25T12:31:53Z)
 - Done: REQ-038 refactor (code, primary, low, 2026-12-25T12:31:53Z)
 - RED: U4 (2026-12-25T12:33:33Z)
+- GREEN: U4 (2026-12-25T12:33:43Z)
+- Done: U4 (docs, sonnet, low, 2026-12-25T12:33:43Z)
+- In progress: full suite run (2026-12-25T12:33:43Z)
