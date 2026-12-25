@@ -23,7 +23,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 9 | 0000009-hardening-and-runbooks | Hardening | A gitleaks secret scan in local checks and CI, a credential check and a retention rule for stored checkpoints, and a durable store for security events | shipped | [#9](https://github.com/ravintio/ravintio-software-factory/pull/9) |
 | 10 | 0000010-operator-identity-and-cost-limits | Operator identity and cost limits | Human-only actions need an operator id from a directory that a human edits, and model calls stop at a spend limit over a time window | shipped | [#10](https://github.com/ravintio/ravintio-software-factory/pull/10) |
 | 11 | 0000015-denial-limits-and-ci-pins | Denial limits and CI pins | Repeated denials hit a rate limit, security events age out, CI pins its Go version, and a weekly mutation campaign runs in CI | shipped | [#11](https://github.com/ravintio/ravintio-software-factory/pull/11) |
-| 12 | 0000016-lint-and-resilience-tests | Lint and resilience tests | ESLint joins the check, and resilience and security tests cover each worker | active | - |
+| 12 | 0000016-lint-and-resilience-tests | Lint and resilience tests | ESLint joins the check, and resilience and security tests cover each worker | shipped | [#12](https://github.com/ravintio/ravintio-software-factory/pull/12) |
 | 13 | 0000011-fix-check-sandbox | Fix check sandbox | The fix check runs in an ephemeral sandbox with no network and resource limits, and the runbooks cover it | planned | - |
 | 14 | 0000012-worker-runtime-and-operator-cli | Worker runtime and operator CLI | A worker process wires the real adapters and runs steps through the gate, and an operator CLI sends controls, replays, prunes, and shows status | planned | - |
 | 15 | 0000013-runbooks | Runbooks | Runbooks cover pause, recovery, replay, credential revocation, retention, false positives, and the operator directory file, alert rules name the signals to watch, suppressed security events and transient model failures included, and a final check walks the definition of done | planned | - |
@@ -70,3 +70,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-25T12:54:02Z: 0000015-denial-limits-and-ci-pins set to shipped (PR 11 squashed into main).
 - 2026-12-25T12:54:30Z: 0000016-lint-and-resilience-tests set to active (first planned row).
 - 2026-12-25T13:26:32Z: row 15 alert rules also cover repeated transient model failures (feature 12 ADR-0036, risk R-056).
+- 2026-12-25T13:35:51Z: 0000016-lint-and-resilience-tests set to shipped (PR 12 squashed into main).
