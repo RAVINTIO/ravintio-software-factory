@@ -16,4 +16,4 @@
 | `test/test-req-031-checkpoint-retention.test.ts` | Pruning, kept control events, the span and counter, refusals, day limits, and check order |
 | `test/test-req-032-security-events.test.ts` | The redacted blocked-request URL and the list of event kinds |
 
-Mutation score: 95.09 (break threshold 80). The survivors sit in demo fixture literals, `catalogue-check.ts`, equivalent guards in `discovery.ts`, unreachable guards in `triage.ts`, detail text in `model-call.ts`, and unreachable fallbacks in `fix-finding.ts`.
+Mutation score: 94.85 (break threshold 80). The survivors sit in demo fixture literals, `catalogue-check.ts`, equivalent guards in `discovery.ts`, unreachable guards in `triage.ts`, detail text in `model-call.ts`, and unreachable fallbacks in `fix-finding.ts`.
