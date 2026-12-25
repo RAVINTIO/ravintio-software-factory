@@ -90,3 +90,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - In progress: batch 1 runs the REQ-034, REQ-035, and REQ-036 test-writers in one parallel message. Each writes only new test files (2026-12-25T11:53:19Z)
 - RED: REQ-034 (2026-12-25T11:54:49Z)
 - RED: REQ-035 (2026-12-25T11:54:50Z)
+- RED: REQ-036 (2026-12-25T11:54:51Z)
