@@ -97,3 +97,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | `none` |
 - Batch 1: U1 (REQ-026) and U2 (REQ-028) test-writers in one parallel message. Model: haiku for U1, sonnet for U2, because U2 spans six use case files (2026-12-25T10:42:05Z)
 - In progress: REQ-026 and REQ-028 test-writers (2026-12-25T10:42:05Z)
+- RED: REQ-026 (2026-12-25T10:42:52Z)
