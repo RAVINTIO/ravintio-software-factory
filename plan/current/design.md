@@ -65,7 +65,7 @@
 - src/model-gateway/
 - src/observability/
 - src/repository/
-- .oxlintrc.json
+- ./.oxlintrc.json
 - .github/workflows/ci.yml
 - package.json
 - pnpm-lock.yaml
