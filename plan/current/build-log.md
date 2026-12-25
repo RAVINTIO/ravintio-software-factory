@@ -136,3 +136,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Docs edit pass: 3 cycles, 8 fixes, prose-check exit 0 (2026-12-25T11:35:36Z)
+- Clean clone: 53 files, 1493 passed, 1 skipped guard, 0 failed. Secret scan: no leaks. Mutation: domain 96.53, application 94.85. Baseline check: no new failures (2026-12-25T11:36:10Z)
+- Audit: pnpm audit, 0 vulnerabilities. Archetype gates: none installed (2026-12-25T11:36:10Z)
+- Accepted: every criterion verified, no critical or high finding (2026-12-25T11:36:10Z)
