@@ -1,7 +1,7 @@
 ---
 title: "ADR 0030: Bind the human role to a read-only operator directory"
 summary: "Human-only actions also need an actor id that a JSON operator directory lists. A human edits the file, and the system only reads it."
-status: "proposed"
+status: "accepted"
 component: "application"
 version: "0.10.0"
 ---

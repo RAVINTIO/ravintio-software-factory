@@ -1,7 +1,7 @@
 ---
 title: "ADR 0031: Deny model calls once spend in a window reaches a limit"
 summary: "ModelGatewayConfig requires a spend limit over a window of hours. At the limit, callModel records a denied call before any provider request."
-status: "proposed"
+status: "accepted"
 component: "application"
 version: "0.10.0"
 ---
