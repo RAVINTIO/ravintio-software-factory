@@ -2,7 +2,7 @@
 
 **Feature:** Denial limits and CI pins
 **Version:** 0.11.0
-**PR:** pending. The north-star skill sets the link in its post-merge commit.
+**PR:** [#11](https://github.com/ravintio/ravintio-software-factory/pull/11). The north-star skill sets the link in its post-merge commit.
 
 ## What changed
 
