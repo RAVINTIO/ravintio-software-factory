@@ -45,9 +45,16 @@ const NAMESPACE_FLAGS = [
   "--",
 ] as const;
 
-// Runs inside the new namespaces, before the capability drop. An empty tmpfs with mode 000 covers .git,
-// so the check can neither read the clone's config nor plant a hook that the worker runs later.
-const HIDE_GIT = 'if [ -e .git ]; then mount -t tmpfs -o size=1m,mode=000 tmpfs .git || exit 125; fi; unset PWD OLDPWD; exec "$@"';
+// Runs inside the new namespaces, before the capability drop.
+// 1. An empty tmpfs covers each folder that commonly holds a Unix socket. A network namespace does not cut a
+//    socket with a file path, so this keeps the check away from local services such as PostgreSQL.
+// 2. A bind mount puts the clone back at its own path, through the descriptor opened before the cover.
+// 3. An empty tmpfs with mode 000 covers .git, so the check can neither read the clone's config nor plant a hook.
+const SANDBOX_MOUNTS = [
+  'exec 3<.; c=$(pwd -P); for d in /tmp /var/tmp /run /dev/shm; do if [ -d "$d" ] && [ ! -L "$d" ]; then mount -t tmpfs -o mode=1777 tmpfs "$d" || exit 125; fi; done',
+  'mkdir -p "$c" && mount --no-canonicalize --bind /proc/self/fd/3 "$c" && cd "$c" || exit 125; exec 3<&-',
+  'if [ -e .git ]; then mount -t tmpfs -o size=1m,mode=000 tmpfs .git || exit 125; fi; unset PWD OLDPWD; exec "$@"',
+].join("; ");
 
 function limit(name: keyof CheckLimits, value: number): number {
   if (!Number.isInteger(value) || value <= 0) throw new Error(`invalid check limit ${name}`);
@@ -78,7 +85,7 @@ export function sandboxCommand(
     ...NAMESPACE_FLAGS,
     options.tools?.sh ?? "sh",
     "-c",
-    HIDE_GIT,
+    SANDBOX_MOUNTS,
     "sandbox",
     setpriv,
     "--inh-caps=-all",

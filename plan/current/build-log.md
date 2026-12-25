@@ -137,3 +137,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Rework: REQ-045 (U2): the restore rejected a file at the clone root, found by a hostile check run (2026-12-25T14:02:22Z) (2026-12-25T14:02:22Z)
 - GREEN: U2 (2026-12-25T14:02:22Z)
 - Done: U2 (code, primary, low, 2026-12-25T14:02:22Z)
+- RED: U1 (2026-12-25T14:03:47Z)
+- Rework: REQ-044 (U1): the check reached the local PostgreSQL socket, so the sandbox covers the socket folders (2026-12-25T14:04:30Z) (2026-12-25T14:04:30Z)
+- GREEN: U1 (2026-12-25T14:04:30Z)
+- Done: U1 (code, primary, low, 2026-12-25T14:04:30Z)

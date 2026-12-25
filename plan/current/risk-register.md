@@ -20,6 +20,8 @@ version: "0.13.0"
 | R-063 | operational | A host restricts user namespaces, so every check fails | medium | medium | The probe names the reason, and the runbook gives the fix. The finding stays InProgress | open |
 | R-064 | security | A root worker with a wrong `runAs` gives the check a privileged user | low | high | `runAs` must be a positive user id, so 0 fails | open |
 | R-065 | technical | The owner change of a large clone slows each check | medium | low | It runs only for a root worker. The runbook prefers a non-root worker | open |
+| R-066 | security | A check reaches a local service, such as PostgreSQL, through a Unix socket with a file path | medium | high | Empty tmpfs mounts cover `/tmp`, `/var/tmp`, `/run`, and `/dev/shm`. The runbook asks for a dedicated host | mitigated |
+| R-067 | security | A check plants a `.git` hook that the worker runs at commit, or rewrites a fixed file | medium | high | An empty tmpfs covers `.git`, the check holds no capability, and the push writes each file again | mitigated |
 
 ## Assumptions
 

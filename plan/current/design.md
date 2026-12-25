@@ -47,7 +47,7 @@
 - `sandboxCommand(command, args, context)` is pure. It returns an argument list in this order:
   1. `setpriv`, for a root worker.
   2. `unshare --user --map-root-user --mount --mount-proc --net --pid --fork --kill-child --ipc --uts`.
-  3. A `sh` step that covers `.git` with an empty tmpfs.
+  3. A `sh` step that covers the socket folders and `.git` with empty tmpfs mounts, and puts the clone back.
   4. `setpriv` with no capabilities.
   5. `prlimit` with the limits, then the check.
 - A root worker with no `runAs` throws `check sandbox refuses to run as root without runAs`.

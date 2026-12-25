@@ -2,7 +2,7 @@
 import { execFile } from "node:child_process";
 import { promises as fs } from "node:fs";
 import http from "node:http";
-import type { AddressInfo } from "node:net";
+import net, { type AddressInfo } from "node:net";
 import os from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -10,7 +10,16 @@ import { DEFAULT_CHECK_LIMITS, probeCheckSandbox, sandboxCommand } from "../src/
 import { hostProbe, hostSandbox, isRoot, sandboxNode, sandboxRequired } from "./sandbox-host.ts";
 
 const NAMESPACES = ["unshare", "--user", "--map-root-user", "--mount", "--mount-proc", "--net", "--pid", "--fork", "--kill-child", "--ipc", "--uts", "--"];
-const HIDE_GIT = ["sh", "-c", 'if [ -e .git ]; then mount -t tmpfs -o size=1m,mode=000 tmpfs .git || exit 125; fi; unset PWD OLDPWD; exec "$@"', "sandbox"];
+const HIDE_GIT = [
+  "sh",
+  "-c",
+  [
+    'exec 3<.; c=$(pwd -P); for d in /tmp /var/tmp /run /dev/shm; do if [ -d "$d" ] && [ ! -L "$d" ]; then mount -t tmpfs -o mode=1777 tmpfs "$d" || exit 125; fi; done',
+    'mkdir -p "$c" && mount --no-canonicalize --bind /proc/self/fd/3 "$c" && cd "$c" || exit 125; exec 3<&-',
+    'if [ -e .git ]; then mount -t tmpfs -o size=1m,mode=000 tmpfs .git || exit 125; fi; unset PWD OLDPWD; exec "$@"',
+  ].join("; "),
+  "sandbox",
+];
 const DROP_CAPS = ["setpriv", "--inh-caps=-all", "--bounding-set=-all", "--no-new-privs", "--"];
 const PREFIX = [...NAMESPACES.slice(1), ...HIDE_GIT, ...DROP_CAPS];
 
@@ -157,6 +166,27 @@ describe("req-044 check-sandbox: AC-2 the check has no network and stays in its 
     expect(result.output).not.toContain("unmounted");
     expect(result.output).toMatch(/CapEff:\s+0+\n/);
     await expect(fs.access(path.join(dir, ".git", "hooks", "pre-commit"))).rejects.toThrow();
+  });
+
+  it("req-044 AC-2 the check cannot reach a Unix socket under /tmp, and still sees its clone", async (ctx) => {
+    if (!ready) ctx.skip();
+    const sockets = await fs.mkdtemp(path.join(os.tmpdir(), "ravintio-sock-"));
+    await fs.chmod(sockets, 0o755);
+    const socket = path.join(sockets, "service.sock");
+    const service = net.createServer((c) => c.end("open"));
+    await new Promise<void>((resolve) => service.listen(socket, resolve));
+    try {
+      await fs.chmod(socket, 0o777);
+      await fs.writeFile(path.join(dir, "seen.txt"), "x");
+      const script = `require("node:fs").readFileSync("seen.txt");const s=require("node:net").connect(${JSON.stringify(socket)});s.on("connect",()=>{console.log("connected");s.destroy()});s.on("error",(e)=>console.log(e.code))`;
+      const built = sandboxCommand(sandboxNode(), ["-e", script], { timeoutMs: 20_000, uid: process.getuid?.() ?? 0, options: hostSandbox() });
+      const result = await run(built.file, built.args, dir);
+      expect(result.code).toBe(0);
+      expect(result.output.trim()).toBe("ENOENT");
+    } finally {
+      await new Promise((resolve) => service.close(resolve));
+      await fs.rm(sockets, { recursive: true, force: true });
+    }
   });
 
   it("req-044 AC-2 the check sees only its own processes", async (ctx) => {

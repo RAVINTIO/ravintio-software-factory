@@ -22,7 +22,7 @@ As a security reviewer, I rely on a fix check with no network and with resource 
 - `DEFAULT_CHECK_LIMITS` is frozen: 256 processes, 104,857,600 file bytes, 1,024 open files, and no address space limit.
 - `sandboxCommand(command, args, { timeoutMs, uid, options })` is pure and returns `{ file, args }`:
   - `cpuSeconds` defaults to `Math.ceil(timeoutMs / 1000)`, and is at least 1.
-  - The list runs `unshare --user --map-root-user --mount --mount-proc --net --pid --fork --kill-child --ipc --uts --`, then the `.git` cover, then `setpriv --inh-caps=-all --bounding-set=-all --no-new-privs --`.
+  - The list runs `unshare --user --map-root-user --mount --mount-proc --net --pid --fork --kill-child --ipc --uts --`, then the socket folder and `.git` covers, then `setpriv --inh-caps=-all --bounding-set=-all --no-new-privs --`.
   - Then it runs `prlimit --cpu=N --nproc=N --fsize=N --nofile=N`, and `--as=N` only when set, then `--`, the command, and its arguments.
   - Each argument passes as one list item. No shell runs.
   - A limit that is not a positive whole number throws `invalid check limit {name}`.

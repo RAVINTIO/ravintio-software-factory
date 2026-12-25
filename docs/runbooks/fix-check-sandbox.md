@@ -6,7 +6,7 @@ The fixer runs each check command of a fix inside a sandbox (ADR-0039). The chec
 
 1. Use a Linux host with util-linux on `PATH`. The sandbox runs `unshare`, `prlimit`, and, for a root worker, `setpriv`.
 2. Allow unprivileged user namespaces. On Ubuntu 24.04 and later, run `sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0`. Keep the setting in a file under `/etc/sysctl.d/`.
-3. Run the worker on a dedicated host or virtual machine. The check can read world-readable host files.
+3. Run the worker on a dedicated host or virtual machine. The check can read world-readable host files. It can also reach a Unix socket outside `/tmp`, `/var/tmp`, `/run`, and `/dev/shm`, because the sandbox covers only those folders.
 4. Prefer a worker that runs as a non-root user. If the worker must run as root, create a dedicated user and group for checks. Pass their ids as `runAs` in the sandbox options of `GitFixWorkspaceFactory`.
 5. Keep `workRoot` in a folder that the check user can pass through, such as `/tmp`.
 6. Install the dependencies of the target repository before the check runs. The check has no network, so a package install fails. Point the package manager at an offline store, or keep the dependencies in the repository image.
@@ -30,6 +30,7 @@ Rows that start with "A check exit" come from the check itself. The fixer reads 
 | `invalid runAs uid` or `invalid runAs gid` | `runAs` holds 0, a negative number, or a fraction | Use the ids of the dedicated check user |
 | `invalid check limit {name}` | A limit is 0, negative, or a fraction | Use a positive whole number |
 | `spawn unshare ENOENT`, the same for `setpriv`, or `exit 127` with `failed to execute` and a tool name | A sandbox tool is not on `PATH` | Install util-linux, or set the tool path in `tools` |
+| `exit 125` | The sandbox could not mount its empty folders or the clone | Check that the host allows mounts in a user namespace, then run the probe |
 | `exit 1: unshare: write failed /proc/self/uid_map` or `Operation not permitted` | The host refuses unprivileged user namespaces | Apply set-up step 2 |
 | A check exit 127 with `failed to execute {program}` | The check program is missing, or the check user cannot reach it | Install the program in a folder that any user can pass through |
 | A check exit with `Cannot fork` or `Resource temporarily unavailable` | The check hit the process limit | Raise `processes`, or fix the test that forks |

@@ -8,6 +8,7 @@
 | A hostile check reaches the network | The check runs in a network namespace with no interface up. A test connects to loopback and a public address |
 | A hostile check forks or writes without end | `prlimit` caps processes, file size, and open files. A test forks 300 times |
 | A root worker runs the check as root | The check needs `runAs`, and `setpriv` drops to it with no capabilities. A test checks the user id |
+| A check reaches a local service through a Unix socket | Empty tmpfs mounts cover `/tmp`, `/var/tmp`, `/run`, and `/dev/shm`. A test connects to a socket under `/tmp` |
 | A check plants a `.git` hook or config that the worker runs at commit | An empty tmpfs covers `.git` in the sandbox, `.git` stays with the worker, and the check holds no capability. A test tries each |
 | A check rewrites a fixed file after the policy check | `commitAndPush` writes each recorded file again and never follows a link. A test rewrites a file |
 | A sandbox that cannot start reads as a failed check | `runCheck` probes first and throws, so the finding stays InProgress |
