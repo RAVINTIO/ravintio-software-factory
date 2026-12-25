@@ -91,7 +91,7 @@ describe("req-040 lint-in-check: AC-3 the code passes and a floating promise fai
   });
 
   test("req-040 AC-3 the code holds no lint disable comment", () => {
-    const grep = spawnSync("git", ["grep", "-n", "-I", "-e", "oxlint-disable", "-e", "eslint-disable", "--", "src"], {
+    const grep = spawnSync("git", ["grep", "-n", "-I", "-e", "oxlint-disable", "-e", "eslint-disable", "--", "src", ":!src/quality-gates/test/test-req-040-lint.test.ts"], {
       cwd: root,
       encoding: "utf8",
     });

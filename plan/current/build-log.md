@@ -107,3 +107,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U5 (2026-12-25T13:13:13Z)
 - GREEN: U5 (2026-12-25T13:13:14Z)
 - Done: U5 (docs, primary, low, 2026-12-25T13:13:14Z)
+- Rework: REQ-040 (U1): the disable-comment search matched its own test file once tracked (2026-12-25T13:13:47Z) (2026-12-25T13:13:47Z)
