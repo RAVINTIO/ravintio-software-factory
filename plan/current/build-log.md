@@ -91,3 +91,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Batch 1: REQ-030, REQ-031, REQ-032, and REQ-033 test-writers in one parallel message. Each writes only its own test files. Model: sonnet, because each spans two or more components (2026-12-25T11:20:40Z)
 - In progress: REQ-030, REQ-031, REQ-032, and REQ-033 test-writers (2026-12-25T11:20:40Z)
 - RED: REQ-033 (2026-12-25T11:22:03Z)
+- RED: REQ-030 (2026-12-25T11:22:13Z)
